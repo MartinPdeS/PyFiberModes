@@ -18,6 +18,7 @@
 !conda.recipe
 !conda.recipe/meta.yaml
 !pyproject.toml
+!/ruff.toml
 !README.rst
 !CONTRIBUTING.md
 !/Makefile
