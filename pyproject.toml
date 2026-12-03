@@ -69,7 +69,7 @@ benchmarking = [
 
 
 documentation = [
-    "MartinPdeS-docs>=0.4.0,<0.5",
+    "MartinPdeS-docs==0.6.1",
     "matplotlib>=3.8",
 ]
 
@@ -99,4 +99,4 @@ changelog = "CHANGELOG.md"
 repository = "MartinPdeS/PyFiberModes"
 
 [dependency-groups]
-readme = ["martinpdes-maintenance @ git+https://github.com/MartinPdeS/MartinPdeS-maintenance.git@1f47c0ca92f8d6fd7440190aa16c7bea662cd26d"]
+readme = ["martinpdes-maintenance==0.2.4"]
