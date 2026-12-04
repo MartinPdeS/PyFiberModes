@@ -25,7 +25,7 @@ jobs:
       pypi_python_version: "3.11"
       pypi_test_command: 'python -c "import PyFiberModes"'
       release_validation_command: |
-        python -m pip install "martinpdes-maintenance==0.2.4"
+        python -m pip install "martinpdes-maintenance"
         python -m martinpdes_maintenance.cli check --version "${GITHUB_REF_NAME}"
       conda_python_versions: '["3.14"]'
       conda_os_list: '["ubuntu-latest"]'

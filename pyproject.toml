@@ -56,8 +56,8 @@ include-package-data = true
 
 
 [project.optional-dependencies]
-release = ["martinpdes-maintenance==0.2.4"]
-testing = ["martinpdes-maintenance[testing]==0.2.4", "matplotlib>=3.8"]
+release = ["martinpdes-maintenance"]
+testing = ["martinpdes-maintenance[testing]", "matplotlib>=3.8"]
 
 plotting = [
     "matplotlib>=3.8",
@@ -69,11 +69,11 @@ benchmarking = [
 
 
 documentation = [
-    "MartinPdeS-docs==0.6.1",
+    "MartinPdeS-docs",
     "matplotlib>=3.8",
 ]
 
-dev = ["martinpdes-maintenance[quality]==0.2.4"]
+dev = ["martinpdes-maintenance[quality]"]
 
 [tool.mypy]
 python_version = "3.11"
@@ -99,4 +99,4 @@ changelog = "CHANGELOG.md"
 repository = "MartinPdeS/PyFiberModes"
 
 [dependency-groups]
-readme = ["martinpdes-maintenance==0.2.4"]
+readme = ["martinpdes-maintenance"]
