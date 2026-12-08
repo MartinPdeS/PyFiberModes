@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="../" data-theme="dark">
+<html lang="en" data-content_root="../" data-theme="auto">
 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Analysis, design, and propagation &#8212; PyFiberModes 1.0.2 documentation</title>
+    <title>Analysis, design, and propagation &#8212; PyFiberModes 1.0.4 documentation</title>
   
   
   
   <script data-cfasync="false">
-    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
   </script>
   <!--
     this give us a css class that will be invisible only if js is disabled
@@ -26,35 +26,36 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/default.css?v=1c2bbcbb" />
-    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=a8cc01cd" />
+    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=cb7b8a55" />
+    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_brand.css?v=51269e3d" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=c74e6fab"></script>
+    <script src="../_static/documentation_options.js?v=862d5a7d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'code/analysis';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.4';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.0.2" />
+  <meta name="docsearch:version" content="1.0.4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -75,10 +76,33 @@
     <script src="../searchindex.js"></script>
   
   </head>
-  <body data-default-mode="dark">
+  
+    
+    <body data-default-mode="auto"
+          data-mpd-layout="docs"
+          data-mpd-single-logo>
+  
+
+  
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+    <div class="mpd-masthead d-print-none">
+      <div class="mpd-masthead-inner bd-page-width">
+        <span class="mpd-byline">
+          <span class="mpd-mark" aria-hidden="true"></span>
+          <span>Martin Poinsinet de Sivry-Houle</span>
+        </span>
+        
+          <a class="mpd-projects-link" href="https://github.com/MartinPdeS?tab=repositories">
+            Projects <span aria-hidden="true">↗</span>
+          </a>
+        
+      </div>
+    </div>
+  
 
   
   <div id="pst-scroll-pixel-helper"></div>
@@ -115,7 +139,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -136,9 +160,11 @@
   
     
     
+      
     
-    <img src="../_static/logo.png" class="logo__image only-dark" alt="PyFiberModes 1.0.2 documentation - Home"/>
-    <img src="../_static/logo.png" class="logo__image only-light pst-js-only" alt="PyFiberModes 1.0.2 documentation - Home"/>
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.0.4 documentation - Home"/>
+    <img src="../_static/logo.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.0.4 documentation - Home"/>
   
   
 </a></div>
@@ -230,14 +256,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -294,7 +320,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -308,7 +334,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -392,14 +418,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -454,16 +480,72 @@
 </button></div>
         <div class="sidebar-primary-item">
 
-<nav class="bd-docs-nav bd-links"
-     aria-label="Section Navigation">
-  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+
+  
+
+
+
+<nav class="bd-docs-nav bd-links" aria-label="API reference">
+  <p class="bd-links__title">
+    
+    <a href="../code.html">API reference</a>
+    
+  </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="fibers.html">Fibers and layers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="fields.html">Fields and coordinates</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Analysis, design, and propagation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="fundamentals.html">Modes and fundamentals</a></li>
-</ul>
-</div>
+</ul></div>
+  
+  <ul class="nav flex-column compact-api-links">
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.analysis.ModeSweepResult">ModeSweepResult</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.analysis.candidate_modes">candidate_modes</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.analysis.find_modes">find_modes</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.analysis.sweep_modes">sweep_modes</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.optimization.DesignParameter">DesignParameter</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.optimization.DesignResult">DesignResult</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.optimization.optimize_fiber">optimize_fiber</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.propagation.overlap">overlap</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.propagation.coupling_matrix">coupling_matrix</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.propagation.PropagationResult">PropagationResult</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.propagation.CoupledModeSystem">CoupledModeSystem</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.services.ModalAnalysis">ModalAnalysis</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.services.FieldAnalysis">FieldAnalysis</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.solver.results.SolverResult">SolverResult</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.solver.protocols.EffectiveIndexSolver">EffectiveIndexSolver</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.solver.protocols.DiagnosticEffectiveIndexSolver">DiagnosticEffectiveIndexSolver</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.solver.protocols.CutoffSolver">CutoffSolver</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.solver.protocols.RadialFieldSolver">RadialFieldSolver</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.solver.two_layer.CutoffSolver">CutoffSolver</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.solver.two_layer.EffectiveIndexSolver">EffectiveIndexSolver</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.solver.three_layer.CutoffSolver">CutoffSolver</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.solver.multilayer.EffectiveIndexSolver">EffectiveIndexSolver</a></li>
+    
+  </ul>
+  
 </nav></div>
     </div>
   
@@ -499,7 +581,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -522,7 +604,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="module-PyFiberModes.analysis">
+  <section class="reference-page" id="module-PyFiberModes.analysis">
 <span id="analysis-design-and-propagation"></span><h1>Analysis, design, and propagation<a class="headerlink" href="#module-PyFiberModes.analysis" title="Link to this heading">#</a></h1>
 <p>Mode discovery and parameter-sweep utilities.</p>
 <dl class="py class">
@@ -532,14 +614,30 @@
 <p>Store modal quantities evaluated over a parameter sweep.</p>
 <p>Rows correspond to <code class="docutils literal notranslate"><span class="pre">parameters</span></code> and columns to <code class="docutils literal notranslate"><span class="pre">modes</span></code>.  Missing or
 unguided solutions are represented by NaN.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>parameter_name</strong> (<em>str</em>) – Name of the swept parameter.</p></li>
-<li><p><strong>parameters</strong> (<em>numpy.ndarray</em>) – One-dimensional parameter values.</p></li>
-<li><p><strong>modes</strong> (<em>tuple</em><em> of </em><a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – Modes represented by the columns of every value array.</p></li>
-<li><p><strong>values</strong> (<em>dict</em><em> of </em><em>str to numpy.ndarray</em>) – Modal metrics shaped <code class="docutils literal notranslate"><span class="pre">(n_parameters,</span> <span class="pre">n_modes)</span></code>.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>parameter_name</strong> (<em>str</em>)</p></td>
+<td><p>Name of the swept parameter.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>parameters</strong> (<em>numpy.ndarray</em>)</p></td>
+<td><p>One-dimensional parameter values.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>modes</strong> (<em>tuple</em><em> of </em><a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>)</p></td>
+<td><p>Modes represented by the columns of every value array.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>values</strong> (<em>dict</em><em> of </em><em>str to numpy.ndarray</em>)</p></td>
+<td><p>Modal metrics shaped <code class="docutils literal notranslate"><span class="pre">(n_parameters,</span> <span class="pre">n_modes)</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -599,13 +697,27 @@ unguided solutions are represented by NaN.</p>
 <dt class="sig sig-object py" id="PyFiberModes.analysis.candidate_modes">
 <span class="sig-name descname"><span class="pre">candidate_modes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">families</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('LP',)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_nu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/analysis.html#candidate_modes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.analysis.candidate_modes" title="Link to this definition">#</a></dt>
 <dd><p>Generate a deterministic bounded set of mode candidates.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>families</strong> (<em>sequence</em><em> of </em><em>str</em><em>, </em><em>optional</em>) – Mode families to enumerate.</p></li>
-<li><p><strong>max_nu</strong> (<em>int</em><em>, </em><em>optional</em>) – Largest azimuthal order to include.</p></li>
-<li><p><strong>max_m</strong> (<em>int</em><em>, </em><em>optional</em>) – Largest radial order to include.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>families</strong> (<em>sequence</em><em> of </em><em>str</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Mode families to enumerate.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>max_nu</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Largest azimuthal order to include.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>max_m</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Largest radial order to include.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Candidates ordered by family, azimuthal order, and radial order.</p>
@@ -620,14 +732,30 @@ unguided solutions are represented by NaN.</p>
 <dt class="sig sig-object py" id="PyFiberModes.analysis.find_modes">
 <span class="sig-name descname"><span class="pre">find_modes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fiber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">families</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('LP',)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_nu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/analysis.html#find_modes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.analysis.find_modes" title="Link to this definition">#</a></dt>
 <dd><p>Find guided modes supported by a fiber.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>fiber</strong> (<a class="reference internal" href="fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a>) – Fiber on which effective indices are evaluated.</p></li>
-<li><p><strong>families</strong> (<em>sequence</em><em> of </em><em>str</em><em>, </em><em>optional</em>) – Mode families to search.</p></li>
-<li><p><strong>max_nu</strong> (<em>int</em><em>, </em><em>optional</em>) – Largest azimuthal order to test.</p></li>
-<li><p><strong>max_m</strong> (<em>int</em><em>, </em><em>optional</em>) – Largest radial order to test.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>fiber</strong> (<a class="reference internal" href="fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a>)</p></td>
+<td><p>Fiber on which effective indices are evaluated.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>families</strong> (<em>sequence</em><em> of </em><em>str</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Mode families to search.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>max_nu</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Largest azimuthal order to test.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>max_m</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Largest radial order to test.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Candidates with finite effective indices between the cladding and
@@ -643,19 +771,45 @@ maximum material indices.</p>
 <dt class="sig sig-object py" id="PyFiberModes.analysis.sweep_modes">
 <span class="sig-name descname"><span class="pre">sweep_modes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fiber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">modes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameter_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'wavelength'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">setter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('effective_index',</span> <span class="pre">'propagation_constant')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">families</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('LP',)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_nu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/analysis.html#sweep_modes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.analysis.sweep_modes" title="Link to this definition">#</a></dt>
 <dd><p>Evaluate modal metrics over wavelength or another scalar parameter.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>fiber</strong> (<a class="reference internal" href="fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a>) – Fiber used as the immutable sweep template.</p></li>
-<li><p><strong>parameters</strong> (<em>pint.Quantity</em><em> or </em><em>iterable</em><em> of </em><em>pint.Quantity</em>) – Ordered parameter values with explicit units for public fibers.</p></li>
-<li><p><strong>modes</strong> (<em>sequence</em><em> of </em><a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a><em>, </em><em>optional</em>) – Modes to evaluate. When omitted, modes are discovered automatically.</p></li>
-<li><p><strong>parameter_name</strong> (<em>str</em><em>, </em><em>optional</em>) – Name recorded in the returned result.</p></li>
-<li><p><strong>setter</strong> (<em>callable</em><em>, </em><em>optional</em>) – Function accepting <code class="docutils literal notranslate"><span class="pre">(fiber,</span> <span class="pre">value)</span></code> for non-wavelength sweeps.</p></li>
-<li><p><strong>metrics</strong> (<em>sequence</em><em> of </em><em>str</em><em>, </em><em>optional</em>) – Suffixes of <code class="docutils literal notranslate"><span class="pre">Fiber.get_&lt;metric&gt;</span></code> methods to evaluate.</p></li>
-<li><p><strong>families</strong> (<em>sequence</em><em> of </em><em>str</em><em>, </em><em>optional</em>) – Families used during automatic discovery.</p></li>
-<li><p><strong>max_nu</strong> (<em>int</em><em>, </em><em>optional</em>) – Maximum discovered azimuthal order.</p></li>
-<li><p><strong>max_m</strong> (<em>int</em><em>, </em><em>optional</em>) – Maximum discovered radial order.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>fiber</strong> (<a class="reference internal" href="fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a>)</p></td>
+<td><p>Fiber used as the immutable sweep template.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>parameters</strong> (<em>pint.Quantity</em><em> or </em><em>iterable</em><em> of </em><em>pint.Quantity</em>)</p></td>
+<td><p>Ordered parameter values with explicit units for public fibers.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>modes</strong> (<em>sequence</em><em> of </em><a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a><em>, </em><em>optional</em>)</p></td>
+<td><p>Modes to evaluate. When omitted, modes are discovered automatically.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>parameter_name</strong> (<em>str</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Name recorded in the returned result.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>setter</strong> (<em>callable</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Function accepting <code class="docutils literal notranslate"><span class="pre">(fiber,</span> <span class="pre">value)</span></code> for non-wavelength sweeps.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>metrics</strong> (<em>sequence</em><em> of </em><em>str</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Suffixes of <code class="docutils literal notranslate"><span class="pre">Fiber.get_&lt;metric&gt;</span></code> methods to evaluate.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>families</strong> (<em>sequence</em><em> of </em><em>str</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Families used during automatic discovery.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>max_nu</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Maximum discovered azimuthal order.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>max_m</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Maximum discovered radial order.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Dense arrays for each requested metric.</p>
@@ -676,13 +830,27 @@ parameter is requested without a setter.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DesignParameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">setter</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/optimization.html#DesignParameter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.optimization.DesignParameter" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Describe one bounded scalar fiber design variable.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>name</strong> (<em>str</em>) – Stable name used in optimization results.</p></li>
-<li><p><strong>bounds</strong> (<em>tuple</em><em> of </em><em>float</em>) – Inclusive lower and upper bounds.</p></li>
-<li><p><strong>setter</strong> (<em>callable</em>) – Function accepting <code class="docutils literal notranslate"><span class="pre">(fiber,</span> <span class="pre">value)</span></code> and mutating a candidate fiber.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>name</strong> (<em>str</em>)</p></td>
+<td><p>Stable name used in optimization results.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>bounds</strong> (<em>tuple</em><em> of </em><em>float</em>)</p></td>
+<td><p>Inclusive lower and upper bounds.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>setter</strong> (<em>callable</em>)</p></td>
+<td><p>Function accepting <code class="docutils literal notranslate"><span class="pre">(fiber,</span> <span class="pre">value)</span></code> and mutating a candidate fiber.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -704,12 +872,24 @@ parameter is requested without a setter.</p>
 <dt class="sig sig-object py" id="PyFiberModes.optimization.DesignParameter.layer_radius">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">layer_radius</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounds</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/optimization.html#DesignParameter.layer_radius"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.optimization.DesignParameter.layer_radius" title="Link to this definition">#</a></dt>
 <dd><p>Create a parameter controlling a layer interface radius.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>layer</strong> (<em>int</em>) – Inner layer index whose outer radius is varied.</p></li>
-<li><p><strong>bounds</strong> (<em>tuple</em><em> of </em><em>float</em>) – Lower and upper radius bounds as length quantities.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>layer</strong> (<em>int</em>)</p></td>
+<td><p>Inner layer index whose outer radius is varied.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>bounds</strong> (<em>tuple</em><em> of </em><em>float</em>)</p></td>
+<td><p>Lower and upper radius bounds as length quantities.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Radius design variable that keeps adjacent interfaces continuous.</p>
@@ -724,12 +904,24 @@ parameter is requested without a setter.</p>
 <dt class="sig sig-object py" id="PyFiberModes.optimization.DesignParameter.layer_index">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">layer_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounds</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/optimization.html#DesignParameter.layer_index"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.optimization.DesignParameter.layer_index" title="Link to this definition">#</a></dt>
 <dd><p>Create a parameter controlling one layer refractive index.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>layer</strong> (<em>int</em>) – Layer index to modify.</p></li>
-<li><p><strong>bounds</strong> (<em>tuple</em><em> of </em><em>float</em>) – Lower and upper bounds as dimensionless index quantities.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>layer</strong> (<em>int</em>)</p></td>
+<td><p>Layer index to modify.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>bounds</strong> (<em>tuple</em><em> of </em><em>float</em>)</p></td>
+<td><p>Lower and upper bounds as dimensionless index quantities.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Refractive-index design variable.</p>
@@ -747,16 +939,36 @@ parameter is requested without a setter.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DesignResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fiber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">success</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">evaluations</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/optimization.html#DesignResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.optimization.DesignResult" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Store the outcome of a fiber optimization.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>fiber</strong> (<a class="reference internal" href="fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a>) – Optimized copy of the input fiber.</p></li>
-<li><p><strong>parameters</strong> (<em>dict</em><em> of </em><em>str to float</em>) – Best value for each named design parameter.</p></li>
-<li><p><strong>objective</strong> (<em>float</em>) – Final penalized objective value.</p></li>
-<li><p><strong>success</strong> (<em>bool</em>) – Whether the numerical optimizer reported convergence.</p></li>
-<li><p><strong>message</strong> (<em>str</em>) – Optimizer termination message.</p></li>
-<li><p><strong>evaluations</strong> (<em>int</em>) – Number of objective evaluations.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>fiber</strong> (<a class="reference internal" href="fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a>)</p></td>
+<td><p>Optimized copy of the input fiber.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>parameters</strong> (<em>dict</em><em> of </em><em>str to float</em>)</p></td>
+<td><p>Best value for each named design parameter.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>objective</strong> (<em>float</em>)</p></td>
+<td><p>Final penalized objective value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>success</strong> (<em>bool</em>)</p></td>
+<td><p>Whether the numerical optimizer reported convergence.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>message</strong> (<em>str</em>)</p></td>
+<td><p>Optimizer termination message.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>evaluations</strong> (<em>int</em>)</p></td>
+<td><p>Number of objective evaluations.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -795,18 +1007,40 @@ parameter is requested without a setter.</p>
 <dt class="sig sig-object py" id="PyFiberModes.optimization.optimize_fiber">
 <span class="sig-name descname"><span class="pre">optimize_fiber</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fiber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'differential_evolution'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">penalty</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000000000000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/optimization.html#optimize_fiber"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.optimization.optimize_fiber" title="Link to this definition">#</a></dt>
 <dd><p>Minimize an arbitrary fiber objective with inequality constraints.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>fiber</strong> (<a class="reference internal" href="fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a>) – Fiber used as an immutable design template.</p></li>
-<li><p><strong>parameters</strong> (<em>sequence</em><em> of </em><a class="reference internal" href="#PyFiberModes.optimization.DesignParameter" title="PyFiberModes.optimization.DesignParameter"><em>DesignParameter</em></a>) – Variables exposed to the optimizer.</p></li>
-<li><p><strong>objective</strong> (<em>callable</em>) – Scalar function evaluated on each candidate fiber.</p></li>
-<li><p><strong>constraints</strong> (<em>sequence</em><em> of </em><em>callable</em><em>, </em><em>optional</em>) – Inequality functions that are non-negative when satisfied.</p></li>
-<li><p><strong>method</strong> (<em>str</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;differential_evolution&quot;</span></code> or a method accepted by
-<code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.optimize.minimize()</span></code>.</p></li>
-<li><p><strong>penalty</strong> (<em>float</em><em>, </em><em>optional</em>) – Quadratic penalty multiplier for constraint violations.</p></li>
-<li><p><strong>options</strong> (<em>dict</em><em>, </em><em>optional</em>) – Options forwarded to the selected SciPy optimizer.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>fiber</strong> (<a class="reference internal" href="fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a>)</p></td>
+<td><p>Fiber used as an immutable design template.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>parameters</strong> (<em>sequence</em><em> of </em><a class="reference internal" href="#PyFiberModes.optimization.DesignParameter" title="PyFiberModes.optimization.DesignParameter"><em>DesignParameter</em></a>)</p></td>
+<td><p>Variables exposed to the optimizer.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>objective</strong> (<em>callable</em>)</p></td>
+<td><p>Scalar function evaluated on each candidate fiber.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>constraints</strong> (<em>sequence</em><em> of </em><em>callable</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Inequality functions that are non-negative when satisfied.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>method</strong> (<em>str</em><em>, </em><em>optional</em>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;differential_evolution&quot;</span></code> or a method accepted by
+<code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.optimize.minimize()</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>penalty</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Quadratic penalty multiplier for constraint violations.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>options</strong> (<em>dict</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Options forwarded to the selected SciPy optimizer.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Optimized fiber and numerical termination information.</p>
@@ -827,13 +1061,27 @@ parameter is requested without a setter.</p>
 <dt class="sig sig-object py" id="PyFiberModes.propagation.overlap">
 <span class="sig-name descname"><span class="pre">overlap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_b</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalized</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/propagation.html#overlap"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.propagation.overlap" title="Link to this definition">#</a></dt>
 <dd><p>Calculate the electric-field overlap on a shared Cartesian grid.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>field_a</strong> (<a class="reference internal" href="fields.html#PyFiberModes.field.Field" title="PyFiberModes.field.Field"><em>Field</em></a>) – Field objects sampled on grids with identical shapes and spacing.</p></li>
-<li><p><strong>field_b</strong> (<a class="reference internal" href="fields.html#PyFiberModes.field.Field" title="PyFiberModes.field.Field"><em>Field</em></a>) – Field objects sampled on grids with identical shapes and spacing.</p></li>
-<li><p><strong>normalized</strong> (<em>bool</em><em>, </em><em>optional</em>) – Divide the inner product by both field norms when true.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>field_a</strong> (<a class="reference internal" href="fields.html#PyFiberModes.field.Field" title="PyFiberModes.field.Field"><em>Field</em></a>)</p></td>
+<td><p>Field objects sampled on grids with identical shapes and spacing.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>field_b</strong> (<a class="reference internal" href="fields.html#PyFiberModes.field.Field" title="PyFiberModes.field.Field"><em>Field</em></a>)</p></td>
+<td><p>Field objects sampled on grids with identical shapes and spacing.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>normalized</strong> (<em>bool</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Divide the inner product by both field norms when true.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Complex overlap integral or normalized overlap coefficient.</p>
@@ -842,7 +1090,7 @@ parameter is requested without a setter.</p>
 <dd class="field-odd"><p>complex</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>ValueError</strong> – If the two field grids have different shapes.</p>
+<dd class="field-even"><p><strong>ValueError</strong> – If the two field grids have different shapes or spacings.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -851,12 +1099,24 @@ parameter is requested without a setter.</p>
 <dt class="sig sig-object py" id="PyFiberModes.propagation.coupling_matrix">
 <span class="sig-name descname"><span class="pre">coupling_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">perturbation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/propagation.html#coupling_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.propagation.coupling_matrix" title="Link to this definition">#</a></dt>
 <dd><p>Build a Hermitian coupling matrix from sampled mode fields.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>fields</strong> (<em>sequence</em><em> of </em><a class="reference internal" href="fields.html#PyFiberModes.field.Field" title="PyFiberModes.field.Field"><em>Field</em></a>) – Mode fields defined on a common Cartesian grid.</p></li>
-<li><p><strong>perturbation</strong> (<em>scalar</em><em> or </em><em>numpy.ndarray</em><em>, </em><em>optional</em>) – Spatial weighting applied to each overlap integrand.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>fields</strong> (<em>sequence</em><em> of </em><a class="reference internal" href="fields.html#PyFiberModes.field.Field" title="PyFiberModes.field.Field"><em>Field</em></a>)</p></td>
+<td><p>Mode fields defined on a common Cartesian grid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>perturbation</strong> (<em>scalar</em><em> or </em><em>numpy.ndarray</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Spatial weighting applied to each overlap integrand.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Complex Hermitian matrix with a zero diagonal.</p>
@@ -872,12 +1132,24 @@ parameter is requested without a setter.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PropagationResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amplitudes</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/propagation.html#PropagationResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.propagation.PropagationResult" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Store longitudinal coupled-mode propagation results.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>z</strong> (<em>numpy.ndarray</em>) – Longitudinal sample positions.</p></li>
-<li><p><strong>amplitudes</strong> (<em>numpy.ndarray</em>) – Complex modal amplitudes shaped <code class="docutils literal notranslate"><span class="pre">(n_positions,</span> <span class="pre">n_modes)</span></code>.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>z</strong> (<em>numpy.ndarray</em>)</p></td>
+<td><p>Longitudinal sample positions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>amplitudes</strong> (<em>numpy.ndarray</em>)</p></td>
+<td><p>Complex modal amplitudes shaped <code class="docutils literal notranslate"><span class="pre">(n_positions,</span> <span class="pre">n_modes)</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -912,12 +1184,24 @@ parameter is requested without a setter.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CoupledModeSystem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">betas</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coupling</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/propagation.html#CoupledModeSystem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.propagation.CoupledModeSystem" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Represent a longitudinal coupled-mode system.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>betas</strong> (<em>array-like</em>) – Propagation constants for each mode.</p></li>
-<li><p><strong>coupling</strong> (<em>array-like</em><em> or </em><em>callable</em>) – Constant coupling matrix or function <code class="docutils literal notranslate"><span class="pre">coupling(z)</span></code>.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>betas</strong> (<em>array-like</em>)</p></td>
+<td><p>Propagation constants for each mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>coupling</strong> (<em>array-like</em><em> or </em><em>callable</em>)</p></td>
+<td><p>Constant coupling matrix or function <code class="docutils literal notranslate"><span class="pre">coupling(z)</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
@@ -926,13 +1210,27 @@ parameter is requested without a setter.</p>
 <dt class="sig sig-object py" id="PyFiberModes.propagation.CoupledModeSystem.propagate">
 <span class="sig-name descname"><span class="pre">propagate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">initial</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">solve_options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/propagation.html#CoupledModeSystem.propagate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.propagation.CoupledModeSystem.propagate" title="Link to this definition">#</a></dt>
 <dd><p>Propagate initial modal amplitudes over longitudinal positions.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>initial</strong> (<em>array-like</em>) – Complex modal amplitudes at <code class="docutils literal notranslate"><span class="pre">z[0]</span></code>.</p></li>
-<li><p><strong>z</strong> (<em>array-like</em>) – Ordered longitudinal evaluation positions.</p></li>
-<li><p><strong>**solve_options</strong> – Additional options forwarded to <code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.integrate.solve_ivp()</span></code>.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>initial</strong> (<em>array-like</em>)</p></td>
+<td><p>Complex modal amplitudes at <code class="docutils literal notranslate"><span class="pre">z[0]</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>z</strong> (<em>array-like</em>)</p></td>
+<td><p>At least two finite length samples in strictly increasing or decreasing order.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>**solve_options</strong></p></td>
+<td><p>Additional options forwarded to <code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.integrate.solve_ivp()</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Positions and propagated modal amplitudes.</p>
@@ -942,7 +1240,7 @@ parameter is requested without a setter.</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>ValueError</strong> – If initial amplitudes and propagation constants differ in length.</p></li>
+<li><p><strong>ValueError</strong> – If the position grid, amplitude vector, or coupling matrix is invalid.</p></li>
 <li><p><strong>RuntimeError</strong> – If numerical integration fails.</p></li>
 </ul>
 </dd>
@@ -957,12 +1255,24 @@ parameter is requested without a setter.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ModalAnalysis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fiber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/services.html#ModalAnalysis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.services.ModalAnalysis" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Solve and cache modal properties for one fiber.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>fiber</strong> (<a class="reference internal" href="fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a>) – Fiber model owned by this service.</p></li>
-<li><p><strong>settings</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.models.SolverSettings" title="PyFiberModes.models.SolverSettings"><em>SolverSettings</em></a><em>, </em><em>optional</em>) – Numerical settings shared by solves.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>fiber</strong> (<a class="reference internal" href="fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a>)</p></td>
+<td><p>Fiber model owned by this service.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>settings</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.models.SolverSettings" title="PyFiberModes.models.SolverSettings"><em>SolverSettings</em></a><em>, </em><em>optional</em>)</p></td>
+<td><p>Numerical settings shared by solves.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 </dl>
 <dl class="py method">
@@ -1043,13 +1353,27 @@ parameter is requested without a setter.</p>
 <dt class="sig sig-object py" id="PyFiberModes.services.FieldAnalysis.mode_field">
 <span class="sig-name descname"><span class="pre">mode_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_point</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">101</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/services.html#FieldAnalysis.mode_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.services.FieldAnalysis.mode_field" title="Link to this definition">#</a></dt>
 <dd><p>Construct a two-dimensional field grid.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – Mode to sample.</p></li>
-<li><p><strong>limit</strong> (<em>float</em><em>, </em><em>optional</em>) – Half-width of the Cartesian domain.</p></li>
-<li><p><strong>n_point</strong> (<em>int</em><em>, </em><em>optional</em>) – Samples along each Cartesian axis.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>)</p></td>
+<td><p>Mode to sample.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>limit</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Half-width of the Cartesian domain.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>n_point</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Samples along each Cartesian axis.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Sampled vector field.</p>
@@ -1068,17 +1392,39 @@ parameter is requested without a setter.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SolverResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">converged</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">residual</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bracket</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/results.html#SolverResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.results.SolverResult" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">T</span></code>]</p>
 <p>Describe a numerical solver outcome without ambiguous sentinel values.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>value</strong> (<em>T</em><em> or </em><em>None</em>) – Computed value, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when unsuccessful.</p></li>
-<li><p><strong>converged</strong> (<em>bool</em>) – Whether a valid solution was obtained.</p></li>
-<li><p><strong>residual</strong> (<em>float</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – Residual of the characteristic equation when available.</p></li>
-<li><p><strong>iterations</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – Number of iterations when reported by the backend.</p></li>
-<li><p><strong>bracket</strong> (<em>tuple</em><em> of </em><em>float</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – Root bracket used by the backend.</p></li>
-<li><p><strong>message</strong> (<em>str</em><em>, </em><em>optional</em>) – Human-readable status information.</p></li>
-<li><p><strong>metadata</strong> (<em>dict</em><em>, </em><em>optional</em>) – Additional backend-specific diagnostics.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>value</strong> (<em>T</em><em> or </em><em>None</em>)</p></td>
+<td><p>Computed value, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when unsuccessful.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>converged</strong> (<em>bool</em>)</p></td>
+<td><p>Whether a valid solution was obtained.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>residual</strong> (<em>float</em><em> or </em><em>None</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Residual of the characteristic equation when available.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>iterations</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Number of iterations when reported by the backend.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>bracket</strong> (<em>tuple</em><em> of </em><em>float</em><em> or </em><em>None</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Root bracket used by the backend.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>message</strong> (<em>str</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Human-readable status information.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>metadata</strong> (<em>dict</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Additional backend-specific diagnostics.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -1236,12 +1582,24 @@ parameter is requested without a setter.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CutoffSolver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fiber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/two_layer/cutoff.html#CutoffSolver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.two_layer.CutoffSolver" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseSolver</span></code></p>
 <p>Solve normalized modal cutoffs for a two-layer step-index fiber.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>fiber</strong> (<a class="reference internal" href="fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a>) – Standard step-index fiber.</p></li>
-<li><p><strong>wavelength</strong> (<em>float</em>) – Reference vacuum wavelength in meters.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>fiber</strong> (<a class="reference internal" href="fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a>)</p></td>
+<td><p>Standard step-index fiber.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>wavelength</strong> (<em>float</em>)</p></td>
+<td><p>Reference vacuum wavelength in meters.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
@@ -1273,12 +1631,24 @@ exterior cladding. LP cutoffs use the weak-guidance approximation.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.two_layer.CutoffSolver.get_mode_cutoff_HE">
 <span class="sig-name descname"><span class="pre">get_mode_cutoff_HE</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">V0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/two_layer/cutoff.html#CutoffSolver.get_mode_cutoff_HE"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.two_layer.CutoffSolver.get_mode_cutoff_HE" title="Link to this definition">#</a></dt>
 <dd><p>Evaluate the hybrid-mode cutoff characteristic equation.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>V0</strong> (<em>float</em>) – Trial normalized frequency.</p></li>
-<li><p><strong>nu</strong> (<em>int</em>) – Azimuthal order.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>V0</strong> (<em>float</em>)</p></td>
+<td><p>Trial normalized frequency.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>Azimuthal order.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Characteristic-equation residual.</p>
@@ -1313,12 +1683,24 @@ exterior cladding. LP cutoffs use the weak-guidance approximation.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">EffectiveIndexSolver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fiber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/two_layer/effective_index.html#EffectiveIndexSolver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.two_layer.EffectiveIndexSolver" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseSolver</span></code></p>
 <p>Solve effective indices and fields for a two-layer fiber.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>fiber</strong> (<a class="reference internal" href="fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a>) – Standard step-index fiber.</p></li>
-<li><p><strong>wavelength</strong> (<em>float</em>) – Vacuum wavelength in meters.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>fiber</strong> (<a class="reference internal" href="fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a>)</p></td>
+<td><p>Standard step-index fiber.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>wavelength</strong> (<em>float</em>)</p></td>
+<td><p>Vacuum wavelength in meters.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
@@ -1414,14 +1796,30 @@ their roots give the dimensionless effective index.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.two_layer.EffectiveIndexSolver.solve">
 <span class="sig-name descname"><span class="pre">solve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iteration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-14</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/two_layer/effective_index.html#EffectiveIndexSolver.solve"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.two_layer.EffectiveIndexSolver.solve" title="Link to this definition">#</a></dt>
 <dd><p>Solve and return the effective index (neff) for a given mode.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – The mode</p></li>
-<li><p><strong>delta_neff</strong> (<em>float</em>) – The delta neff</p></li>
-<li><p><strong>max_iteration</strong> (<em>int</em>) – The maximum iteration, compute time heavily depend on it.</p></li>
-<li><p><strong>epsilon</strong> (<em>float</em>) – The epsilon</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>)</p></td>
+<td><p>The mode</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>delta_neff</strong> (<em>float</em>)</p></td>
+<td><p>The delta neff</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>max_iteration</strong> (<em>int</em>)</p></td>
+<td><p>The maximum iteration, compute time heavily depend on it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>epsilon</strong> (<em>float</em>)</p></td>
+<td><p>The epsilon</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The effective index of the mode</p>
@@ -1436,14 +1834,30 @@ their roots give the dimensionless effective index.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.two_layer.EffectiveIndexSolver.solve_result">
 <span class="sig-name descname"><span class="pre">solve_result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iteration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-14</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/two_layer/effective_index.html#EffectiveIndexSolver.solve_result"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.two_layer.EffectiveIndexSolver.solve_result" title="Link to this definition">#</a></dt>
 <dd><p>Solve an effective index and return complete diagnostics.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – Mode to solve.</p></li>
-<li><p><strong>delta_neff</strong> (<em>float</em>) – Retained scalar-API search-step setting.</p></li>
-<li><p><strong>max_iteration</strong> (<em>int</em><em>, </em><em>optional</em>) – Maximum Brent iterations.</p></li>
-<li><p><strong>epsilon</strong> (<em>float</em><em>, </em><em>optional</em>) – Offset applied to physical search boundaries.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>)</p></td>
+<td><p>Mode to solve.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>delta_neff</strong> (<em>float</em>)</p></td>
+<td><p>Retained scalar-API search-step setting.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>max_iteration</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Maximum Brent iterations.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>epsilon</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Offset applied to physical search boundaries.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Effective index and explicit convergence information.</p>
@@ -1468,13 +1882,27 @@ H_y &amp;= n_{eff} * \sqrt{\epsilon_0 / \mu_0} * E_x \\[10pt]\end{split}\]</div>
 <div class="math notranslate nohighlight">
 \[\begin{split}E_x &amp;= k_0\left( W * r \ r_{core} \right) / k_0(W) \\[10pt]
 H_y &amp;= n_{eff} * \sqrt{\epsilon_0 / \mu_0} * E_x \\[10pt]\end{split}\]</div>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>nu</strong> (<em>int</em>) – The nu parameter of the mode</p></li>
-<li><p><strong>neff</strong> (<em>float</em>) – The effective index</p></li>
-<li><p><strong>radius</strong> (<em>float</em>) – The radius</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>The nu parameter of the mode</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>The effective index</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>radius</strong> (<em>float</em>)</p></td>
+<td><p>The radius</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The lp field.</p>
@@ -1501,13 +1929,27 @@ H_r &amp;= n_{eff} * \sqrt{\epsilon_0 / \mu_0} * E_\phi \\[10pt]\end{split}\]</d
 \[\begin{split}H_z &amp;= \frac{\sqrt{\epsilon_0 / \mu_0} * W}{k_0 r_{core}} * \frac{k_0(W * r/r_{core})}{k_1(U)} \\[10pt]
 E_\phi &amp;= -k_1(W * r/r_{core}) / k_1(W) \\[10pt]
 H_r &amp;= n_{eff} * \sqrt{\epsilon_0 / \mu_0} * E_\phi \\[10pt]\end{split}\]</div>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>nu</strong> (<em>int</em>) – The nu parameter of the mode</p></li>
-<li><p><strong>neff</strong> (<em>float</em>) – The effective index</p></li>
-<li><p><strong>radius</strong> (<em>float</em>) – The radius</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>The nu parameter of the mode</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>The effective index</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>radius</strong> (<em>float</em>)</p></td>
+<td><p>The radius</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The TE field.</p>
@@ -1534,13 +1976,27 @@ H_\phi &amp;= \sqrt{\epsilon_0 / \mu_0} * n_{core} / n_{eff} * E_r \\[10pt]\end{
 \[\begin{split}E_z &amp;= \frac{n_{core}}{n_{clad}} \frac{W}{k_0 * n_{eff} * r_{core}} * \frac{k_0(W * r / r_{core})}{k_1(W)} \\[10pt]
 E_r &amp;= \frac{n_{core}}{n_{clad}} k_1(W * r/r_{core}) / k_1(W)\\[10pt]
 H_\phi &amp;= \sqrt{\epsilon_0 / \mu_0} * \frac{n_{core}}{n_{clad}} * k_1(W * r/r_{core}) / k_1(W) \\[10pt]\end{split}\]</div>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>nu</strong> (<em>int</em>) – The nu parameter of the mode</p></li>
-<li><p><strong>neff</strong> (<em>float</em>) – The effective index</p></li>
-<li><p><strong>radius</strong> (<em>float</em>) – The radius</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>The nu parameter of the mode</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>The effective index</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>radius</strong> (<em>float</em>)</p></td>
+<td><p>The radius</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The LP field.</p>
@@ -1556,13 +2012,27 @@ H_\phi &amp;= \sqrt{\epsilon_0 / \mu_0} * \frac{n_{core}}{n_{clad}} * k_1(W * r/
 <span class="sig-name descname"><span class="pre">get_HE_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/two_layer/effective_index.html#EffectiveIndexSolver.get_HE_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.two_layer.EffectiveIndexSolver.get_HE_field" title="Link to this definition">#</a></dt>
 <dd><p>Gets the HE field in the form of a tuple containing two numpy arrays.
 Tuple structure is [<span class="math notranslate nohighlight">\(E_{r}\)</span>, <span class="math notranslate nohighlight">\(E_{\phi}\)</span>, <span class="math notranslate nohighlight">\(E_{z}\)</span>], [<span class="math notranslate nohighlight">\(H_{r}\)</span>, <span class="math notranslate nohighlight">\(H_{\phi}\)</span>, <span class="math notranslate nohighlight">\(H_{z}\)</span>]</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>nu</strong> (<em>int</em>) – The nu parameter of the mode</p></li>
-<li><p><strong>neff</strong> (<em>float</em>) – The effective index</p></li>
-<li><p><strong>radius</strong> (<em>float</em>) – The radius</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>The nu parameter of the mode</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>The effective index</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>radius</strong> (<em>float</em>)</p></td>
+<td><p>The radius</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The HE field.</p>
@@ -1578,12 +2048,24 @@ Tuple structure is [<span class="math notranslate nohighlight">\(E_{r}\)</span>,
 <span class="sig-name descname"><span class="pre">get_EH_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/two_layer/effective_index.html#EffectiveIndexSolver.get_EH_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.two_layer.EffectiveIndexSolver.get_EH_field" title="Link to this definition">#</a></dt>
 <dd><p>Gets the EH field in the form of a tuple containing two numpy arrays.
 Tuple structure is [<span class="math notranslate nohighlight">\(E_{r}\)</span>, <span class="math notranslate nohighlight">\(E_{\phi}\)</span>, <span class="math notranslate nohighlight">\(E_{z}\)</span>], [<span class="math notranslate nohighlight">\(H_{r}\)</span>, <span class="math notranslate nohighlight">\(H_{\phi}\)</span>, <span class="math notranslate nohighlight">\(H_{z}\)</span>]</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>*args</strong> – Positional arguments forwarded to <a class="reference internal" href="#PyFiberModes.solver.two_layer.EffectiveIndexSolver.get_HE_field" title="PyFiberModes.solver.two_layer.EffectiveIndexSolver.get_HE_field"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_HE_field()</span></code></a>.</p></li>
-<li><p><strong>**kwargs</strong> – Keyword arguments forwarded to <a class="reference internal" href="#PyFiberModes.solver.two_layer.EffectiveIndexSolver.get_HE_field" title="PyFiberModes.solver.two_layer.EffectiveIndexSolver.get_HE_field"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_HE_field()</span></code></a>.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>*args</strong></p></td>
+<td><p>Positional arguments forwarded to <a class="reference internal" href="#PyFiberModes.solver.two_layer.EffectiveIndexSolver.get_HE_field" title="PyFiberModes.solver.two_layer.EffectiveIndexSolver.get_HE_field"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_HE_field()</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>**kwargs</strong></p></td>
+<td><p>Keyword arguments forwarded to <a class="reference internal" href="#PyFiberModes.solver.two_layer.EffectiveIndexSolver.get_HE_field" title="PyFiberModes.solver.two_layer.EffectiveIndexSolver.get_HE_field"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_HE_field()</span></code></a>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The LP field.</p>
@@ -1618,12 +2100,24 @@ Tuple structure is [<span class="math notranslate nohighlight">\(E_{r}\)</span>,
 <div class="math notranslate nohighlight">
 \[U J_{\nu-1}(U) K_{\nu}(W)
 + W J_{\nu}(U) K_{\nu-1}(W)\]</div>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>neff</strong> (<em>float</em>) – The effective index</p></li>
-<li><p><strong>nu</strong> (<em>int</em>) – The nu parameter of the mode</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>The effective index</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>The nu parameter of the mode</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Characteristic-equation residual; a mode solution occurs at a
@@ -1641,12 +2135,24 @@ root.</p>
 <dd><p>Return the TE characteristic-equation residual.</p>
 <div class="math notranslate nohighlight">
 \[U J_0(U) K_1(W) + W J_1(U) K_0(W)\]</div>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>neff</strong> (<em>float</em>) – The effective index</p></li>
-<li><p><strong>nu</strong> (<em>int</em>) – The nu parameter of the mode</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>The effective index</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>The nu parameter of the mode</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Dimensionless boundary-condition residual. A guided TE solution
@@ -1665,12 +2171,24 @@ occurs at a root.</p>
 <div class="math notranslate nohighlight">
 \[U J_0(U) K_1(W)n_\mathrm{clad}^2
 + W J_1(U) K_0(W)n_\mathrm{core}^2\]</div>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>neff</strong> (<em>float</em>) – The effective index</p></li>
-<li><p><strong>nu</strong> (<em>int</em>) – The nu parameter of the mode</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>The effective index</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>The nu parameter of the mode</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Dimensionless boundary-condition residual. A guided TM solution
@@ -1686,12 +2204,24 @@ occurs at a root.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.two_layer.EffectiveIndexSolver.get_HE_EH_terms">
 <span class="sig-name descname"><span class="pre">get_HE_EH_terms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/two_layer/effective_index.html#EffectiveIndexSolver.get_HE_EH_terms"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.two_layer.EffectiveIndexSolver.get_HE_EH_terms" title="Link to this definition">#</a></dt>
 <dd><p>Return the common and splitting terms of the hybrid equations.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>neff</strong> (<em>float</em>) – The effective index</p></li>
-<li><p><strong>nu</strong> (<em>int</em>) – The nu parameter of the mode</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>The effective index</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>The nu parameter of the mode</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Dimensionless common boundary term and non-negative hybrid
@@ -1708,12 +2238,24 @@ characteristic residuals, respectively.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.two_layer.EffectiveIndexSolver.get_HE_equation">
 <span class="sig-name descname"><span class="pre">get_HE_equation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/two_layer/effective_index.html#EffectiveIndexSolver.get_HE_equation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.two_layer.EffectiveIndexSolver.get_HE_equation" title="Link to this definition">#</a></dt>
 <dd><p>Return the dimensionless HE characteristic-equation residual.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>neff</strong> (<em>float</em>) – The effective index</p></li>
-<li><p><strong>nu</strong> (<em>int</em>) – The nu parameter of the mode</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>The effective index</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>The nu parameter of the mode</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Boundary-condition residual; a guided HE solution occurs at a
@@ -1729,12 +2271,24 @@ root.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.two_layer.EffectiveIndexSolver.get_EH_equation">
 <span class="sig-name descname"><span class="pre">get_EH_equation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/two_layer/effective_index.html#EffectiveIndexSolver.get_EH_equation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.two_layer.EffectiveIndexSolver.get_EH_equation" title="Link to this definition">#</a></dt>
 <dd><p>Return the dimensionless EH characteristic-equation residual.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>neff</strong> (<em>float</em>) – The effective index</p></li>
-<li><p><strong>nu</strong> (<em>int</em>) – The nu parameter of the mode</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>The effective index</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>The nu parameter of the mode</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Boundary-condition residual; a guided EH solution occurs at a
@@ -1754,12 +2308,24 @@ root.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CutoffSolver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fiber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/three_layer/cutoff.html#CutoffSolver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.three_layer.CutoffSolver" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseSolver</span></code></p>
 <p>Solve normalized cutoffs for a three-layer step-index fiber.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>fiber</strong> (<a class="reference internal" href="fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a>) – Three-layer fiber to solve.</p></li>
-<li><p><strong>wavelength</strong> (<em>float</em>) – Reference vacuum wavelength in meters.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>fiber</strong> (<a class="reference internal" href="fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a>)</p></td>
+<td><p>Three-layer fiber to solve.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>wavelength</strong> (<em>float</em>)</p></td>
+<td><p>Reference vacuum wavelength in meters.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
@@ -1803,12 +2369,24 @@ and fields for the same geometry are handled by the multilayer solver.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.three_layer.CutoffSolver.get_parameters">
 <span class="sig-name descname"><span class="pre">get_parameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">V0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/three_layer/cutoff.html#CutoffSolver.get_parameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.three_layer.CutoffSolver.get_parameters" title="Link to this definition">#</a></dt>
 <dd><p>Compute layer and normalized-frequency parameters.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>V0</strong> (<em>float</em>) – The V0 parameter</p></li>
-<li><p><strong>nu</strong> (<em>int</em>) – Azimuthal mode order.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>V0</strong> (<em>float</em>)</p></td>
+<td><p>The V0 parameter</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>Azimuthal mode order.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The computed parameters</p>
@@ -1827,12 +2405,24 @@ and fields for the same geometry are handled by the multilayer solver.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">EffectiveIndexSolver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fiber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/multilayer/effective_index.html#EffectiveIndexSolver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.multilayer.EffectiveIndexSolver" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseSolver</span></code></p>
 <p>Solve effective indices for arbitrary multilayer step-index fibers.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>fiber</strong> (<a class="reference internal" href="fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a>) – Multilayer fiber to solve.</p></li>
-<li><p><strong>wavelength</strong> (<em>float</em>) – Vacuum wavelength in meters.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>fiber</strong> (<a class="reference internal" href="fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a>)</p></td>
+<td><p>Multilayer fiber to solve.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>wavelength</strong> (<em>float</em>)</p></td>
+<td><p>Vacuum wavelength in meters.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
@@ -1843,12 +2433,24 @@ or longitudinal tapering within a solve.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_neff_lower_boundary">
 <span class="sig-name descname"><span class="pre">get_neff_lower_boundary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_neff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/multilayer/effective_index.html#EffectiveIndexSolver.get_neff_lower_boundary"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_neff_lower_boundary" title="Link to this definition">#</a></dt>
 <dd><p>Gets the lower boundary for neff value.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – The mode to evaluate</p></li>
-<li><p><strong>delta_neff</strong> (<em>float</em>) – The delta neff</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>)</p></td>
+<td><p>The mode to evaluate</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>delta_neff</strong> (<em>float</em>)</p></td>
+<td><p>The delta neff</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The neff lower boundary.</p>
@@ -1863,12 +2465,24 @@ or longitudinal tapering within a solve.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.multilayer.EffectiveIndexSolver.solve">
 <span class="sig-name descname"><span class="pre">solve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_neff</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/multilayer/effective_index.html#EffectiveIndexSolver.solve"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.multilayer.EffectiveIndexSolver.solve" title="Link to this definition">#</a></dt>
 <dd><p>Find an effective-index root for a mode.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – Mode whose effective index is requested.</p></li>
-<li><p><strong>delta_neff</strong> (<em>float</em>) – Maximum effective-index search step.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>)</p></td>
+<td><p>Mode whose effective index is requested.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>delta_neff</strong> (<em>float</em>)</p></td>
+<td><p>Maximum effective-index search step.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Effective index, or <code class="docutils literal notranslate"><span class="pre">numpy.nan</span></code> when no valid interval exists.</p>
@@ -1883,12 +2497,24 @@ or longitudinal tapering within a solve.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.multilayer.EffectiveIndexSolver.solve_result">
 <span class="sig-name descname"><span class="pre">solve_result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_neff</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/multilayer/effective_index.html#EffectiveIndexSolver.solve_result"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.multilayer.EffectiveIndexSolver.solve_result" title="Link to this definition">#</a></dt>
 <dd><p>Solve an effective index and retain failure diagnostics.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – Mode whose effective index is requested.</p></li>
-<li><p><strong>delta_neff</strong> (<em>float</em>) – Maximum effective-index search step.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>)</p></td>
+<td><p>Mode whose effective index is requested.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>delta_neff</strong> (<em>float</em>)</p></td>
+<td><p>Maximum effective-index search step.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Root value, residual, search bracket, and status explanation.</p>
@@ -1904,13 +2530,27 @@ or longitudinal tapering within a solve.</p>
 <span class="sig-name descname"><span class="pre">get_LP_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/multilayer/effective_index.html#EffectiveIndexSolver.get_LP_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_LP_field" title="Link to this definition">#</a></dt>
 <dd><p>Gets the <span class="math notranslate nohighlight">\(LP_{
 u, m}\)</span> mode field.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>nu</strong> (<em>int</em>) – The nu parameter of the LP mode</p></li>
-<li><p><strong>neff</strong> (<em>float</em>) – The effective index</p></li>
-<li><p><strong>radius</strong> (<em>float</em>) – The radius for evaluation</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>The nu parameter of the LP mode</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>The effective index</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>radius</strong> (<em>float</em>)</p></td>
+<td><p>The radius for evaluation</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The LP electric and magnetic field in a tuple.</p>
@@ -1925,15 +2565,33 @@ u, m}\)</span> mode field.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_LP_field_from_parameters">
 <span class="sig-name descname"><span class="pre">get_LP_field_from_parameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eval_layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">C</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/multilayer/effective_index.html#EffectiveIndexSolver.get_LP_field_from_parameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_LP_field_from_parameters" title="Link to this definition">#</a></dt>
 <dd><p>Gets the LP field evaluation from parameters.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>eval_layer</strong> (<em>object</em>) – The layer at which the field is evaluated</p></li>
-<li><p><strong>radius</strong> (<em>float</em>) – The radius for evaluation</p></li>
-<li><p><strong>neff</strong> (<em>float</em>) – The effective index</p></li>
-<li><p><strong>nu</strong> (<em>int</em>) – The nu parameter of the LP mode</p></li>
-<li><p><strong>C</strong> (<em>tuple</em>) – Constants</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>eval_layer</strong> (<em>object</em>)</p></td>
+<td><p>The layer at which the field is evaluated</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>radius</strong> (<em>float</em>)</p></td>
+<td><p>The radius for evaluation</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>The effective index</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>The nu parameter of the LP mode</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>C</strong> (<em>tuple</em>)</p></td>
+<td><p>Constants</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The LP field.</p>
@@ -1948,13 +2606,27 @@ u, m}\)</span> mode field.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_TE_field">
 <span class="sig-name descname"><span class="pre">get_TE_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/multilayer/effective_index.html#EffectiveIndexSolver.get_TE_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_TE_field" title="Link to this definition">#</a></dt>
 <dd><p>Gets the transverse electric TE field.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>nu</strong> (<em>int</em>) – The radial parameter of the mode</p></li>
-<li><p><strong>neff</strong> (<em>float</em>) – The effective index of the mode</p></li>
-<li><p><strong>radius</strong> (<em>float</em>) – The radius at which field is evaluated</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>The radial parameter of the mode</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>The effective index of the mode</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>radius</strong> (<em>float</em>)</p></td>
+<td><p>The radius at which field is evaluated</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The TE field.</p>
@@ -1969,13 +2641,27 @@ u, m}\)</span> mode field.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_TM_field">
 <span class="sig-name descname"><span class="pre">get_TM_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/multilayer/effective_index.html#EffectiveIndexSolver.get_TM_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_TM_field" title="Link to this definition">#</a></dt>
 <dd><p>Gets the transverse magnetic TM field.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>nu</strong> (<em>int</em>) – The radial parameter of the mode</p></li>
-<li><p><strong>neff</strong> (<em>float</em>) – The effective index of the mode</p></li>
-<li><p><strong>radius</strong> (<em>float</em>) – The radius at which field is evaluated</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>The radial parameter of the mode</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>The effective index of the mode</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>radius</strong> (<em>float</em>)</p></td>
+<td><p>The radius at which field is evaluated</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The TM field.</p>
@@ -1990,13 +2676,27 @@ u, m}\)</span> mode field.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_EH_field">
 <span class="sig-name descname"><span class="pre">get_EH_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/multilayer/effective_index.html#EffectiveIndexSolver.get_EH_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_EH_field" title="Link to this definition">#</a></dt>
 <dd><p>Gets the hybrid EH field.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>nu</strong> (<em>int</em>) – The radial parameter of the mode</p></li>
-<li><p><strong>neff</strong> (<em>float</em>) – The effective index of the mode</p></li>
-<li><p><strong>radius</strong> (<em>float</em>) – The radius at which field is evaluated</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>The radial parameter of the mode</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>The effective index of the mode</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>radius</strong> (<em>float</em>)</p></td>
+<td><p>The radius at which field is evaluated</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The EH field.</p>
@@ -2011,13 +2711,27 @@ u, m}\)</span> mode field.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_HE_field">
 <span class="sig-name descname"><span class="pre">get_HE_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/multilayer/effective_index.html#EffectiveIndexSolver.get_HE_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_HE_field" title="Link to this definition">#</a></dt>
 <dd><p>Gets the hybrid HE field.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>nu</strong> (<em>int</em>) – The radial parameter of the mode</p></li>
-<li><p><strong>neff</strong> (<em>float</em>) – The effective index of the mode</p></li>
-<li><p><strong>radius</strong> (<em>float</em>) – The radius at which field is evaluated</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>The radial parameter of the mode</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>The effective index of the mode</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>radius</strong> (<em>float</em>)</p></td>
+<td><p>The radius at which field is evaluated</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The HE field.</p>
@@ -2032,12 +2746,24 @@ u, m}\)</span> mode field.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_LP_equation">
 <span class="sig-name descname"><span class="pre">get_LP_equation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/multilayer/effective_index.html#EffectiveIndexSolver.get_LP_equation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_LP_equation" title="Link to this definition">#</a></dt>
 <dd><p>Evaluate the multilayer LP characteristic equation.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>neff</strong> (<em>float</em>) – Trial effective index.</p></li>
-<li><p><strong>nu</strong> (<em>int</em>) – Azimuthal order.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>Trial effective index.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>Azimuthal order.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Characteristic-equation residual.</p>
@@ -2052,12 +2778,24 @@ u, m}\)</span> mode field.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_TE_equation">
 <span class="sig-name descname"><span class="pre">get_TE_equation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/multilayer/effective_index.html#EffectiveIndexSolver.get_TE_equation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_TE_equation" title="Link to this definition">#</a></dt>
 <dd><p>Evaluate the multilayer TE characteristic equation.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>neff</strong> (<em>float</em>) – Trial effective index.</p></li>
-<li><p><strong>nu</strong> (<em>int</em>) – Azimuthal order.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>Trial effective index.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>Azimuthal order.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Characteristic-equation residual.</p>
@@ -2072,12 +2810,24 @@ u, m}\)</span> mode field.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_TM_equation">
 <span class="sig-name descname"><span class="pre">get_TM_equation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/multilayer/effective_index.html#EffectiveIndexSolver.get_TM_equation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_TM_equation" title="Link to this definition">#</a></dt>
 <dd><p>Evaluate the multilayer TM characteristic equation.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>neff</strong> (<em>float</em>) – Trial effective index.</p></li>
-<li><p><strong>nu</strong> (<em>int</em>) – Azimuthal order.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>Trial effective index.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>Azimuthal order.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Characteristic-equation residual.</p>
@@ -2092,12 +2842,24 @@ u, m}\)</span> mode field.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_HE_equation">
 <span class="sig-name descname"><span class="pre">get_HE_equation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/multilayer/effective_index.html#EffectiveIndexSolver.get_HE_equation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_HE_equation" title="Link to this definition">#</a></dt>
 <dd><p>Evaluate the multilayer hybrid-mode characteristic equation.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>neff</strong> (<em>float</em>) – Trial effective index.</p></li>
-<li><p><strong>nu</strong> (<em>int</em>) – Azimuthal order.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>Trial effective index.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>Azimuthal order.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Determinant residual for the hybrid boundary conditions.</p>
@@ -2112,12 +2874,24 @@ u, m}\)</span> mode field.</p>
 <dt class="sig sig-object py" id="PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_EH_equation">
 <span class="sig-name descname"><span class="pre">get_EH_equation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/solver/multilayer/effective_index.html#EffectiveIndexSolver.get_EH_equation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.solver.multilayer.EffectiveIndexSolver.get_EH_equation" title="Link to this definition">#</a></dt>
 <dd><p>Evaluate the EH equation through the shared hybrid determinant.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>neff</strong> (<em>float</em>) – Trial effective index.</p></li>
-<li><p><strong>nu</strong> (<em>int</em>) – Azimuthal order.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
+<td><p>Trial effective index.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
+<td><p>Azimuthal order.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Hybrid characteristic-equation residual.</p>
@@ -2139,35 +2913,11 @@ u, m}\)</span> mode field.</p>
               
               
               
-                <footer class="prev-next-footer d-print-none">
-                  
-<div class="prev-next-area">
-    <a class="left-prev"
-       href="fields.html"
-       title="previous page">
-      <i class="fa-solid fa-angle-left"></i>
-      <div class="prev-next-info">
-        <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Fields and coordinates</p>
-      </div>
-    </a>
-    <a class="right-next"
-       href="fundamentals.html"
-       title="next page">
-      <div class="prev-next-info">
-        <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Modes and fundamentals</p>
-      </div>
-      <i class="fa-solid fa-angle-right"></i>
-    </a>
-</div>
-                </footer>
-              
             </div>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -2315,31 +3065,6 @@ u, m}\)</span> mode field.</p>
 </ul>
   </nav></div>
 
-  <div class="sidebar-secondary-item">
-
-  
-  <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PyFiberModes/edit/v1.0.2/docs/source/code/analysis.rst">
-      <i class="fa-solid fa-pencil"></i>
-      
-      
-        
-          Edit on GitHub
-        
-      
-    </a>
-  </div>
-</div>
-
-  <div class="sidebar-secondary-item">
-
-  <div class="tocsection sourcelink">
-    <a href="../_sources/code/analysis.rst.txt">
-      <i class="fa-solid fa-file-lines"></i> Show Source
-    </a>
-  </div>
-</div>
-
 </div></div>
               
             
@@ -2353,13 +3078,14 @@ u, m}\)</span> mode field.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
   
-    <div class="footer-items__start">
+  
+    <div class="footer-items__center">
       
         <div class="footer-item">
 
@@ -2372,7 +3098,6 @@ u, m}\)</span> mode field.</p>
 </div>
       
     </div>
-  
   
   
 </div>
