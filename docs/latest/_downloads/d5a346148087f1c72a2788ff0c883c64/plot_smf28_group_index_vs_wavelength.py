@@ -25,6 +25,7 @@ for wavelegnth in wavelength_list:
     data.append(dispersion)
 
 
+# %%
 figure, ax = plt.subplots(1, 1)
 
 ax.set(

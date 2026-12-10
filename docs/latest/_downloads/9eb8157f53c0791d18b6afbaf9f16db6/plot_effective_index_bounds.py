@@ -17,6 +17,7 @@ fiber = load_fiber("SMF28", wavelength=wavelengths[0])
 result = fiber.sweep(wavelengths, modes=(LP01,), metrics=("effective_index",))
 neff = result["effective_index"][:, 0]
 
+# %%
 figure, axis = plt.subplots()
 axis.plot(wavelengths.to("nanometer").magnitude, neff, label=r"$n_\mathrm{eff}$")
 axis.axhline(fiber.minimum_index, linestyle="--", label="minimum material index")

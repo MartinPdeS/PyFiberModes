@@ -23,6 +23,7 @@ start = perf_counter()
 fiber.get_effective_index(LP01)
 cached_time = perf_counter() - start
 
+# %%
 figure, axis = plt.subplots()
 axis.bar(("First solution", "Cached lookup"), (uncached_time, cached_time))
 axis.set(ylabel="Elapsed time [s]", title="Geometry-aware modal cache")

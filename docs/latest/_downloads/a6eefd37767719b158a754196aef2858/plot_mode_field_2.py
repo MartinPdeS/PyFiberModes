@@ -26,6 +26,7 @@ fiber = fiber.scale(3.5)
 radius_list = numpy.linspace(0, 2 * fiber.radius, 200)
 
 
+# %%
 figure, ax = plt.subplots(1, 1)
 
 ax.set(

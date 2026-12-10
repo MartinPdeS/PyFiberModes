@@ -15,6 +15,7 @@ from PyFiberModes import HE11, TE01, TM01, HE21, EH11, HE31, HE12, HE22, HE32
 from PyFiberModes.fundamentals import get_U_parameter
 import matplotlib.pyplot as plt
 
+# %%
 figure, ax = plt.subplots(1, 1)
 
 ax.set(

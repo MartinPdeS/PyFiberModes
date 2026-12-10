@@ -24,18 +24,7 @@ Guided-mode discovery
 Discover the supported linearly polarized modes and compare their effective
 indices at one wavelength.
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-24
-
-
-
-.. image-sg:: /gallery/analysis/images/sphx_glr_plot_guided_mode_discovery_001.png
-   :alt: SMF-28 at 1310 nm
-   :srcset: /gallery/analysis/images/sphx_glr_plot_guided_mode_discovery_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 8-19
 
 .. code-block:: Python
 
@@ -50,6 +39,17 @@ indices at one wavelength.
     modes = find_modes(fiber, families=("LP",), max_nu=3, max_m=3)
     effective_indices = [fiber.get_effective_index(mode) for mode in modes]
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 20-25
+
+.. code-block:: Python
+
     figure, axis = plt.subplots()
     axis.bar([str(mode) for mode in modes], effective_indices)
     axis.set(xlabel="Guided mode", ylabel="Effective index", title="SMF-28 at 1310 nm")
@@ -57,9 +57,20 @@ indices at one wavelength.
     plt.show()
 
 
+
+.. image-sg:: /gallery/analysis/images/sphx_glr_plot_guided_mode_discovery_001.png
+   :alt: SMF-28 at 1310 nm
+   :srcset: /gallery/analysis/images/sphx_glr_plot_guided_mode_discovery_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.032 seconds)
+   **Total running time of the script:** (0 minutes 0.054 seconds)
 
 
 .. _sphx_glr_download_gallery_analysis_plot_guided_mode_discovery.py:

@@ -23,18 +23,7 @@ Specialty-fiber catalog
 
 Compare the layer indices of several bundled dispersion-compensating fibers.
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-35
-
-
-
-.. image-sg:: /gallery/specialty_fibers/images/sphx_glr_plot_specialty_fiber_catalog_001.png
-   :alt: Bundled specialty-fiber designs
-   :srcset: /gallery/specialty_fibers/images/sphx_glr_plot_specialty_fiber_catalog_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 7-20
 
 .. code-block:: Python
 
@@ -50,6 +39,17 @@ Compare the layer indices of several bundled dispersion-compensating fibers.
     layer_indices = np.asarray(
         [[layer.refractive_index for layer in fiber.layers] for fiber in fibers]
     )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 21-36
+
+.. code-block:: Python
 
     figure, axis = plt.subplots()
     positions = np.arange(len(fiber_names))
@@ -68,9 +68,20 @@ Compare the layer indices of several bundled dispersion-compensating fibers.
     plt.show()
 
 
+
+.. image-sg:: /gallery/specialty_fibers/images/sphx_glr_plot_specialty_fiber_catalog_001.png
+   :alt: Bundled specialty-fiber designs
+   :srcset: /gallery/specialty_fibers/images/sphx_glr_plot_specialty_fiber_catalog_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.047 seconds)
+   **Total running time of the script:** (0 minutes 0.084 seconds)
 
 
 .. _sphx_glr_download_gallery_specialty_fibers_plot_specialty_fiber_catalog.py:

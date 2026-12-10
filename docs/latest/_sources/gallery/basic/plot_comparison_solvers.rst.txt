@@ -40,7 +40,7 @@ Comparing two and three layers
 Imports
 ~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-56
+.. GENERATED FROM PYTHON SOURCE LINES 11-46
 
 .. code-block:: Python
 
@@ -79,6 +79,17 @@ Imports
         data_3L.append(neff_3L)
 
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 47-57
+
+.. code-block:: Python
+
     figure, ax = plt.subplots(1, 1, figsize=(10, 6))
 
     ax.set_xlabel('Inverse taper ratio [ITR]')
@@ -104,7 +115,7 @@ Imports
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 17.364 seconds)
+   **Total running time of the script:** (0 minutes 32.315 seconds)
 
 
 .. _sphx_glr_download_gallery_basic_plot_comparison_solvers.py:

@@ -16,6 +16,7 @@ fiber = load_fiber("SMF28", wavelength=1310e-9 * ureg.meter)
 modes = find_modes(fiber, families=("LP",), max_nu=3, max_m=3)
 effective_indices = [fiber.get_effective_index(mode) for mode in modes]
 
+# %%
 figure, axis = plt.subplots()
 axis.bar([str(mode) for mode in modes], effective_indices)
 axis.set(xlabel="Guided mode", ylabel="Effective index", title="SMF-28 at 1310 nm")

@@ -31,6 +31,7 @@ field = Field(
     n_point=201
 )
 
+# %%
 figure = field.plot(plot_type=['Ex', 'Ey'])
 # figure = field.plot(plot_type=['Ex', 'Ey', 'Ez', 'Er', 'Ephi'])
 

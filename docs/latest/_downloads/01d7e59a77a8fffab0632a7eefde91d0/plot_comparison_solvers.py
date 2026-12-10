@@ -43,6 +43,7 @@ for j, itr in enumerate(itr_list):
     data_3L.append(neff_3L)
 
 
+# %%
 figure, ax = plt.subplots(1, 1, figsize=(10, 6))
 
 ax.set_xlabel('Inverse taper ratio [ITR]')

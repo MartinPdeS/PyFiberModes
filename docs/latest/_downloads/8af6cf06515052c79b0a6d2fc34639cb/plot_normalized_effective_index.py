@@ -24,6 +24,7 @@ normalized_index = (
     / (core_index**2 - cladding_index**2)
 )
 
+# %%
 figure, axis = plt.subplots()
 axis.plot(wavelengths.to("nanometer").magnitude, normalized_index)
 axis.axhspan(0, 1, alpha=0.12, label="guided interval")

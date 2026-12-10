@@ -23,6 +23,7 @@ for size in sizes:
     field.get_components(("Ex", "Ey", "Ez"))
     elapsed.append(perf_counter() - start)
 
+# %%
 figure, axis = plt.subplots()
 axis.plot(sizes, elapsed, marker="o")
 axis.set(xlabel="Grid width [points]", ylabel="Elapsed time [s]", title="Field evaluation")

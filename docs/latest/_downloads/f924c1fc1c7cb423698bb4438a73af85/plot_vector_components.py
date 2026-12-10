@@ -15,6 +15,7 @@ fiber = load_fiber("SMF28", wavelength=1550e-9 * ureg.meter)
 field = fiber.get_mode_field(HE11, limit=12e-6 * ureg.meter, n_point=151)
 components = field.get_components(("Ex", "Ey", "Ez"))
 
+# %%
 figure, axes = plt.subplots(1, 3, figsize=(10, 3), constrained_layout=True)
 for axis, (name, values) in zip(axes, components.items()):
     image = axis.imshow(values.to("volt / meter").magnitude.real, origin="lower", cmap="RdBu_r")

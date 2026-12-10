@@ -81,12 +81,23 @@ Here we create the different fiber design that we want to explore
 
 Preparing the figure
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-51
+.. GENERATED FROM PYTHON SOURCE LINES 26-29
 
 .. code-block:: Python
 
     radius_list = numpy.linspace(0, 2 * fiber.radius, 200)
 
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 30-52
+
+.. code-block:: Python
 
     figure, ax = plt.subplots(1, 1)
 
@@ -132,7 +143,7 @@ Preparing the figure
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.098 seconds)
+   **Total running time of the script:** (0 minutes 0.182 seconds)
 
 
 .. _sphx_glr_download_gallery_basic_plot_mode_field_2.py:

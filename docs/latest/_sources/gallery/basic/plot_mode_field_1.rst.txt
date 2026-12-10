@@ -60,7 +60,7 @@ Generating the fiber structures
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Here we create the different fiber design that we want to explore
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-39
+.. GENERATED FROM PYTHON SOURCE LINES 18-34
 
 .. code-block:: Python
 
@@ -79,6 +79,17 @@ Here we create the different fiber design that we want to explore
         limit=10e-6 * ureg.meter,
         n_point=201
     )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 35-40
+
+.. code-block:: Python
 
     figure = field.plot(plot_type=['Ex', 'Ey'])
     # figure = field.plot(plot_type=['Ex', 'Ey', 'Ez', 'Er', 'Ephi'])
@@ -100,7 +111,7 @@ Here we create the different fiber design that we want to explore
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.092 seconds)
+   **Total running time of the script:** (0 minutes 0.154 seconds)
 
 
 .. _sphx_glr_download_gallery_basic_plot_mode_field_1.py:
