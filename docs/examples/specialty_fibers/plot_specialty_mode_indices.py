@@ -15,6 +15,7 @@ fiber = load_fiber("DCF1300S_20", wavelength=1550e-9 * ureg.meter)
 modes = (LP01, LP11, LP21)
 effective_indices = [fiber.get_effective_index(mode) for mode in modes]
 
+# %%
 figure, axis = plt.subplots()
 axis.bar([str(mode) for mode in modes], effective_indices)
 axis.set(

@@ -17,6 +17,7 @@ layer_indices = np.asarray(
     [[layer.refractive_index for layer in fiber.layers] for fiber in fibers]
 )
 
+# %%
 figure, axis = plt.subplots()
 positions = np.arange(len(fiber_names))
 width = 0.24

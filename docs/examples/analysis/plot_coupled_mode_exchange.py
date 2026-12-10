@@ -15,6 +15,7 @@ z = np.linspace(0, 40, 400) * ureg.meter
 system = CoupledModeSystem(betas=np.array([0, 0]) / ureg.meter, coupling=np.array([[0, 0.12], [0.12, 0]]) / ureg.meter)
 result = system.propagate(initial=[1, 0], z=z)
 
+# %%
 figure, axis = plt.subplots()
 axis.plot(z.to("meter").magnitude, result.powers[:, 0], label="mode 1")
 axis.plot(z.to("meter").magnitude, result.powers[:, 1], label="mode 2")

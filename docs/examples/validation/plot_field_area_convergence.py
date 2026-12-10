@@ -20,6 +20,7 @@ for grid_size in grid_sizes:
     field = fiber.get_mode_field(HE11, limit=15e-6 * ureg.meter, n_point=grid_size)
     areas.append(field.get_effective_area().to("micrometer ** 2").magnitude)
 
+# %%
 figure, axis = plt.subplots()
 axis.plot(grid_sizes, areas, marker="o")
 axis.set(xlabel="Grid width [points]", ylabel="Effective area [µm²]")

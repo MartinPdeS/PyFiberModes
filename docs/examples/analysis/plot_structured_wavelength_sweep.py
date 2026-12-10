@@ -20,6 +20,7 @@ result = fiber.sweep(
     metrics=("effective_index", "group_index"),
 )
 
+# %%
 figure, axis = plt.subplots()
 axis.plot(wavelengths.to("nanometer").magnitude, result["effective_index"][:, 0], label="effective index")
 axis.plot(wavelengths.to("nanometer").magnitude, result["group_index"][:, 0], label="group index")

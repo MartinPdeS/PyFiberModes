@@ -18,6 +18,7 @@ field = fiber.get_mode_field(HE11, limit=15e-6 * ureg.meter, n_point=151)
 radii = np.linspace(0.5e-6, 14e-6, 80) * ureg.meter
 confinement = [field.get_confinement_factor(radius) for radius in radii]
 
+# %%
 figure, axis = plt.subplots()
 axis.plot(radii.to("micrometer").magnitude, confinement)
 axis.set(

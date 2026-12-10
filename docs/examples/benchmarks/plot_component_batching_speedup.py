@@ -28,6 +28,7 @@ start = perf_counter()
 batched_field.get_components(components)
 batched_time = perf_counter() - start
 
+# %%
 figure, axis = plt.subplots()
 axis.bar(("Separate calls", "Batched request"), (separate_time, batched_time))
 axis.set(ylabel="Elapsed time [s]", title="Three electric-field components")

@@ -17,6 +17,7 @@ fiber = load_fiber("SMF28", wavelength=1550e-9 * ureg.meter)
 field = fiber.get_mode_field(HE11, limit=12e-6 * ureg.meter, n_point=121)
 angles = (0, np.pi / 4, np.pi / 2)
 
+# %%
 figure, axes = plt.subplots(1, 3, figsize=(9, 3), constrained_layout=True)
 for axis, angle in zip(axes, angles):
     component = field.Ex(theta=angle * ureg.radian).to("volt / meter").magnitude.real
