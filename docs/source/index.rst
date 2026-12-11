@@ -5,6 +5,13 @@ PyFiberModes documentation
    :width: 620
    :align: center
    :alt: PyFiberModes logo
+   :class: only-light
+
+.. image:: _static/logo-dark.png
+   :width: 620
+   :align: center
+   :alt: PyFiberModes logo
+   :class: only-dark
 
 Calculate guided modes in circular step-index fibers, sample their electric
 and magnetic fields, and propagate coupled modal amplitudes. The examples use

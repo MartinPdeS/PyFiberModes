@@ -27,6 +27,7 @@ globals().update(
         version="auto",
         repository="MartinPdeS/PyFiberModes",
         logo="_static/logo.png",
+        html_theme_options={"logo": {"image_dark": "_static/logo-dark.png"}},
         favicon="_static/favicon.png",
         gallery_sections=gallery_sections,
         gallery_default_thumb="_static/thumbnail.png",
