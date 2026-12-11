@@ -6,6 +6,8 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-12-11
+
 ## [1.0.5] - 2026-12-10
 
 ## [1.0.4] - 2026-12-08
@@ -193,7 +195,8 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Established the current tagged baseline for subsequent documented releases.
 
-[Unreleased]: https://github.com/MartinPdeS/PyFiberModes/compare/v1.0.5...HEAD
+[Unreleased]: https://github.com/MartinPdeS/PyFiberModes/compare/v1.0.6...HEAD
+[1.0.6]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.0.6
 [1.0.5]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.0.5
 [1.0.4]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.0.4
 [1.0.3]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.0.3
