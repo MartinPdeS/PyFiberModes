@@ -14,6 +14,12 @@ from TypedUnit import (
     ureg,
 )
 
+# SI speed of light (m/s, exact) and CODATA 2022 vacuum constants
+# (F/m and H/m). Keep the field and solver normalizations identical.
+c = 299792458.0
+epsilon_0 = 8.8541878188e-12
+mu_0 = 1.25663706127e-6
+
 __all__ = [
     "ureg",
     "Quantity",
@@ -50,6 +56,27 @@ def scalar(value, unit, name):
     if np.ndim(result):
         raise ValueError(f"{name} must be scalar")
     return float(result)
+
+
+def positive_length(*, value: Length, name: str) -> float:
+    """Validate a scalar length and return its positive finite value in meters.
+
+    Parameters
+    ----------
+    value : Length
+        Physical length with explicit units.
+    name : str
+        Parameter name used in validation errors.
+
+    Returns
+    -------
+    float
+        Length in meters.
+    """
+    meters = scalar(value, "meter", name)
+    if not np.isfinite(meters) or meters <= 0:
+        raise ValueError(f"{name} must be positive and finite")
+    return meters
 
 
 MODAL_UNITS = {

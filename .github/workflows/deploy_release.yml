@@ -18,12 +18,18 @@ jobs:
       documentation: true
       documentation_package_name: PyFiberModes
       documentation_python_version: "3.11"
-      documentation_apt_package: xvfb jq
+      documentation_apt_package: gfortran xvfb jq
       documentation_retain_versions: 5
       debug: true
-      pypi_package_type: pure
+      pypi_package_type: compiled
+      pypi_macos_install_fortran: true
+      pypi_mingw_package: |
+        mingw-w64-x86_64-toolchain
+        mingw-w64-x86_64-ninja
+        mingw-w64-x86_64-gcc-fortran
+        mingw-w64-x86_64-pkg-config
       pypi_python_version: "3.11"
-      pypi_test_command: 'python -c "import PyFiberModes"'
+      pypi_test_command: 'python -c "import PyFiberModes._radial, PyFiberModes._bessel"'
       release_validation_command: |
         python -m pip install "martinpdes-maintenance"
         python -m martinpdes_maintenance.cli check --version "${GITHUB_REF_NAME}"

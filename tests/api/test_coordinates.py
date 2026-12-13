@@ -53,7 +53,7 @@ def test_generate_from_square():
     n_points = 10
 
     # Generate square coordinates
-    coords = CartesianCoordinates.generate_from_square(length * ureg.meter, tuple(value * ureg.meter for value in center), n_points)
+    coords = CartesianCoordinates.generate_from_square(length=length * ureg.meter, center=tuple(value * ureg.meter for value in center), n_points=n_points)
 
     # Assertions
     assert coords.is_structured
@@ -99,7 +99,7 @@ def test_shift_coordinates():
     shift = (1, -1, 2)
 
     cartesian = CartesianCoordinates(x=x * ureg.meter, y=y * ureg.meter, z=z * ureg.meter)
-    cartesian.shift_coordinates(np.array(shift) * ureg.meter)
+    cartesian.shift_coordinates(shift=np.array(shift) * ureg.meter)
 
     # Assertions
     np.testing.assert_array_equal(cartesian.x.magnitude, x + shift[0])
@@ -115,7 +115,7 @@ def test_scale_coordinates():
     scale = (2, 0.5, 1.5)
 
     cartesian = CartesianCoordinates(x=x * ureg.meter, y=y * ureg.meter, z=z * ureg.meter)
-    cartesian.scale_coordinates(scale)
+    cartesian.scale_coordinates(scale=scale)
 
     # Assertions
     np.testing.assert_array_equal(cartesian.x.magnitude, x * scale[0])

@@ -2,12 +2,10 @@
 
 from dataclasses import dataclass
 import numpy as np
-
-from PyFiberModes import _coordinates
-from PyFiberModes.units import Angle, Length, magnitude, quantity
+from PyFiberModes.units import Angle, Length, magnitude, positive_length, quantity, scalar
 
 
-@dataclass
+@dataclass(kw_only=True)
 class CylindricalCoordinates:
     """Cylindrical positions with length-valued rho/z and angle-valued phi."""
 
@@ -34,7 +32,7 @@ class CylindricalCoordinates:
         return self
 
 
-@dataclass
+@dataclass(kw_only=True)
 class CartesianCoordinates:
     """Cartesian positions with explicit length units on every axis."""
 
@@ -54,17 +52,6 @@ class CartesianCoordinates:
                     np.asarray(magnitude(getattr(self, name), "meter", name), dtype=float), "meter"
                 ),
             )
-
-    @classmethod
-    def _from_si(cls, coordinates):
-        """Attach length units to a numerical coordinate grid."""
-        return cls(
-            x=quantity(coordinates.x, "meter"),
-            y=quantity(coordinates.y, "meter"),
-            z=quantity(coordinates.z, "meter"),
-            is_structured=coordinates.is_structured,
-            is_3D=coordinates.is_3D,
-        )
 
     @property
     def x_boundaries(self):
@@ -91,38 +78,29 @@ class CartesianCoordinates:
         return quantity(np.diff(np.unique(self.y.magnitude))[0], self.y.units)
 
     @classmethod
-    def generate_from_square(cls, length: Length, center=None, n_points: int = 100):
+    def generate_from_square(cls, *, length: Length, center=None, n_points: int = 100):
         """Generate a square grid with a length-valued side and center."""
         center_si = (
             (0.0, 0.0)
             if center is None
-            else tuple(magnitude(item, "meter", "center") for item in center)
+            else tuple(scalar(item, "meter", "center") for item in center)
         )
-        return cls._from_si(
-            _coordinates.CartesianCoordinates.generate_from_square(
-                length=magnitude(length, "meter", "length"),
-                center=center_si,
-                n_points=n_points,
-            )
-        )
+        half = positive_length(value=length, name="length") / 2
+        axis = np.linspace(-half, half, n_points)
+        x, y = np.meshgrid(axis + center_si[0], axis + center_si[1], indexing="ij")
+        return cls(x=quantity(x, "meter"), y=quantity(y, "meter"), z=quantity(np.zeros_like(x), "meter"),
+                   is_structured=True)
 
     @classmethod
-    def generate_from_boundaries(cls, x_limits, y_limits, z_limits, x_points, y_points, z_points):
+    def generate_from_boundaries(cls, *, x_limits, y_limits, z_limits, x_points, y_points, z_points):
         """Generate a structured grid from length-valued axis limits."""
         limits = [
             tuple(magnitude(item, "meter", "limits") for item in axis)
             for axis in (x_limits, y_limits, z_limits)
         ]
-        return cls._from_si(
-            _coordinates.CartesianCoordinates.generate_from_boundaries(
-                x_limits=limits[0],
-                y_limits=limits[1],
-                z_limits=limits[2],
-                x_points=x_points,
-                y_points=y_points,
-                z_points=z_points,
-            )
-        )
+        axes = [quantity(np.linspace(*bounds, size), "meter")
+                for bounds, size in zip(limits, (x_points, y_points, z_points), strict=True)]
+        return cls(x=axes[0], y=axes[1], z=axes[2], is_structured=True, is_3D=True)
 
     def to_cylindrical(self):
         """Convert positions to cylindrical coordinates."""
@@ -138,7 +116,7 @@ class CartesianCoordinates:
         self.y -= self.y.mean()
         self.z -= self.z.mean()
 
-    def shift_coordinates(self, shift):
+    def shift_coordinates(self, *, shift):
         """Shift the grid by three length-valued displacements."""
         # Validate all inputs before mutating the grid.
         values = [quantity(magnitude(item, "meter", "shift"), "meter") for item in shift]
@@ -146,7 +124,7 @@ class CartesianCoordinates:
         self.y += values[1]
         self.z += values[2]
 
-    def scale_coordinates(self, scale):
+    def scale_coordinates(self, *, scale):
         """Scale axes by dimensionless factors."""
         self.x *= float(scale[0])
         self.y *= float(scale[1])

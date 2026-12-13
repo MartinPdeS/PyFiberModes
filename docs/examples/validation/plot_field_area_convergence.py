@@ -12,12 +12,12 @@ import matplotlib.pyplot as plt
 from PyFiberModes import HE11
 from PyFiberModes.fiber import load_fiber
 
-fiber = load_fiber("SMF28", wavelength=1550e-9 * ureg.meter)
+fiber = load_fiber(fiber_name="SMF28", wavelength=1550e-9 * ureg.meter)
 grid_sizes = (41, 61, 81, 101, 121)
 areas = []
 
 for grid_size in grid_sizes:
-    field = fiber.get_mode_field(HE11, limit=15e-6 * ureg.meter, n_point=grid_size)
+    field = fiber.get_mode_field(mode=HE11, limit=15e-6 * ureg.meter, n_point=grid_size)
     areas.append(field.get_effective_area().to("micrometer ** 2").magnitude)
 
 # %%

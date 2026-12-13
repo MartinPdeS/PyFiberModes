@@ -15,7 +15,7 @@ jobs:
     uses: MartinPdeS/MPSActions/.github/workflows/publish_coverage.yml@v2
     with:
       python-version: "3.11"
-      apt-package: xvfb
+      apt-package: gfortran xvfb
       coverage-package: PyFiberModes
     secrets:
       _GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

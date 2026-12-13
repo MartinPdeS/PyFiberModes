@@ -20,7 +20,7 @@ def test_fiber_factory():
         index=(numpy.linspace(1.464, 1.494, 10)) * ureg.dimensionless
     )
 
-    factory.add_layer(name="cladding", index=1.4444 * ureg.dimensionless)
+    factory.add_layer(name="cladding", radius=float("inf") * ureg.m, index=1.4444 * ureg.dimensionless)
 
     print(factory)
 

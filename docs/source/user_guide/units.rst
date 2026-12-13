@@ -20,16 +20,16 @@ to the package.
      - ``1.444`` or ``0.14``
    * - Propagation constant :math:`\beta`
      - rad/m
-     - ``fiber.get_propagation_constant(mode)``
+     - ``fiber.get_propagation_constant(mode=mode)``
    * - Phase or group velocity
      - m/s
-     - ``fiber.get_group_velocity(mode)``
+     - ``fiber.get_group_velocity(mode=mode)``
    * - Group-velocity dispersion
      - s\ :sup:`2`/m
-     - ``fiber.get_group_velocity_dispersion(mode)``
+     - ``fiber.get_group_velocity_dispersion(mode=mode)``
    * - Dispersion
      - ps/(nm km)
-     - ``fiber.get_dispersion(mode)``
+     - ``fiber.get_dispersion(mode=mode)``
    * - Effective area
      - m\ :sup:`2`
      - Multiply by ``1e12`` for :math:`\mu\mathrm{m}^2`

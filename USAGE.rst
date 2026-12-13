@@ -1,6 +1,8 @@
 PyFiberModes usage guide
 ========================
 
+Run these sections in order in the same interpreter.
+
 First mode calculation
 ----------------------
 
@@ -10,20 +12,18 @@ Results also carry units, using the shared TypedUnit registry as in PyMieSim.
 
 .. code-block:: python
 
-   from PyFiberModes.units import ureg
+   from TypedUnit import ureg
+   from PyFiberModes import LP01, load_fiber
 
-   from PyFiberModes import LP01
-   from PyFiberModes.fiber import load_fiber
+   fiber = load_fiber(fiber_name="SMF28", wavelength=1550e-9 * ureg.meter)
 
-   fiber = load_fiber("SMF28", wavelength=1550e-9 * ureg.meter)
-
-   effective_index = fiber.get_effective_index(LP01)
-   propagation_constant = fiber.get_propagation_constant(LP01)
-   dispersion = fiber.get_dispersion(LP01)
+   effective_index = fiber.get_effective_index(mode=LP01)
+   propagation_constant = fiber.get_propagation_constant(mode=LP01)
+   dispersion = fiber.get_dispersion(mode=LP01)
 
    print(f"n_eff = {effective_index:.9f}")
    print(f"beta  = {propagation_constant:.6e}")
-   print(f"D     = {dispersion:.3f}")
+   print(f"Waveguide dispersion = {dispersion:.3f}")
 
 ``load_fiber`` accepts the stem of any YAML definition in
 ``PyFiberModes/fiber_files``. A fiber can also be assembled programmatically
@@ -38,8 +38,6 @@ fiber index:
 
 .. code-block:: python
 
-   from PyFiberModes.units import ureg
-
    modes = fiber.find_modes(
        families=("LP",),
        max_nu=4,
@@ -47,7 +45,7 @@ fiber index:
    )
 
    for mode in modes:
-       print(mode, fiber.get_effective_index(mode))
+       print(mode, fiber.get_effective_index(mode=mode))
 
 Keeping ``max_nu`` and ``max_m`` close to the physically relevant range avoids
 unnecessary root searches, especially for wavelength sweeps.
@@ -56,24 +54,23 @@ Wavelength sweeps
 -----------------
 
 Modal quantities can be evaluated over a wavelength grid without mutating the
-original fiber. Results are dense arrays whose rows correspond to parameter
+original fiber. This sweep holds the material indices fixed. For wavelength-dependent
+materials use the catalog name in ``Experiment``. Results are dense arrays whose rows correspond to parameter
 values and whose columns correspond to modes.
 
 .. code-block:: python
-
-   from PyFiberModes.units import ureg
 
    import numpy as np
 
    wavelengths = np.linspace(1260e-9, 1650e-9, 101) * ureg.meter
    result = fiber.sweep(
-       wavelengths,
+       parameters=wavelengths,
        modes=modes,
        metrics=("effective_index", "dispersion", "group_index"),
    )
 
    neff = result["effective_index"]
-   lp01_data = result.for_mode(LP01)
+   lp01_data = result.for_mode(mode=LP01)
    records = result.as_records()
 
 ``neff.shape`` is ``(101, len(modes))``. Missing or unguided solutions are
@@ -85,8 +82,6 @@ Fields and power
 Create a two-dimensional field grid from a solved mode:
 
 .. code-block:: python
-
-   from PyFiberModes.units import ureg
 
    field = fiber.get_mode_field(
        mode=LP01,
@@ -117,8 +112,6 @@ scalar value to minimize.
 
 .. code-block:: python
 
-   from PyFiberModes.units import ureg
-
    from PyFiberModes import DesignParameter, optimize_fiber
 
    core_radius = DesignParameter.layer_radius(
@@ -127,11 +120,11 @@ scalar value to minimize.
    )
 
    design = optimize_fiber(
-       fiber,
+       fiber=fiber,
        parameters=[core_radius],
-       objective=lambda candidate: abs(candidate.get_dispersion(LP01).to("ps / nm / km").magnitude),
+       objective=lambda candidate: abs(candidate.get_dispersion(mode=LP01).to("ps / nm / km").magnitude),
        constraints=(
-           lambda candidate: candidate.get_effective_index(LP01)
+           lambda candidate: candidate.get_effective_index(mode=LP01)
            - candidate.last_layer.refractive_index,
        ),
        method="differential_evolution",
@@ -154,22 +147,19 @@ electric field. Modal amplitudes then evolve according to
 
 .. code-block:: python
 
-   from PyFiberModes.units import ureg
-
-   import numpy as np
    from PyFiberModes import CoupledModeSystem
 
-   multimode_fiber = load_fiber("test_multimode_fiber", wavelength=1550e-9 * ureg.meter)
+   multimode_fiber = load_fiber(fiber_name="test_multimode_fiber", wavelength=1550e-9 * ureg.meter)
    multimode_modes = multimode_fiber.find_modes(
        families=("LP",),
        max_nu=3,
        max_m=2,
    )
    selected_modes = multimode_modes[:2]
-   fields = [multimode_fiber.get_mode_field(mode, n_point=151) for mode in selected_modes]
-   betas = [multimode_fiber.get_propagation_constant(mode) for mode in selected_modes]
+   fields = [multimode_fiber.get_mode_field(mode=mode, n_point=151) for mode in selected_modes]
+   betas = [multimode_fiber.get_propagation_constant(mode=mode) for mode in selected_modes]
    relative_betas = ureg.Quantity.from_list(betas) - betas[0]
-   mode_overlap = fields[0].overlap(fields[1])
+   mode_overlap = fields[0].overlap(other=fields[1])
 
    coupling = np.array([
        [0.0, 0.25],
@@ -183,18 +173,18 @@ electric field. Modal amplitudes then evolve according to
 
 ``coupling`` may also be a callable receiving the longitudinal position and
 returning a coupling matrix, enabling tapered or otherwise varying systems.
-Use ``field_a.overlap(field_b)`` or ``PyFiberModes.coupling_matrix`` to derive
+Use ``field_a.overlap(other=field_b)`` or ``PyFiberModes.coupling_matrix`` to derive
 normalized overlaps from compatible field grids.
 
 Scope and limitations
 ---------------------
 
-PyFiberModes currently models concentric step-index layers. It is not a
-general finite-element solver for elliptical cores, photonic-crystal fibers,
-arbitrary two-dimensional index maps, bends, or complex leaky modes. Numerical
-derivatives used for group and dispersion quantities can also become sensitive
-near modal cutoff. Convergence should be checked by varying wavelength spacing,
-field extent, and field resolution for publication-quality calculations.
+Use the analytical solvers for concentric step-index fibers and the radial
+solver for scalar LP modes of smooth circular profiles. For bends and
+resonances, read the assumptions and convergence checks in the
+`experiments guide <https://martinpdes.github.io/PyFiberModes/docs/latest/experiments.html>`__.
+Near cutoff, repeat calculations with finer wavelength steps and larger
+field windows before reporting derivatives or integrals.
 
 API stability
 -------------

@@ -1,7 +1,9 @@
 """Mode-family definitions and immutable mode identifiers."""
 
 from enum import Enum
-from dataclasses import dataclass
+from functools import partial
+from PyFiberModes import _solver
+from PyFiberModes.exceptions import ValidationError
 
 
 class Family(str, Enum):
@@ -14,8 +16,7 @@ class Family(str, Enum):
     TM = "TM"
 
 
-@dataclass(frozen=True, eq=True)
-class Mode():
+class Mode(_solver.Mode):
     """Identify one circular-fiber propagation mode.
 
     Parameters
@@ -25,48 +26,50 @@ class Mode():
     nu : int
         Non-negative azimuthal order.
     m : int
-        Non-negative radial order.
+        Positive radial order.
     """
-    family: str | Family
-    """ Family of the mode """
-    nu: int
-    """ Parameter of the mode. It often corresponds to the parameter of the radial Bessel functions. """
-    m: int
-    """ Radial order of the mode (positive integer). It corresponds to the number of concentric rings in the mode fields. """
+    __slots__ = ()
 
-    def __post_init__(self):
-        """Validate the mode family and modal orders.
-
-        Raises
-        ------
-        ValidationError
-            If the family is unknown, ``nu`` is negative, or ``m`` is not a
-            positive integer.
-        """
-        from PyFiberModes.exceptions import ValidationError
-
+    def __init__(self, *, family, nu, m):
+        """Validate a family label and initialize immutable native orders."""
         try:
-            family = self.family if isinstance(self.family, Family) else Family(self.family)
+            label = Family(family).value
         except (TypeError, ValueError) as error:
-            choices = ", ".join(member.value for member in Family)
-            raise ValidationError(
-                f"unknown mode family {self.family!r}; expected one of {choices}"
-            ) from error
-        if not isinstance(self.nu, int) or isinstance(self.nu, bool) or self.nu < 0:
+            raise ValidationError(f"unknown mode family {family!r}") from error
+        if not isinstance(nu, int) or isinstance(nu, bool) or nu < 0:
             raise ValidationError("nu must be a non-negative integer")
-        if not isinstance(self.m, int) or isinstance(self.m, bool) or self.m < 1:
+        if not isinstance(m, int) or isinstance(m, bool) or m < 1:
             raise ValidationError("m must be a positive integer")
+        super().__init__(label, nu, m)
 
-        object.__setattr__(self, "family", family.value)
+    def __reduce__(self):
+        """Reconstruct a mode from its immutable native identity."""
+        return partial(Mode, family=self.family, nu=self.nu, m=self.m), ()
 
-    def __repr__(self) -> str:
-        """Return the compact family-and-order representation.
 
-        Returns
-        -------
-        str
-            Mode label such as ``"LP01"``.
-        """
-        return f"{self.family}{self.nu}{self.m}"
+#: Predefined HE modes
+HE11 = Mode(family='HE', nu=1, m=1)
+HE12 = Mode(family='HE', nu=1, m=2)
+HE21 = Mode(family='HE', nu=2, m=1)
+HE22 = Mode(family='HE', nu=2, m=2)
+HE31 = Mode(family='HE', nu=3, m=1)
+HE32 = Mode(family='HE', nu=3, m=2)
 
-# -
+#: Predefined EH modes
+EH11 = Mode(family='EH', nu=1, m=1)
+
+#: Predefined TE - TM modes
+TE01 = Mode(family='TE', nu=0, m=1)
+TM01 = Mode(family='TM', nu=0, m=1)
+
+#: Predefined LP modes
+LP01 = Mode(family='LP', nu=0, m=1)
+LP11 = Mode(family='LP', nu=1, m=1)
+LP21 = Mode(family='LP', nu=2, m=1)
+LP02 = Mode(family='LP', nu=0, m=2)
+LP31 = Mode(family='LP', nu=3, m=1)
+LP12 = Mode(family='LP', nu=1, m=2)
+LP22 = Mode(family='LP', nu=2, m=2)
+LP03 = Mode(family='LP', nu=0, m=3)
+LP32 = Mode(family='LP', nu=3, m=2)
+LP41 = Mode(family='LP', nu=4, m=1)

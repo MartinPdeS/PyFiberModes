@@ -41,3 +41,16 @@ div.highlight a {
   max-height: 5.5rem !important;
   object-fit: contain;
 }
+
+/* Let long example lines scroll inside their code block on narrow screens. */
+.bd-main .bd-content .bd-article-container .bd-article {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .bd-header .navbar-brand img.logo__image {
+    width: min(42vw, 11rem) !important;
+    max-height: 3.25rem !important;
+  }
+}

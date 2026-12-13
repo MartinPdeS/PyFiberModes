@@ -13,8 +13,8 @@ import numpy as np
 from PyFiberModes import HE11
 from PyFiberModes.fiber import load_fiber
 
-fiber = load_fiber("SMF28", wavelength=1550e-9 * ureg.meter)
-field = fiber.get_mode_field(HE11, limit=12e-6 * ureg.meter, n_point=121)
+fiber = load_fiber(fiber_name="SMF28", wavelength=1550e-9 * ureg.meter)
+field = fiber.get_mode_field(mode=HE11, limit=12e-6 * ureg.meter, n_point=121)
 angles = (0, np.pi / 4, np.pi / 2)
 
 # %%

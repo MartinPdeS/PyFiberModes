@@ -1,9 +1,7 @@
 """Optical-source wavelength and frequency conversions."""
 
 import math
-
-from scipy.constants import c, pi
-from PyFiberModes.units import Length, scalar, quantity
+from PyFiberModes.units import c, Length, scalar, quantity
 
 
 class Source():
@@ -15,7 +13,7 @@ class Source():
         Vacuum wavelength in meters.
     """
 
-    def __init__(self, wavelength: Length):
+    def __init__(self, *, wavelength: Length):
         """Initialize a source from its vacuum wavelength.
 
         Parameters
@@ -51,7 +49,7 @@ class Source():
         pint.Quantity
             Wave number in radians per meter.
         """
-        return 2 * pi * quantity(1, "radian") / self.wavelength
+        return 2 * math.pi * quantity(1, "radian") / self.wavelength
 
     @property
     def omega(self):
@@ -63,7 +61,7 @@ class Source():
         pint.Quantity
             Angular frequency.
         """
-        return quantity(c, "meter / second") * 2 * pi * quantity(1, "radian") / self.wavelength
+        return quantity(c, "meter / second") * 2 * math.pi * quantity(1, "radian") / self.wavelength
 
     @property
     def frequency(self):

@@ -1,12 +1,12 @@
 """Structured numerical results returned by solver service APIs."""
 
 from dataclasses import dataclass, field
-from typing import Generic, TypeVar
+from typing import Generic, TypeVar, cast
 
 T = TypeVar("T")
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class SolverResult(Generic[T]):
     """Describe a numerical solver outcome without ambiguous sentinel values.
 
@@ -35,6 +35,22 @@ class SolverResult(Generic[T]):
     bracket: tuple[float, float] | None = None
     message: str = ""
     metadata: dict[str, object] = field(default_factory=dict)
+
+    @property
+    def error_estimate(self) -> float | None:
+        """Return the numerical root-location estimate, excluding model error."""
+        return cast(float | None, self.metadata.get("error_estimate"))
+
+    @property
+    def status(self) -> str:
+        """Return the physical cutoff or numerical solver outcome."""
+        if self.converged:
+            return "converged"
+        if "status" in self.metadata:
+            return cast(str, self.metadata["status"])
+        if "below cutoff" in self.message:
+            return "below_cutoff"
+        return "failed"
 
     def unwrap(self) -> T:
         """Return the value or raise when the solve failed.

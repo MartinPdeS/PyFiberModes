@@ -63,12 +63,12 @@ assert "PyOptik" not in sys.modules
     )
 
 
-def test_solver_names_describe_supported_geometries():
-    """Expose geometry names instead of historical initialisms."""
-    assert hasattr(solver, "two_layer")
-    assert hasattr(solver, "three_layer")
-    assert hasattr(solver, "multilayer")
-    assert not any(hasattr(solver, name) for name in ("ssif", "tlsif", "mlsif"))
+def test_single_native_solver():
+    """Ensure geometry dispatch stays inside the compiled engine."""
+    assert hasattr(PyFiberModes._solver, "Engine")
+    assert not any(hasattr(solver, name) for name in ("two_layer", "three_layer", "multilayer", "ssif", "tlsif", "mlsif"))
+    for name in ("_fiber.py", "fundamentals.py", "solver/base_solver.py", "solver/native.py"):
+        assert not (directories.PACKAGE_PATH / name).exists()
 
 
 def test_each_documentation_gallery_has_multiple_examples():

@@ -7,7 +7,7 @@ from PyFiberModes.exceptions import ValidationError
 from PyFiberModes.units import Length, RefractiveIndex, scalar
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class LayerSpec:
     """Describe one immutable concentric step-index layer.
 
@@ -37,7 +37,7 @@ class LayerSpec:
             raise ValidationError("refractive index must be positive and finite")
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class SolverSettings:
     """Configure root searches consistently across solver implementations.
 
@@ -60,7 +60,7 @@ class SolverSettings:
 
     def __post_init__(self) -> None:
         """Validate solver tolerances and iteration limits."""
-        if self.tolerance <= 0 or self.effective_index_step <= 0:
+        if not all(math.isfinite(value) and value > 0 for value in (self.tolerance, self.effective_index_step)):
             raise ValidationError("solver tolerances must be positive")
-        if self.max_iterations < 1:
+        if type(self.max_iterations) is not int or self.max_iterations < 1:
             raise ValidationError("max_iterations must be at least one")

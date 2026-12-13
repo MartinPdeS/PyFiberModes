@@ -19,7 +19,7 @@ import numpy
 core_indexes = numpy.linspace(1.464, 1.494, 100)
 factory = FiberFactory(wavelength=1550e-9 * ureg.meter)
 factory.add_layer(name="core", radius=4e-6 * ureg.meter, index=(core_indexes) * ureg.dimensionless)
-factory.add_layer(name="cladding", index=1.4444 * ureg.dimensionless)
+factory.add_layer(name="cladding", radius=float("inf") * ureg.m, index=1.4444 * ureg.dimensionless)
 
 
 # %%
@@ -35,7 +35,7 @@ ax.set(
 for mode in [HE11, HE12, HE22]:
     data = []
     for fiber in factory:
-        effective_index = fiber.get_effective_index(mode)
+        effective_index = fiber.get_effective_index(mode=mode)
         data.append(effective_index)
 
     ax.plot(core_indexes, data, label=str(mode))

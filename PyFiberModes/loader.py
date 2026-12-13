@@ -5,15 +5,14 @@ from typing import Any, TypeAlias
 
 import numpy as np
 import yaml
-from PyFiberModes.units import quantity, scalar
-
+from PyFiberModes.units import Length, positive_length, scalar
 from PyFiberModes.materials import DEFAULT_MATERIALS, MaterialRegistry
 
 LayerData: TypeAlias = dict[str, Any]
 LayerCollection: TypeAlias = dict[str, LayerData]
 
 
-def get_fiber_file_path(fiber_name: str) -> Path:
+def get_fiber_file_path(*, fiber_name: str) -> Path:
     """
     Get the file path for the specified fiber configuration file.
 
@@ -30,7 +29,7 @@ def get_fiber_file_path(fiber_name: str) -> Path:
     return Path(__file__).parent / 'fiber_files' / f'{fiber_name}.yaml'
 
 
-def load_yaml_configuration(file_path: Path) -> dict[str, Any]:
+def load_yaml_configuration(*, file_path: Path) -> dict[str, Any]:
     """
     Load and parse a YAML configuration file.
 
@@ -52,8 +51,9 @@ def load_yaml_configuration(file_path: Path) -> dict[str, Any]:
 
 
 def calculate_layer_index(
+    *,
     layer: LayerData,
-    wavelength: float | None,
+    wavelength: Length,
     outer_layer: LayerData | None = None,
     materials: MaterialRegistry = DEFAULT_MATERIALS,
 ) -> float:
@@ -64,8 +64,8 @@ def calculate_layer_index(
     ----------
     layer : dict
         Dictionary containing layer properties.
-    wavelength : float
-        Wavelength for material index calculation (optional).
+    wavelength : Length
+        Wavelength for material index calculation.
     outer_layer : dict, optional
         The outer layer dictionary, if any, for NA-based calculations.
 
@@ -74,8 +74,9 @@ def calculate_layer_index(
     float
         Computed refractive index for the layer.
     """
-    if 'material' in layer and wavelength is not None:
-        return scalar(materials.refractive_index(str(layer['material']), quantity(wavelength, "meter")), "dimensionless", "refractive_index")
+    positive_length(value=wavelength, name="wavelength")
+    if 'material' in layer:
+        return scalar(materials.refractive_index(name=str(layer['material']), wavelength=wavelength), "dimensionless", "refractive_index")
     elif 'NA' in layer and outer_layer:
         return np.sqrt(layer['NA']**2 + outer_layer['index']**2)
     index = layer.get('index')
@@ -85,8 +86,9 @@ def calculate_layer_index(
 
 
 def process_layers(
+    *,
     layers: LayerCollection,
-    wavelength: float | None = None,
+    wavelength: Length,
     materials: MaterialRegistry = DEFAULT_MATERIALS,
 ) -> LayerCollection:
     """
@@ -96,7 +98,7 @@ def process_layers(
     ----------
     layers : dict
         Dictionary of layers from the configuration.
-    wavelength : float, optional
+    wavelength : Length
         Wavelength for material index calculation.
 
     Returns
@@ -104,18 +106,19 @@ def process_layers(
     dict
         Processed layers with computed indices.
     """
+    positive_length(value=wavelength, name="wavelength")
     processed_layers = {}
     outer_layer = None
 
     for idx, layer in layers.items():
-        layer_index = calculate_layer_index(layer, wavelength, outer_layer, materials)
+        layer_index = calculate_layer_index(layer=layer, wavelength=wavelength, outer_layer=outer_layer, materials=materials)
         processed_layers[idx] = {**layer, 'index': layer_index}
         outer_layer = processed_layers[idx]
 
     return processed_layers
 
 
-def cleanup_layers(layers: LayerCollection) -> LayerCollection:
+def cleanup_layers(*, layers: LayerCollection) -> LayerCollection:
     """
     Remove unnecessary keys from layer dictionaries.
 
@@ -135,7 +138,7 @@ def cleanup_layers(layers: LayerCollection) -> LayerCollection:
     return layers
 
 
-def reorder_layers(layers: LayerCollection, order: str) -> LayerCollection:
+def reorder_layers(*, layers: LayerCollection, order: str) -> LayerCollection:
     """
     Reorder layers based on the specified order.
 
@@ -157,8 +160,9 @@ def reorder_layers(layers: LayerCollection, order: str) -> LayerCollection:
 
 
 def load_fiber_as_dict(
+    *,
     fiber_name: str,
-    wavelength: float | None = None,
+    wavelength: Length,
     order: str = 'in-to-out',
     materials: MaterialRegistry = DEFAULT_MATERIALS,
 ) -> dict[str, LayerCollection]:
@@ -169,7 +173,7 @@ def load_fiber_as_dict(
     ----------
     fiber_name : str
         Name of the fiber file (without extension).
-    wavelength : float, optional
+    wavelength : Length
         Wavelength for refractive index calculations.
     order : str
         Order of the layers ('in-to-out' or 'out-to-in').
@@ -179,7 +183,8 @@ def load_fiber_as_dict(
     dict
         Dictionary with processed fiber layers.
     """
-    file_path = get_fiber_file_path(fiber_name)
+    positive_length(value=wavelength, name="wavelength")
+    file_path = get_fiber_file_path(fiber_name=fiber_name)
 
     if not file_path.exists():
         available_files = [f.stem for f in file_path.parent.glob('*.yaml')]
@@ -188,11 +193,11 @@ def load_fiber_as_dict(
             f"Fiber file '{fiber_name}.yaml' not found. Available fibers:\n{available_list}"
         )
 
-    config = load_yaml_configuration(file_path)
+    config = load_yaml_configuration(file_path=file_path)
     layers = config.get('layers', {})
 
-    processed_layers = process_layers(layers, wavelength, materials)
-    cleaned_layers = cleanup_layers(processed_layers)
-    reordered_layers = reorder_layers(cleaned_layers, order)
+    processed_layers = process_layers(layers=layers, wavelength=wavelength, materials=materials)
+    cleaned_layers = cleanup_layers(layers=processed_layers)
+    reordered_layers = reorder_layers(layers=cleaned_layers, order=order)
 
     return {'layers': reordered_layers}

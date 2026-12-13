@@ -6,12 +6,14 @@ DOCS_BUILD_DIR ?= docs/build
 TAG_VERSION ?= $(or $(VERSION),$(filter v%,$(MAKECMDGOALS)))
 RELEASE_KIND := $(filter major minor patch,$(MAKECMDGOALS))
 
-.PHONY: help docs docs-install test quality check release-check tag release major minor patch
+.PHONY: help docs docs-install figures test quality check release-check tag release major minor patch
 
 help:
 	@echo "PyFiberModes development commands"
 	@echo ""
 	@echo "  make docs                  Build documentation and execute gallery examples"
+	@echo "  make figures               Rebuild README and guide figures from the gallery"
+	@echo "  make readme                Generate README.rst from readme.yml"
 	@echo "  make docs-install          Install the documentation dependencies"
 	@echo "  make test                  Run the test suite"
 	@echo "  make quality               Run static quality checks"
@@ -30,6 +32,9 @@ $(TAG_VERSION):
 endif
 endif
 
+figures:
+	MPLBACKEND=Agg $(PYTHON) -m docs.render_figures
+
 docs-install:
 	$(PYTHON) -m pip install -e ".[documentation]"
 
@@ -40,7 +45,7 @@ test:
 	MPLBACKEND=Agg $(PYTHON) -m pytest
 
 quality:
-	$(PYTHON) -m ruff check PyFiberModes tests tools
+	$(PYTHON) -m ruff check PyFiberModes tests benchmarks
 	$(PYTHON) -m mypy
 
 release-check:

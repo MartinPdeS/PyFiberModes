@@ -1,6 +1,13 @@
 Fields, power, and overlap
 ==========================
 
+.. figure:: ../_static/figures/mode_atlas.png
+   :alt: Signed LP fields showing one spot, two lobes, four lobes and a ring.
+
+   In the :doc:`mode atlas <../gallery/fields/plot_mode_atlas>`, orange and
+   teal indicate opposite signs of the horizontal electric field. Squaring
+   the magnitude hides this sign change. The dashed circle marks the core.
+
 Sampling a field
 ----------------
 
@@ -13,14 +20,31 @@ square Cartesian grid:
 
    from PyFiberModes import LP01, load_fiber
 
-   fiber = load_fiber("SMF28", wavelength=1.55e-6 * ureg.meter)
-   field = fiber.get_mode_field(LP01, limit=20e-6 * ureg.meter, n_point=251)
-   components = field.get_components(("Ex", "Ey", "Ez", "Hx", "Hy", "Hz"))
+   fiber = load_fiber(fiber_name="SMF28", wavelength=1.55e-6 * ureg.meter)
+   field = fiber.get_mode_field(mode=LP01, limit=20e-6 * ureg.meter, n_point=251)
+   components = field.get_components(components=("Ex", "Ey", "Ez", "Hx", "Hy", "Hz"))
 
 Use an odd ``n_point`` to include the fiber axis. ``limit`` is the positive
 half-width, so the full domain is twice that value. Request related components
-together with ``get_components`` and reuse the same ``Field`` instance; radial
-solutions and interpolated arrays are cached.
+together with ``get_components`` and reuse the same ``Field`` instance.
+The C++ solver samples one radial line and interpolates it to all six
+Cartesian components. The grid uses x as the first array axis and y as
+the second. The native cache retains the radial line and up to four
+angular settings. Exported component arrays are independent copies.
+
+``phi`` offsets the azimuthal dependence. ``theta`` rotates the transverse
+electric and magnetic vectors about positive z while leaving the sample
+positions and longitudinal components fixed. Both angles accept TypedUnit
+quantities. A quarter turn maps (Ex, Ey) to (−Ey, Ex).
+
+.. code-block:: python
+
+   rotated = field.get_components(theta=90 * ureg.degree)
+   field.normalize(power=2 * ureg.mW)
+   print(field.get_power().to("mW"))
+
+Changes to wavelength or geometry invalidate the sampled field and reset
+the amplitude. The analytical model uses real guided-mode amplitudes.
 
 Derived quantities
 ------------------
@@ -55,14 +79,19 @@ to represent the discontinuity.
 Overlap and coupling
 --------------------
 
-The convenience method ``field_a.overlap(field_b)`` returns normalized complex
+The convenience method ``field_a.overlap(other=field_b)`` returns normalized complex
 electric-field overlap. The standalone :func:`~PyFiberModes.propagation.overlap`
 also supports an unnormalized result. Both fields must have identical grid
 shapes and spacing. Construct the two fields with the same ``limit`` and
 ``n_point``. For example, two 101-by-101 arrays spanning different core
 widths pair different physical positions and cannot be integrated together. :func:`~PyFiberModes.propagation.coupling_matrix` constructs
 a Hermitian matrix from several fields and accepts an optional scalar or
-sampled spatial perturbation.
+sampled spatial perturbation. The native kernel conjugates the first field,
+sums over all three electric components and applies the unweighted field
+norms. It evaluates each distinct pair once, fills the lower triangle by
+conjugation and sets the diagonal to zero. A complex perturbation therefore
+still produces a Hermitian coupling matrix. The unnormalized overlap uses
+the Cartesian cell area and has units of square volts.
 
 Plotting
 --------

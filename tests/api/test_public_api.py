@@ -15,7 +15,7 @@ def test_public_api_matches_reviewed_snapshot():
     """Require explicit review for every supported import-surface change."""
     expected = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
 
-    assert expected["policy_version"] == 2
+    assert expected["policy_version"] == 3
     assert expected["public_import"] == "PyFiberModes"
     assert sorted(PyFiberModes.__all__) == expected["exports"]
 
@@ -42,11 +42,15 @@ def _stable_default(value):
 
 
 def test_public_signatures_and_defaults_match_reviewed_snapshot():
-    """Freeze parameter order and important defaults for the 1.0 contract."""
+    """Freeze parameter order and important defaults for the keyword-only contract."""
     expected = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
     for name, contract in expected["signatures"].items():
         signature = inspect.signature(_resolve_public_name(name))
         assert list(signature.parameters) == contract["parameters"], name
+        assert expected["keyword_only"]
+        for parameter in signature.parameters.values():
+            if parameter.name != "self":
+                assert parameter.kind == inspect.Parameter.KEYWORD_ONLY, name
         defaults = {
             parameter.name: _stable_default(parameter.default)
             for parameter in signature.parameters.values()

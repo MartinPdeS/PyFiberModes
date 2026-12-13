@@ -1,58 +1,68 @@
-PyFiberModes documentation
-==========================
+PyFiberModes
+============
 
-.. image:: _static/logo.png
-   :width: 620
-   :align: center
-   :alt: PyFiberModes logo
-   :class: only-light
+Calculate the modes of a circular optical fiber, see how their fields fill
+the core, and follow what happens as you change wavelength or geometry.
+Use a catalog fiber or supply your own concentric layers with physical units.
 
-.. image:: _static/logo-dark.png
-   :width: 620
-   :align: center
-   :alt: PyFiberModes logo
-   :class: only-dark
+.. figure:: _static/figures/mode_atlas.png
+   :alt: LP01 has a central spot, LP11 has two lobes, LP21 has four, and LP02 has a central spot surrounded by a ring.
+   :target: gallery/fields/plot_mode_atlas.html
+   :width: 100%
 
-Calculate guided modes in circular step-index fibers, sample their electric
-and magnetic fields, and propagate coupled modal amplitudes. The examples use
-Pint quantities so you can enter a core radius in micrometers and a wavelength
-in nanometers in the same calculation.
+   **One fiber, four field patterns.** At 850 nm the bundled SMF28 model
+   supports these four LP labels. Each panel shows the signed electric field
+   relative to its own peak. :doc:`Reproduce the maps <gallery/fields/plot_mode_atlas>`.
 
-.. toctree::
-    :maxdepth: 2
-    :hidden:
-
-    Start <getting_started.rst>
-    Guide <guide.rst>
-    Examples <examples.rst>
-    API <code.rst>
-    Resources <resources.rst>
-
-Choose your path
-----------------
-
-.. grid:: 3
+.. grid:: 1 1 3 3
    :gutter: 2
 
-   .. grid-item-card:: New to PyFiberModes?
+   .. grid-item-card:: First calculation
       :link: getting_started
       :link-type: doc
 
-      Install the package and complete a guided mode calculation in a few
-      minutes.
+      Install PyFiberModes, find a guided root and check your field area.
 
-   .. grid-item-card:: Solving a real problem?
-      :link: user_guide/index
+   .. grid-item-card:: Download examples
+      :link: examples
       :link-type: doc
 
-      Follow task-oriented guides for fiber models, modal properties, fields,
-      sweeps, optimization, and propagation.
+      Run a Python script or open a notebook with its figures and results.
 
-   .. grid-item-card:: Looking up an object?
+   .. grid-item-card:: API reference
       :link: code
       :link-type: doc
 
-      Browse the generated API reference, signatures, and source links.
+      Look up classes, named arguments, units and return values.
 
-See :doc:`user_guide/units` for input dimensions and output units, or
-:doc:`troubleshooting` if a solve fails or a field integral changes with grid size.
+Where do the other modes go?
+----------------------------
+
+Increase the wavelength to 1550 nm and repeat the calculation. Only
+LP01 remains guided. The same code works with nanometers, micrometers
+or any other length unit in the TypedUnit registry.
+
+.. literalinclude:: ../quickstart.py
+   :language: python
+
+.. code-block:: text
+
+   850 nm LP01 LP02 LP11 LP21
+   1310 nm LP01 LP11
+   1550 nm LP01
+   LP11 cutoff = 1499.7 nm
+
+Follow :doc:`the cutoff calculation <gallery/analysis/plot_mode_cutoff>`
+to see the branches end. The :doc:`workflow guide <workflows>` shows how
+to use the same fiber for pulse dispersion and inverse design.
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+
+   Start <getting_started>
+   Guide <guide>
+   Experiments <experiments>
+   Examples <examples>
+   API <code>
+   Resources <resources>

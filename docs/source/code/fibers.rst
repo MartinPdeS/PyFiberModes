@@ -9,7 +9,3 @@ Fibers and layers
 .. automodule:: PyFiberModes.factory
    :members:
    :member-order: bysource
-
-.. automodule:: PyFiberModes.stepindex
-   :members:
-   :member-order: bysource

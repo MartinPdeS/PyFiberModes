@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from typing import Protocol, runtime_checkable
 
 import numpy as np
+from PyFiberModes import _solver
 from PyFiberModes.units import Length, RefractiveIndex, scalar, quantity
 
 
@@ -12,12 +13,12 @@ from PyFiberModes.units import Length, RefractiveIndex, scalar, quantity
 class RefractiveIndexModel(Protocol):
     """Provide a refractive index at a vacuum wavelength."""
 
-    def refractive_index(self, wavelength: Length) -> RefractiveIndex:
+    def refractive_index(self, *, wavelength: Length) -> RefractiveIndex:
         """Return the refractive index at ``wavelength`` in meters."""
         ...
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class ConstantIndex:
     """Represent a wavelength-independent refractive index."""
 
@@ -29,7 +30,7 @@ class ConstantIndex:
         if not np.isfinite(value) or value <= 0:
             raise ValueError("refractive index must be positive and finite")
 
-    def refractive_index(self, wavelength: Length) -> RefractiveIndex:
+    def refractive_index(self, *, wavelength: Length) -> RefractiveIndex:
         """Return the constant index after validating the wavelength."""
         wavelength = scalar(wavelength, "meter", "wavelength")
         if not np.isfinite(wavelength) or wavelength <= 0:
@@ -37,34 +38,25 @@ class ConstantIndex:
         return quantity(scalar(self.value, "dimensionless", "value"), "dimensionless")
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class FusedSilica:
     """Evaluate fused silica with the Malitson Sellmeier coefficients."""
 
-    def refractive_index(self, wavelength: Length) -> RefractiveIndex:
+    def refractive_index(self, *, wavelength: Length) -> RefractiveIndex:
         """Return fused-silica index for a wavelength expressed in meters."""
         wavelength = scalar(wavelength, "meter", "wavelength")
         if not np.isfinite(wavelength) or wavelength <= 0:
             raise ValueError("wavelength must be positive")
-        wavelength_micrometers = wavelength * 1e6
-        wavelength_squared = wavelength_micrometers**2
-        index_squared = 1.0
-        for coefficient, resonance in (
-            (0.6961663, 0.0684043),
-            (0.4079426, 0.1162414),
-            (0.8974794, 9.896161),
-        ):
-            index_squared += coefficient * wavelength_squared / (wavelength_squared - resonance**2)
-        return quantity(float(np.sqrt(index_squared)), "dimensionless")
+        return quantity(_solver.silica(wavelength), "dimensionless")
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class CallableIndex:
     """Adapt a plain wavelength-to-index callable to the material protocol."""
 
     function: Callable[[Length], RefractiveIndex]
 
-    def refractive_index(self, wavelength: Length) -> RefractiveIndex:
+    def refractive_index(self, *, wavelength: Length) -> RefractiveIndex:
         """Evaluate the wrapped callable with a validated length quantity."""
         value = scalar(wavelength, "meter", "wavelength")
         if not np.isfinite(value) or value <= 0:
@@ -74,7 +66,7 @@ class CallableIndex:
         )
 
 
-@dataclass(slots=True)
+@dataclass(slots=True, kw_only=True)
 class MaterialRegistry:
     """Resolve human-readable material names to refractive-index models."""
 
@@ -82,6 +74,7 @@ class MaterialRegistry:
 
     def __init__(
         self,
+        *,
         models: Mapping[str, RefractiveIndexModel | Callable[[Length], RefractiveIndex]]
         | None = None,
     ) -> None:
@@ -90,20 +83,21 @@ class MaterialRegistry:
         self.models = {"fused_silica": silica, "silica": silica}
         if models:
             for name, model in models.items():
-                self.register(name, model)
+                self.register(name=name, model=model)
 
     def register(
         self,
+        *,
         name: str,
         model: RefractiveIndexModel | Callable[[Length], RefractiveIndex],
     ) -> None:
         """Register a model or callable under a normalized material name."""
         if not name.strip():
             raise ValueError("material name must not be empty")
-        adapted = model if isinstance(model, RefractiveIndexModel) else CallableIndex(model)
+        adapted = model if isinstance(model, RefractiveIndexModel) else CallableIndex(function=model)
         self.models[name.casefold()] = adapted
 
-    def resolve(self, name: str) -> RefractiveIndexModel:
+    def resolve(self, *, name: str) -> RefractiveIndexModel:
         """Return the model registered for ``name``."""
         try:
             return self.models[name.casefold()]
@@ -113,13 +107,13 @@ class MaterialRegistry:
                 f"unknown material {name!r}; available materials: {available}"
             ) from error
 
-    def refractive_index(self, name: str, wavelength: Length) -> RefractiveIndex:
+    def refractive_index(self, *, name: str, wavelength: Length) -> RefractiveIndex:
         """Evaluate a named material at a vacuum wavelength."""
         value = scalar(wavelength, "meter", "wavelength")
         if not np.isfinite(value) or value <= 0:
             raise ValueError("wavelength must be positive and finite")
         index = scalar(
-            self.resolve(name).refractive_index(wavelength), "dimensionless", "refractive_index"
+            self.resolve(name=name).refractive_index(wavelength=wavelength), "dimensionless", "refractive_index"
         )
         if not np.isfinite(index) or index <= 0:
             raise ValueError("refractive index must be positive and finite")

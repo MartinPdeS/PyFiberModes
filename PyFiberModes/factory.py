@@ -1,13 +1,13 @@
 """Factories for constructing parameterized multilayer fibers."""
 
 from itertools import product
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 import numpy as np
 from PyFiberModes.fiber import Fiber
-from PyFiberModes.units import Length, RefractiveIndex, magnitude, quantity, ureg
+from PyFiberModes.units import Length, RefractiveIndex, magnitude, positive_length, quantity
 
 
-@dataclass
+@dataclass(kw_only=True)
 class ProxyLayer:
     """
     Represents a layer configuration in a fiber, with name, radius, and refractive index.
@@ -22,8 +22,8 @@ class ProxyLayer:
         Refractive index values for the layer.
     """
     name: str
-    radius: list = field(default_factory=list)
-    index: list = field(default_factory=list)
+    radius: Length
+    index: RefractiveIndex
 
     def __post_init__(self):
         """Normalize scalar layer parameters into one-dimensional arrays."""
@@ -60,7 +60,7 @@ class FiberFactory:
         Wavelength used in simulations.
     """
 
-    def __init__(self, wavelength: Length):
+    def __init__(self, *, wavelength: Length):
         """Initialize an empty fiber-configuration factory.
 
         Parameters
@@ -69,9 +69,19 @@ class FiberFactory:
             Vacuum wavelength in meters for generated fibers.
         """
         self.layers_list = []
-        self.wavelength = quantity(magnitude(wavelength, "meter", "wavelength"), "meter")
+        self.wavelength = wavelength
 
-    def add_layer(self, index: RefractiveIndex, name: str = "", radius: Length = np.inf * ureg.meter):
+    @property
+    def wavelength(self) -> Length:
+        """Vacuum wavelength used when constructing each fiber."""
+        return self._wavelength
+
+    @wavelength.setter
+    def wavelength(self, value: Length):
+        """Validate new wavelengths before replacing the current value."""
+        self._wavelength = quantity(positive_length(value=value, name="wavelength"), "meter")
+
+    def add_layer(self, *, index: RefractiveIndex, name: str, radius: Length):
         """
         Add a new layer to the fiber factory.
 
@@ -79,10 +89,10 @@ class FiberFactory:
         ----------
         index : TypedUnit.RefractiveIndex
             Refractive index of the layer.
-        name : str, optional
-            Name of the layer (default is an empty string).
-        radius : TypedUnit.Length, optional
-            Radius of the layer (defaults to an unbounded outer layer).
+        name : str
+            Name of the layer.
+        radius : TypedUnit.Length
+            Outer radius. Use an infinite length for an unbounded exterior.
         """
         layer = ProxyLayer(name=name, radius=radius, index=index)
         self.layers_list.append(layer)

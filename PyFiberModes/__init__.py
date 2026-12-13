@@ -1,7 +1,8 @@
 """Public API for circular optical-fiber mode analysis."""
 
-from PyFiberModes.mode import Family, Mode
-from PyFiberModes.mode_instances import (
+from PyFiberModes.mode import (
+    Family,
+    Mode,
     EH11,
     HE11,
     HE12,
@@ -34,6 +35,8 @@ from PyFiberModes.exceptions import (
 )
 from PyFiberModes.models import LayerSpec, SolverSettings
 from PyFiberModes.solver.results import SolverResult
+from PyFiberModes.experiment import Experiment, ExperimentResult
+from PyFiberModes.profiles import GradedIndex, solve_profile
 from PyFiberModes.analysis import ModeSweepResult, find_modes, sweep_modes
 from PyFiberModes.optimization import DesignParameter, DesignResult, optimize_fiber
 from PyFiberModes.propagation import CoupledModeSystem, PropagationResult, coupling_matrix, overlap
@@ -54,6 +57,7 @@ except ImportError:
 
 
 __all__ = [
+    "Experiment", "ExperimentResult", "GradedIndex", "solve_profile",
     'Mode',
     'Family',
     'Fiber',

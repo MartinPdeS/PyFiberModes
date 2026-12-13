@@ -8,7 +8,7 @@ from PyFiberModes.units import ureg
 
 def test_lossless_coupled_mode_propagation_conserves_power():
     z = np.linspace(0, 5, 100)
-    result = CoupledModeSystem(np.array([0, 0]) / ureg.meter, np.array([[0, 0.2], [0.2, 0]]) / ureg.meter).propagate([1, 0], z * ureg.meter)
+    result = CoupledModeSystem(betas=np.array([0, 0]) / ureg.meter, coupling=np.array([[0, 0.2], [0.2, 0]]) / ureg.meter).propagate(initial=[1, 0], z=z * ureg.meter)
     assert result.amplitudes.shape == (100, 2)
     assert np.allclose(result.powers.sum(axis=1), 1, atol=1e-6)
 
@@ -24,8 +24,8 @@ def test_phase_matched_mode_exchange(start, stop, varying):
         """Increase coupling linearly with displacement from launch."""
         return matrix * (1 + (position.to("centimeter").magnitude - start) / 10)
 
-    system = CoupledModeSystem(np.zeros(2) / ureg.meter, coupling if varying else matrix)
-    result = system.propagate([1, 0], positions)
+    system = CoupledModeSystem(betas=np.zeros(2) / ureg.meter, coupling=coupling if varying else matrix)
+    result = system.propagate(initial=[1, 0], z=positions)
     displacement = positions.magnitude - start
     phase = displacement + displacement**2 / 20 if varying else displacement
     expected = np.column_stack((np.cos(phase), -1j * np.sin(phase)))

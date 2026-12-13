@@ -16,6 +16,11 @@ are quantities; use ``.to(unit).magnitude`` at numerical or plotting boundaries.
 Bare physical inputs raise ``TypeError`` and incompatible dimensions raise
 ``pint.DimensionalityError``. YAML geometry and private solvers use SI numbers.
 
+Public constructors, functions and methods take keyword-only arguments.
+Physical inputs such as wavelengths, layer radii and refractive indices
+must be supplied explicitly or resolved from a selected material or catalog.
+Numerical controls such as grid sizes and solver tolerances have defaults.
+
 Core models
 -----------
 
@@ -27,19 +32,19 @@ Core models
      - Construction
      - Contract
    * - :class:`~PyFiberModes.mode.Mode`
-     - ``Mode(family, nu, m)``
+     - ``Mode(family=family, nu=nu, m=m)``
      - Immutable identifier. ``family`` accepts a string or
        :class:`~PyFiberModes.mode.Family`; ``nu >= 0`` and ``m >= 1``.
    * - :class:`~PyFiberModes.fiber.Fiber`
-     - ``Fiber(wavelength)``
+     - ``Fiber(wavelength=wavelength)``
      - Mutable physical model; wavelength and radii require length quantities.
        Layer property assignments validate units and invalidate caches.
    * - :class:`~PyFiberModes.models.LayerSpec`
-     - ``LayerSpec(name, radius, refractive_index)``
+     - ``LayerSpec(name=name, radius=radius, refractive_index=refractive_index)``
      - Immutable validated layer input; radius is metres and index is
        dimensionless.
    * - :class:`~PyFiberModes.models.SolverSettings`
-     - ``SolverSettings(...)``
+     - ``SolverSettings(tolerance=...)``
      - Immutable numerical settings. Tolerances must be positive.
    * - ``CartesianCoordinates``, ``CylindricalCoordinates``
      - Coordinate arrays
@@ -61,20 +66,20 @@ Fiber construction and analysis
      - No
      - ``ValidationError``, ``KeyError``, or file-loading exception for invalid
        definitions
-   * - ``fiber.solve_effective_index(mode)``
+   * - ``fiber.solve_effective_index(mode=mode)``
      - ``SolverResult[Quantity]``; effective index is dimensionless
      - No
      - Failed numerical or unguided solve is represented by
        ``converged=False``
-   * - ``fiber.get_effective_index(mode)``
+   * - ``fiber.get_effective_index(mode=mode)``
      - Effective index or ``NaN``
      - No
      - ``NaN`` only for an unsuccessful numerical/unguided solve
-   * - ``fiber.get_mode_cutoff_v0(mode)``
+   * - ``fiber.get_mode_cutoff_v0(mode=mode)``
      - Dimensionless cutoff V-number or ``NaN``
      - No
      - ``UnsupportedGeometryError`` when the geometry has no cutoff backend
-   * - ``fiber.get_mode_field(mode, limit=None, n_point=101)``
+   * - ``fiber.get_mode_field(mode=mode, limit=None, n_point=101)``
      - Sampled ``Field``
      - No
      - ``ValidationError`` for invalid input; ``ConvergenceError`` when the

@@ -1,6 +1,11 @@
 [build-system]
-requires = ["setuptools>=40.8.0", "wheel"]
-build-backend = "setuptools.build_meta"
+requires = ["scikit-build-core>=0.10", "pybind11>=3.0.1"]
+build-backend = "scikit_build_core.build"
+
+[tool.scikit-build]
+build-dir = ".skbuild/{wheel_tag}"
+wheel.packages = ["PyFiberModes"]
+sdist.include = ["cpp/**", "CMakeLists.txt"]
 
 [project]
 name = "PyFiberModes"
@@ -36,12 +41,10 @@ keywords = [
 ]
 
 dependencies = [
-    "PyFinitDiff",
-    "TypedUnit>=0.2.9",
+    "TypedUnit>=0.6.0,<0.7",
     "pint>=0.24,<0.26",
     "pyyaml",
     "numpy",
-    "scipy",
 ]
 
 [project.urls]
@@ -50,30 +53,29 @@ Repository = "https://github.com/MartinPdeS/PyFiberModes"
 Issues = "https://github.com/MartinPdeS/PyFiberModes/issues"
 Documentation = "https://martinpdes.github.io/PyFiberModes/"
 
-[tool.setuptools]
-packages = {find = {where = ["."], include = ["PyFiberModes*"]}}
-include-package-data = true
-
+[project.scripts]
+pyfibermodes-studio = "PyFiberModes.studio:main"
 
 [project.optional-dependencies]
+scipy = ["scipy"]
+experiment = ["pandas", "xarray", "scipy"]
 release = ["martinpdes-maintenance"]
-testing = ["martinpdes-maintenance[testing]", "matplotlib>=3.8"]
+testing = ["scipy", "xarray", "martinpdes-maintenance[testing]", "matplotlib>=3.8"]
 
 plotting = [
     "matplotlib>=3.8",
 ]
 
-benchmarking = [
-    "pytest-benchmark>=5,<6",
-]
+benchmarking = ["martinpdes-maintenance[benchmarking]"]
 
 
 documentation = [
+    "scipy",
     "MartinPdeS-docs",
     "matplotlib>=3.8",
 ]
 
-dev = ["martinpdes-maintenance[quality]"]
+dev = ["martinpdes-maintenance[dev]"]
 
 [tool.mypy]
 python_version = "3.11"
@@ -86,10 +88,6 @@ files = [
     "PyFiberModes/solver/results.py",
 ]
 
-# Include runtime resources when building wheels from a source archive without Git.
-[tool.setuptools.package-data]
-PyFiberModes = ["fiber_files/*.yaml"]
-
 [tool.mps-maintenance]
 version-file = "PyFiberModes/_version.py"
 version-method = "literal"
@@ -100,3 +98,8 @@ repository = "MartinPdeS/PyFiberModes"
 
 [dependency-groups]
 readme = ["martinpdes-maintenance"]
+
+[tool.cibuildwheel]
+build = "cp31{1,2,3,4}-*"
+skip = "*-musllinux_* *-win32 *-manylinux_i686"
+test-command = 'python -c "from PyFiberModes import _radial, _bessel, Experiment"'

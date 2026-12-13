@@ -6,7 +6,6 @@ source:
   path: ../
 
 build:
-  noarch: python
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
 
@@ -15,18 +14,22 @@ channels:
   - martinpdes
 
 requirements:
+  build:
+    - {{ compiler('cxx') }}
+    - {{ compiler('fortran') }}
+    - cmake >=3.20
+    - ninja
   host:
     - python >=3.11
-    - setuptools >=40.8.0
+    - scikit-build-core >=0.10
+    - pybind11 >=3.0.1
     - wheel
     - pip
   run:
     - python >=3.11
-    - martinpdes::pyfinitdiff
     - pyyaml
     - numpy
-    - scipy
-    - martinpdes::typedunit >=0.2.9
+    - martinpdes::typedunit >=0.6.0,<0.7
     - pint >=0.24,<0.26
 
 about:
@@ -49,6 +52,8 @@ test:
   imports:
     - PyFiberModes
   requires:
+    - scipy
+    - xarray
     - python >=3.11
     - matplotlib>=3.8
     - martinpdes::martinpdes-maintenance-testing

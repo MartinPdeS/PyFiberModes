@@ -15,10 +15,11 @@ have one canonical implementation in ``PyFiberModes.coordinates``.
 Services
 --------
 
-``fiber.analysis`` owns geometry-aware modal and cutoff caches and exposes
-structured ``SolverResult`` diagnostics. ``fiber.fields`` constructs sampled
-field grids. Existing methods such as ``fiber.get_effective_index`` delegate
-to these services, keeping established code compatible.
+The C++ engine holds a geometry snapshot and caches modal roots, derivatives,
+cutoffs and radial fields. Changing a boundary, index, wavelength or solver
+setting invalidates the active engine. In-flight calculations keep their
+original snapshot. Use ``fiber.analysis`` for diagnostics and cache management
+and ``fiber.fields`` to construct sampled grids.
 
 Solver contracts
 ----------------
@@ -28,10 +29,11 @@ backends. Third-party implementations can satisfy these interfaces without
 inheriting package internals. Package exceptions distinguish invalid physical
 input from solver and convergence failures.
 
-Concrete solvers use descriptive namespaces: ``solver.two_layer`` provides
-effective-index, cutoff, and radial-field calculations;
-``solver.three_layer`` provides three-layer cutoff calculations; and
-``solver.multilayer`` provides the general effective-index calculation.
+The public Python API validates physical quantities and converts them to SI.
+The native solver selects equations from the layer geometry and mode family.
+Batched solves release the GIL during numerical work, including continuation,
+overlap assignment and alignment of nearly degenerate modes. Python handles
+custom material callbacks and attaches units to results.
 
 Performance
 -----------

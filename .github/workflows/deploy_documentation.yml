@@ -16,5 +16,5 @@ jobs:
     with:
       python-version: '3.11'
       package-name: PyFiberModes
-      apt-package: xvfb jq
+      apt-package: gfortran xvfb jq
       debug: true

@@ -6,6 +6,25 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Breaking change. Public constructors, functions and methods take named
+  arguments only. Pass metric names to `Experiment.compute(metrics=...)`.
+- Require explicit factory layer names and radii, graded-index exponents,
+  loader wavelengths and cladding indices for contrast-based construction.
+  Studio requires a wavelength and fiber selection, with coupling and
+  propagation length for Propagation or a target index for Optimize.
+- Require explicit length quantities in solver and loader calls, radial
+  profiles, sampling limits, Studio models and propagation step sizes.
+  Studio JSON files retain their existing units and load through `Session.from_dict`.
+- Made SciPy optional for core workflows. Use `PyFiberModes[scipy]` for
+  extended optimization or integration options.
+- Moved modal caches, three-layer cutoffs, dispersion, silica dispersion,
+  mode tracking, field projections, radiation and bend estimates into C++.
+- Removed the private Python fiber and solver implementations and moved
+  the remaining fundamentals functions onto `Fiber`.
+- Moved global overlap assignment into C++ and added benchmarks for
+  tracked wavelength sweeps and the radial eigensolver.
+- Added executable guides for field patterns, cutoff, dispersion and radius fitting.
+
 ## [1.0.6] - 2026-12-11
 
 ## [1.0.5] - 2026-12-10

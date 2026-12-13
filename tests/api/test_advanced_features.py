@@ -36,39 +36,39 @@ class FakeFiber:
         return max(layer.refractive_index for layer in self.layers)
 
     def update_wavelength(self, wavelength):
-        self.wavelength = wavelength
+        self.wavelength = wavelength.to("meter").magnitude
 
     def get_effective_index(self, mode):
         return 1.5 + 0.01 * mode.nu - 0.1 * self.wavelength
 
     def get_propagation_constant(self, mode):
-        return 2 * np.pi * self.get_effective_index(mode) / self.wavelength
+        return 2 * np.pi * self.get_effective_index(mode=mode) / self.wavelength
 
 
 def test_mode_sweep_is_structured_and_restores_fiber():
     fiber = FakeFiber()
-    mode = Mode("LP", 0, 1)
-    result = sweep_modes(fiber, [1.0, 2.0], modes=[mode])
+    mode = Mode(family="LP", nu=0, m=1)
+    result = sweep_modes(fiber=fiber, parameters=[1.0, 2.0] * ureg.meter, modes=[mode])
     assert result["effective_index"].shape == (2, 1)
-    assert result.for_mode(mode)["effective_index"][0] == pytest.approx(1.4)
+    assert result.for_mode(mode=mode)["effective_index"][0] == pytest.approx(1.4)
     assert fiber.wavelength == 1.0
 
 
 def test_candidate_modes_obey_family_rules():
-    modes = candidate_modes(("LP", "HE", "TE"), max_nu=2, max_m=2)
-    assert Mode("LP", 0, 1) in modes
-    assert Mode("HE", 0, 1) not in modes
+    modes = candidate_modes(families=("LP", "HE", "TE"), max_nu=2, max_m=2)
+    assert Mode(family="LP", nu=0, m=1) in modes
+    assert Mode(family="HE", nu=0, m=1) not in modes
     assert {mode.nu for mode in modes if mode.family == "TE"} == {0}
 
 
 def test_mode_accepts_family_enum_and_validates_orders():
-    assert Mode(Family.LP, 0, 1) == Mode("LP", 0, 1)
+    assert Mode(family=Family.LP, nu=0, m=1) == Mode(family="LP", nu=0, m=1)
     with pytest.raises(ValidationError, match="unknown mode family"):
-        Mode("invalid", 0, 1)
+        Mode(family="invalid", nu=0, m=1)
     with pytest.raises(ValidationError, match="nu must"):
-        Mode("LP", -1, 1)
+        Mode(family="LP", nu=-1, m=1)
     with pytest.raises(ValidationError, match="m must"):
-        Mode("LP", 0, 0)
+        Mode(family="LP", nu=0, m=0)
 
 
 def test_find_modes_filters_unguided_and_failed_candidates():
@@ -80,7 +80,7 @@ def test_find_modes_filters_unguided_and_failed_candidates():
         return 1.2 if mode.nu == 0 else 0.9
 
     fiber.get_effective_index = effective_index
-    assert find_modes(fiber, max_nu=1, max_m=2) == (Mode("LP", 0, 1),)
+    assert find_modes(fiber=fiber, max_nu=1, max_m=2) == (Mode(family="LP", nu=0, m=1),)
 
 
 def test_candidate_mode_bounds_are_validated():
@@ -93,14 +93,14 @@ def test_candidate_mode_bounds_are_validated():
 def test_sweep_validates_parameters_and_custom_setter_is_non_mutating():
     fiber = FakeFiber()
     with pytest.raises(ValueError, match="non-empty"):
-        sweep_modes(fiber, [], modes=[])
+        sweep_modes(fiber=fiber, parameters=[], modes=[])
     with pytest.raises(ValueError, match="setter"):
-        sweep_modes(fiber, [1], modes=[], parameter_name="core_index")
+        sweep_modes(fiber=fiber, parameters=[1], modes=[], parameter_name="core_index")
 
     result = sweep_modes(
-        fiber,
-        [1.7, 1.8],
-        modes=[Mode("LP", 0, 1)],
+        fiber=fiber,
+        parameters=[1.7, 1.8],
+        modes=[Mode(family="LP", nu=0, m=1)],
         parameter_name="core_index",
         setter=lambda candidate, value: setattr(candidate.layers[0], "refractive_index", value),
         metrics=("effective_index",),
@@ -111,11 +111,11 @@ def test_sweep_validates_parameters_and_custom_setter_is_non_mutating():
 
 def test_inverse_design_does_not_mutate_source():
     fiber = FakeFiber()
-    parameter = DesignParameter.layer_index(0, (1.1 * ureg.dimensionless, 2.0 * ureg.dimensionless))
+    parameter = DesignParameter.layer_index(layer=0, bounds=(1.1 * ureg.dimensionless, 2.0 * ureg.dimensionless))
     result = optimize_fiber(
-        fiber,
-        [parameter],
-        lambda candidate: (candidate.layers[0].refractive_index - 1.4) ** 2,
+        fiber=fiber,
+        parameters=[parameter],
+        objective=lambda candidate: (candidate.layers[0].refractive_index - 1.4) ** 2,
         method="L-BFGS-B",
     )
     assert result.parameters[parameter.name] == pytest.approx(1.4, abs=1e-4)
@@ -124,7 +124,7 @@ def test_inverse_design_does_not_mutate_source():
 
 def test_design_parameter_radius_updates_both_interfaces():
     fiber = FakeFiber()
-    parameter = DesignParameter.layer_radius(0, (0.5 * ureg.meter, 1.5 * ureg.meter))
+    parameter = DesignParameter.layer_radius(layer=0, bounds=(0.5 * ureg.meter, 1.5 * ureg.meter))
     parameter.setter(fiber, 1.25 * ureg.meter)
     assert fiber.layers[0].radius_out == 1.25 * ureg.meter
     assert fiber.layers[1].radius_in == 1.25 * ureg.meter
@@ -133,12 +133,12 @@ def test_design_parameter_radius_updates_both_interfaces():
 def test_inverse_design_validates_parameters_and_enforces_constraint():
     fiber = FakeFiber()
     with pytest.raises(ValueError, match="at least one"):
-        optimize_fiber(fiber, [], lambda candidate: 0)
-    parameter = DesignParameter.layer_index(0, (1.1 * ureg.dimensionless, 2.0 * ureg.dimensionless))
+        optimize_fiber(fiber=fiber, parameters=[], objective=lambda candidate: 0)
+    parameter = DesignParameter.layer_index(layer=0, bounds=(1.1 * ureg.dimensionless, 2.0 * ureg.dimensionless))
     result = optimize_fiber(
-        fiber,
-        [parameter],
-        lambda candidate: (candidate.layers[0].refractive_index - 1.2) ** 2,
+        fiber=fiber,
+        parameters=[parameter],
+        objective=lambda candidate: (candidate.layers[0].refractive_index - 1.2) ** 2,
         constraints=(lambda candidate: candidate.layers[0].refractive_index - 1.6,),
         method="L-BFGS-B",
     )
@@ -146,11 +146,11 @@ def test_inverse_design_validates_parameters_and_enforces_constraint():
 
 
 def test_longitudinally_varying_coupling_and_input_validation():
-    system = CoupledModeSystem(np.array([0, 0]) / ureg.meter, lambda z: np.array([[0, 0.1 * z.to("meter").magnitude], [0.1 * z.to("meter").magnitude, 0]]) / ureg.meter)
-    result = system.propagate([1, 0], np.linspace(0, 1, 10) * ureg.meter)
+    system = CoupledModeSystem(betas=np.array([0, 0]) / ureg.meter, coupling=lambda z: np.array([[0, 0.1 * z.to("meter").magnitude], [0.1 * z.to("meter").magnitude, 0]]) / ureg.meter)
+    result = system.propagate(initial=[1, 0], z=np.linspace(0, 1, 10) * ureg.meter)
     assert result.powers[-1, 1] > 0
     with pytest.raises(ValueError, match="same length"):
-        system.propagate([1], np.array([0, 1]) * ureg.meter)
+        system.propagate(initial=[1], z=np.array([0, 1]) * ureg.meter)
 
 
 class FakeCoordinates:
@@ -184,17 +184,17 @@ class FakeField:
 def test_vector_overlap_normalization_and_grid_validation():
     first = FakeField([[1, 1], [1, 1]])
     second = FakeField([[1j, 1j], [1j, 1j]])
-    assert overlap(first, first) == pytest.approx(1)
-    assert abs(overlap(first, second)) == pytest.approx(1)
+    assert overlap(field_a=first, field_b=first) == pytest.approx(1)
+    assert abs(overlap(field_a=first, field_b=second)) == pytest.approx(1)
     second.cartesian_coordinates.x = np.zeros((3, 3))
     with pytest.raises(ValueError, match="same grid"):
-        overlap(first, second)
+        overlap(field_a=first, field_b=second)
 
 
 def test_coupling_matrix_is_hermitian_and_has_zero_diagonal():
     first = FakeField([[1, 0], [0, 1]])
     second = FakeField([[1j, 0], [0, 1j]])
-    matrix = coupling_matrix([first, second])
+    matrix = coupling_matrix(fields=[first, second])
     assert np.allclose(matrix, matrix.conjugate().T)
     assert np.allclose(np.diag(matrix), 0)
 
@@ -202,9 +202,9 @@ def test_coupling_matrix_is_hermitian_and_has_zero_diagonal():
 @pytest.mark.parametrize("positions", [[], [1], [0, 0], [0, 2, 1], [0, np.nan], [0, 1j], [[0, 1]]])
 def test_propagation_rejects_invalid_positions(positions):
     """Reject unusable grids before entering the integrator."""
-    system = CoupledModeSystem(np.zeros(2) / ureg.meter, np.zeros((2, 2)) / ureg.meter)
+    system = CoupledModeSystem(betas=np.zeros(2) / ureg.meter, coupling=np.zeros((2, 2)) / ureg.meter)
     with pytest.raises(ValueError, match="z "):
-        system.propagate([1, 0], np.asarray(positions) * ureg.meter)
+        system.propagate(initial=[1, 0], z=np.asarray(positions) * ureg.meter)
 
 
 @pytest.mark.parametrize("matrix", [0, [0, 1], [[0, 1]], [[0, np.inf], [1, 0]]])
@@ -213,19 +213,19 @@ def test_propagation_rejects_invalid_coupling(matrix, varying):
     """Reject accidental broadcasting and nonfinite entries in either matrix path."""
     value = np.asarray(matrix) / ureg.meter
     with pytest.raises(ValueError, match="coupling"):
-        system = CoupledModeSystem(np.zeros(2) / ureg.meter, (lambda z: value) if varying else value)
-        system.propagate([1, 0], np.arange(2) * ureg.meter)
+        system = CoupledModeSystem(betas=np.zeros(2) / ureg.meter, coupling=(lambda z: value) if varying else value)
+        system.propagate(initial=[1, 0], z=np.arange(2) * ureg.meter)
 
 
 @pytest.mark.parametrize("constants", [[], [[1]], [np.nan], [1 + 1j]])
 def test_propagation_rejects_invalid_constants(constants):
     """Require one finite real propagation constant per mode."""
     with pytest.raises(ValueError, match="betas"):
-        CoupledModeSystem(np.asarray(constants) / ureg.meter, np.zeros((1, 1)) / ureg.meter)
+        CoupledModeSystem(betas=np.asarray(constants) / ureg.meter, coupling=np.zeros((1, 1)) / ureg.meter)
 
 
 def test_propagation_rejects_nonfinite_launch():
     """Reject a nonfinite launch before evaluating the derivative."""
-    system = CoupledModeSystem(np.zeros(2) / ureg.meter, np.zeros((2, 2)) / ureg.meter)
+    system = CoupledModeSystem(betas=np.zeros(2) / ureg.meter, coupling=np.zeros((2, 2)) / ureg.meter)
     with pytest.raises(ValueError, match="initial"):
-        system.propagate([np.nan, 1], np.arange(2) * ureg.meter)
+        system.propagate(initial=[np.nan, 1], z=np.arange(2) * ureg.meter)

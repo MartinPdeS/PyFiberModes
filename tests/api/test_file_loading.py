@@ -13,8 +13,8 @@ from PyFiberModes.loader import (  # Replace `your_module_name` with the actual 
     load_fiber_as_dict,
 )
 
-WAVELENGTH = 1550e-9
-FUSEDSILICA_RI = FusedSilica().refractive_index(WAVELENGTH * ureg.meter)
+WAVELENGTH = 1550 * ureg.nm
+FUSEDSILICA_RI = FusedSilica().refractive_index(wavelength=WAVELENGTH)
 
 
 @pytest.fixture
@@ -37,12 +37,12 @@ def mock_fiber_file(tmp_path):
 def test_get_fiber_file_path():
     """Test file path resolution for a fiber."""
     fiber_name = "example_fiber"
-    assert get_fiber_file_path(fiber_name), "Error while loading fiber file."
+    assert get_fiber_file_path(fiber_name=fiber_name), "Error while loading fiber file."
 
 
 def test_load_yaml_configuration(mock_fiber_file):
     """Test loading of YAML configuration."""
-    config = load_yaml_configuration(mock_fiber_file)
+    config = load_yaml_configuration(file_path=mock_fiber_file)
     assert "layers" in config
     assert config["layers"]["1"]["material"] == "fused_silica"
 
@@ -50,24 +50,24 @@ def test_load_yaml_configuration(mock_fiber_file):
 def test_calculate_layer_index():
     """Test calculation of layer index."""
     layer = {'material': 'fused_silica'}
-    assert calculate_layer_index(layer, wavelength=WAVELENGTH) == FUSEDSILICA_RI
+    assert calculate_layer_index(layer=layer, wavelength=WAVELENGTH) == FUSEDSILICA_RI
 
     layer_with_na = {'NA': 0.1}
     outer_layer = {'index': 1.5}
-    assert np.isclose(calculate_layer_index(layer_with_na, wavelength=None, outer_layer=outer_layer), 1.503329637837291)
+    assert np.isclose(calculate_layer_index(layer=layer_with_na, wavelength=WAVELENGTH, outer_layer=outer_layer), 1.503329637837291)
 
 
 def test_calculate_layer_index_accepts_pluggable_material():
     """Custom dispersive materials do not depend on a global material bank."""
-    materials = MaterialRegistry({"custom_glass": lambda wavelength: (1.5 + wavelength.to("meter").magnitude) * ureg.dimensionless})
+    materials = MaterialRegistry(models={"custom_glass": lambda wavelength: (1.5 + wavelength.to("meter").magnitude) * ureg.dimensionless})
 
     index = calculate_layer_index(
-        {"material": "custom_glass"},
+        layer={"material": "custom_glass"},
         wavelength=WAVELENGTH,
         materials=materials,
     )
 
-    assert index == pytest.approx(1.5 + WAVELENGTH)
+    assert index == pytest.approx(1.5 + WAVELENGTH.to("meter").magnitude)
 
 
 def test_process_layers():
@@ -78,7 +78,7 @@ def test_process_layers():
         '3': {'index': 1.7},
     }
 
-    processed = process_layers(layers, wavelength=WAVELENGTH)
+    processed = process_layers(layers=layers, wavelength=WAVELENGTH)
 
     assert '1' in processed
     assert processed['1']['index'] == FUSEDSILICA_RI
@@ -92,7 +92,7 @@ def test_cleanup_layers():
         '1': {'index': 1.55, 'material': 'Material1'},
         '2': {'index': 1.503, 'NA': 0.1},
     }
-    cleaned = cleanup_layers(layers)
+    cleaned = cleanup_layers(layers=layers)
 
     for layer in cleaned.values():
         assert 'material' not in layer
@@ -107,17 +107,17 @@ def test_reorder_layers():
         '3': {'index': 1.7},
     }
 
-    reordered = reorder_layers(layers, order='out-to-in')
+    reordered = reorder_layers(layers=layers, order='out-to-in')
     expected_keys = list(reversed(layers.keys()))
     assert list(reordered.keys()) == expected_keys
 
-    reordered = reorder_layers(layers, order='in-to-out')
+    reordered = reorder_layers(layers=layers, order='in-to-out')
     assert list(reordered.keys()) == list(layers.keys())
 
 
 def test_load_fiber_as_dict(mock_fiber_file):
     """Test loading and processing of fiber configuration."""
-    result = load_fiber_as_dict('SMF28', wavelength=WAVELENGTH, order='out-to-in')
+    result = load_fiber_as_dict(fiber_name='SMF28', wavelength=WAVELENGTH, order='out-to-in')
 
     assert 'layers' in result
     layers = result['layers']

@@ -35,7 +35,7 @@ def test_shared_registry_and_typed_units(fiber):
     """Use exactly the same registry and type conventions as PyMieSim."""
     assert ureg is typed_registry
     assert isinstance(fiber.wavelength, Length)
-    assert isinstance(fiber.get_effective_index(LP01), RefractiveIndex)
+    assert isinstance(fiber.get_effective_index(mode=LP01), RefractiveIndex)
     assert fiber.wavelength.to("nanometer").magnitude == pytest.approx(1550)
 
 
@@ -55,7 +55,7 @@ def test_wavelength_must_be_positive_finite_scalar(value, fiber):
         Fiber(wavelength=value * ureg.meter)
     before = fiber.wavelength
     with pytest.raises(ValueError):
-        fiber.update_wavelength(value * ureg.meter)
+        fiber.update_wavelength(wavelength=value * ureg.meter)
     assert fiber.wavelength == before
 
 
@@ -66,7 +66,7 @@ def test_wrong_dimensions_and_array_scalar_rejected(fiber):
     with pytest.raises(ValueError, match="scalar"):
         Fiber(wavelength=np.array([1, 2]) * ureg.micrometer)
     with pytest.raises(pint.DimensionalityError):
-        fiber.get_index_profile(np.array([1, 2]) * ureg.second)
+        fiber.get_index_profile(radius=np.array([1, 2]) * ureg.second)
     with pytest.raises(TypeError):
         fiber.wavelength = 1e-6
 
@@ -84,9 +84,9 @@ def test_explicit_layer_units_and_geometry_mutations():
     fiber.add_layer(name="cladding", radius=np.inf * ureg.meter, index=1.44 * ureg.dimensionless)
     fiber.initialize_layers()
     assert fiber.radius.to("micrometer").magnitude == pytest.approx(4)
-    before = fiber.get_effective_index(LP01)
+    before = fiber.get_effective_index(mode=LP01)
     fiber[0].refractive_index = 1.47 * ureg.dimensionless
-    assert fiber.get_effective_index(LP01) > before
+    assert fiber.get_effective_index(mode=LP01) > before
     with pytest.raises(TypeError):
         fiber[0].radius_out = 5e-6
     assert fiber.scale(factor=0.5).radius == fiber.radius / 2
@@ -96,22 +96,29 @@ def test_explicit_layer_units_and_geometry_mutations():
 def test_modal_results_have_units_and_preserve_numerical_values(fiber, metric, unit):
     """Protect SI results, including dispersion's historical reporting scales."""
     method = f"get_{metric}"
-    actual = getattr(fiber, method)(LP01)
-    reference = getattr(fiber._si, method)(LP01)
+    actual = getattr(fiber, method)(mode=LP01)
+    reference = {
+        "effective_index": 1.447490504877299, "normalized_beta": 0.5114562078028263,
+        "mode_cutoff_v0": 0., "mode_cutoff_wavelength": np.inf,
+        "propagation_constant": 5867645.853243229, "phase_velocity": 207111864.97586927,
+        "group_index": 1.45158979598956, "group_velocity": 206526980.85110825,
+        "group_velocity_dispersion": 4.2978134450459216e-27, "dispersion": -3.369649544958089,
+        "S_parameter": -0.014115840886835195,
+    }[metric]
     assert isinstance(actual, pint.Quantity)
     assert actual.units == ureg.Unit(unit)
-    assert actual.to(unit).magnitude == pytest.approx(reference, nan_ok=True)
+    assert actual.to(unit).magnitude == pytest.approx(reference, abs=0, rel=1e-5)
 
 
 def test_units_convert_and_failures_keep_diagnostics(fiber):
     """Expose convertible velocities, delays, dispersion and missing modes."""
-    assert fiber.get_propagation_constant(LP01).to("1 / kilometer").magnitude > 0
-    assert fiber.get_phase_velocity(LP01).to("kilometer / second").magnitude > 0
-    assert fiber.get_group_velocity_dispersion(LP01).check("[time] ** 2 / [length]")
-    assert np.isinf(fiber.get_mode_cutoff_wavelength(LP01).magnitude)
-    solved = fiber.solve_effective_index(LP01)
-    assert solved.unwrap() == fiber.get_effective_index(LP01)
-    assert fiber.analysis.effective_index_result(LP01).value == solved.value
+    assert fiber.get_propagation_constant(mode=LP01).to("1 / kilometer").magnitude > 0
+    assert fiber.get_phase_velocity(mode=LP01).to("kilometer / second").magnitude > 0
+    assert fiber.get_group_velocity_dispersion(mode=LP01).check("[time] ** 2 / [length]")
+    assert np.isinf(fiber.get_mode_cutoff_wavelength(mode=LP01).magnitude)
+    solved = fiber.solve_effective_index(mode=LP01)
+    assert solved.unwrap() == fiber.get_effective_index(mode=LP01)
+    assert fiber.analysis.effective_index_result(mode=LP01).value == solved.value
 
 
 def test_source_conversions():
@@ -130,7 +137,7 @@ def test_factory_preserves_quantity_arrays():
     factory.add_layer(
         name="core", radius=np.array([4, 5]) * ureg.micrometer, index=1.46 * ureg.dimensionless
     )
-    factory.add_layer(name="cladding", index=1.44 * ureg.dimensionless)
+    factory.add_layer(name="cladding", radius=float("inf") * ureg.m, index=1.44 * ureg.dimensionless)
     fibers = list(factory)
     assert len(fibers) == 2
     assert fibers[1].radius.to("micrometer").magnitude == pytest.approx(5)
@@ -138,7 +145,7 @@ def test_factory_preserves_quantity_arrays():
 
 def test_sweep_and_records_retain_units(fiber):
     """Return quantity-valued arrays and records without mutating the template."""
-    result = sweep_modes(fiber, np.array([1.31, 1.55]) * ureg.micrometer, modes=[LP01])
+    result = sweep_modes(fiber=fiber, parameters=np.array([1.31, 1.55]) * ureg.micrometer, modes=[LP01])
     assert result.parameters.units == ureg.micrometer
     assert result["propagation_constant"].units == 1 / ureg.meter
     record = result.as_records()[0]
@@ -146,15 +153,15 @@ def test_sweep_and_records_retain_units(fiber):
     assert record["propagation_constant"].check("1 / [length]")
     assert fiber.wavelength.to("nanometer").magnitude == pytest.approx(1550)
     with pytest.raises(TypeError):
-        fiber.sweep([1e-6, 2e-6], modes=[LP01])
+        fiber.sweep(parameters=[1e-6, 2e-6], modes=[LP01])
     with pytest.raises(pint.DimensionalityError):
-        fiber.sweep(np.array([1, 2]) * ureg.second, modes=[LP01])
+        fiber.sweep(parameters=np.array([1, 2]) * ureg.second, modes=[LP01])
 
 
 def test_custom_parameter_sweep_has_consistent_units(fiber):
     """Pass quantity-valued custom sweep coordinates to user setters."""
     result = fiber.sweep(
-        [4 * ureg.micrometer, 5000 * ureg.nanometer],
+        parameters=[4 * ureg.micrometer, 5000 * ureg.nanometer],
         modes=[LP01],
         parameter_name="radius",
         setter=lambda current, value: (
@@ -177,14 +184,14 @@ def test_fields_and_coordinates_have_physical_units(fiber):
     assert field.get_effective_area().check("[length] ** 2")
     assert field.get_power().check("watt")
     assert field.get_poynting_vector()[2].check("watt / meter ** 2")
-    assert field.get_integrale_square(field.Ex()).check("volt ** 2")
-    assert field.get_confinement_factor(4 * ureg.micrometer).dimensionless
-    assert overlap(field, field).magnitude == pytest.approx(1)
-    assert coupling_matrix([field, field]).dimensionless
-    assert coupling_matrix([field, field], perturbation=2 / ureg.meter).check("1 / [length]")
+    assert field.get_integrale_square(array=field.Ex()).check("volt ** 2")
+    assert field.get_confinement_factor(radius=4 * ureg.micrometer).dimensionless
+    assert overlap(field_a=field, field_b=field).magnitude == pytest.approx(1)
+    assert coupling_matrix(fields=[field, field]).dimensionless
+    assert coupling_matrix(fields=[field, field], perturbation=2 / ureg.meter).check("1 / [length]")
     with pytest.raises(TypeError):
         field.Ex(phi=0)
-    electric, magnetic = fiber.get_radial_fields(LP01, np.array([0, 2]) * ureg.micrometer)
+    electric, magnetic = fiber.get_radial_fields(mode=LP01, radius=np.array([0, 2]) * ureg.micrometer)
     assert electric.rho.check("volt / meter")
     assert magnetic.z.check("ampere / meter")
 
@@ -201,17 +208,17 @@ def test_public_coordinate_input_contract():
 
 def test_material_models_require_lengths_and_return_indices():
     """Material models use the same public unit convention as fibers."""
-    assert FusedSilica().refractive_index(1550 * ureg.nanometer).magnitude == pytest.approx(
+    assert FusedSilica().refractive_index(wavelength=1550 * ureg.nanometer).magnitude == pytest.approx(
         1.4440236217
     )
     assert (
         ConstantIndex(value=1.45 * ureg.dimensionless)
-        .refractive_index(1 * ureg.micrometer)
+        .refractive_index(wavelength=1 * ureg.micrometer)
         .magnitude
         == 1.45
     )
     with pytest.raises(TypeError):
-        FusedSilica().refractive_index(1550e-9)
+        FusedSilica().refractive_index(wavelength=1550e-9)
     with pytest.raises(TypeError):
         ConstantIndex(value=1.45)
 
@@ -234,10 +241,10 @@ def test_propagation_checks_inverse_lengths_and_returns_positions():
 
 def test_optimization_preserves_parameter_units(fiber):
     """Normalize mixed-unit bounds for SciPy and restore quantities for setters."""
-    parameter = DesignParameter.layer_radius(0, (3 * ureg.micrometer, 5000 * ureg.nanometer))
+    parameter = DesignParameter.layer_radius(layer=0, bounds=(3 * ureg.micrometer, 5000 * ureg.nanometer))
     result = optimize_fiber(
-        fiber,
-        [parameter],
+        fiber=fiber,
+        parameters=[parameter],
         objective=lambda current: (current[0].radius_out.to("micrometer").magnitude - 4.5) ** 2,
         method="L-BFGS-B",
     )
@@ -249,9 +256,9 @@ def test_optimization_preserves_parameter_units(fiber):
 
 def test_field_integrals_reject_mismatched_physical_grids(fiber):
     """Equal array dimensions must still refer to the same physical sample positions."""
-    first = fiber.get_mode_field(LP01, limit=10 * ureg.micrometer, n_point=11)
-    other = fiber.get_mode_field(LP01, limit=12 * ureg.micrometer, n_point=11)
+    first = fiber.get_mode_field(mode=LP01, limit=10 * ureg.micrometer, n_point=11)
+    other = fiber.get_mode_field(mode=LP01, limit=12 * ureg.micrometer, n_point=11)
     with pytest.raises(ValueError, match="spacing"):
-        overlap(first, other)
+        overlap(field_a=first, field_b=other)
     with pytest.raises(ValueError, match="spacing"):
-        coupling_matrix([first, other])
+        coupling_matrix(fields=[first, other])
