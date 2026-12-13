@@ -6,6 +6,9 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Build and verify Conda packages with the same Python minor version so
+  their compiled extensions match the target interpreter.
+
 ## [1.1.2] - 2026-12-13
 
 - Enabled compiled wheel builds for Linux, macOS and Windows and fixed

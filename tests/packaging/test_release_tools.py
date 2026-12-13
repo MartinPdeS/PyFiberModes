@@ -16,6 +16,18 @@ def test_release_plans_compiled_wheels_for_all_supported_platforms():
         assert inputs.get(f"pypi_build_{platform}") is True, platform
 
 
+def test_conda_native_package_uses_the_release_python_variant():
+    """Keep the compiled extensions and their verification environment on the same Python ABI."""
+    recipe = (ROOT / "conda.recipe/meta.yaml").read_text(encoding="utf-8")
+    # Skip the build toolchain, whose compiler macros require conda-build.
+    sections = "requirements:\n  host:" + recipe.split("  host:", 1)[1]
+    for version in ("3.13", "3.14"):
+        rendered = yaml.safe_load(sections.replace("{{ PY_VER }}", version))
+        requirements = rendered["requirements"]
+        for section in (requirements["host"], requirements["run"], rendered["test"]["requires"]):
+            assert f"python {version}*" in section
+
+
 def test_release_metadata_is_synchronized_and_changelog_has_current_version():
     assert cli.main(["--root", str(ROOT), "check"]) == 0
 
