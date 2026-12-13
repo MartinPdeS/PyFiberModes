@@ -6,6 +6,8 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-13
+
 - Breaking change. Public constructors, functions and methods take named
   arguments only. Pass metric names to `Experiment.compute(metrics=...)`.
 - Require explicit factory layer names and radii, graded-index exponents,
@@ -214,7 +216,8 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Established the current tagged baseline for subsequent documented releases.
 
-[Unreleased]: https://github.com/MartinPdeS/PyFiberModes/compare/v1.0.6...HEAD
+[Unreleased]: https://github.com/MartinPdeS/PyFiberModes/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.1.0
 [1.0.6]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.0.6
 [1.0.5]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.0.5
 [1.0.4]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.0.4

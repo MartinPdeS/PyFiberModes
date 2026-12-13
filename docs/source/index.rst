@@ -65,4 +65,4 @@ to use the same fiber for pulse dispersion and inverse design.
    Experiments <experiments>
    Examples <examples>
    API <code>
-   Resources <resources>
+   Resources <resources.rst>

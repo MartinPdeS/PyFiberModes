@@ -10,6 +10,11 @@ even though those modules are outside the stable public API.
 Unreleased
 ----------
 
+No additional changes.
+
+1.1.0
+-----
+
 Keyword-only calls and explicit fiber inputs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
