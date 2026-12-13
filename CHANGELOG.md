@@ -6,6 +6,8 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-13
+
 - Moved Cartesian and cylindrical coordinates into C++ while preserving
   imports from `PyFiberModes.coordinates`.
 - Consolidated field plotting in `Field.plot()` and delegated quantity
@@ -223,7 +225,8 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Established the current tagged baseline for subsequent documented releases.
 
-[Unreleased]: https://github.com/MartinPdeS/PyFiberModes/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/MartinPdeS/PyFiberModes/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.1.1
 [1.1.0]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.1.0
 [1.0.6]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.0.6
 [1.0.5]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.0.5

@@ -10,6 +10,11 @@ even though those modules are outside the stable public API.
 Unreleased
 ----------
 
+No additional changes.
+
+1.1.1
+-----
+
 Use ``Field.plot()`` on a field instance. The standalone
 ``PyFiberModes.plotting`` module has been removed. If you imported
 internal unit helpers directly, use ``TypedUnit.validate_quantity``
