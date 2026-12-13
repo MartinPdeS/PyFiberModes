@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Architecture &#8212; PyFiberModes 1.0.6 documentation</title>
+    <title>Architecture &#8212; PyFiberModes 1.1.3 documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/default.css?v=1c2bbcbb" />
+    <link rel="stylesheet" type="text/css" href="_static/default.css?v=c70d8352" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=51269e3d" />
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=0fdcb4f0"></script>
+    <script src="_static/documentation_options.js?v=0ac1cb89"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.0.6" />
+  <meta name="docsearch:version" content="1.1.3" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -162,8 +162,8 @@
       
     
     
-    <img src="_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.0.6 documentation - Home"/>
-    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.0.6 documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.1.3 documentation - Home"/>
+    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.3 documentation - Home"/>
   
   
 </a></div>
@@ -188,6 +188,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guide.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="experiments.html">
+    Experiments
   </a>
 </li>
 
@@ -359,6 +366,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guide.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="experiments.html">
+    Experiments
   </a>
 </li>
 
@@ -568,15 +582,41 @@ while retaining <code class="docutils literal notranslate"><span class="pre">Fib
 <h2>Physical models<a class="headerlink" href="#physical-models" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Fiber</span></code> owns wavelength and ordered layers. <code class="docutils literal notranslate"><span class="pre">LayerSpec</span></code> and
 <code class="docutils literal notranslate"><span class="pre">SolverSettings</span></code> provide immutable validated inputs for applications that
-need stricter construction boundaries. Cartesian and cylindrical coordinates
-have one canonical implementation in <code class="docutils literal notranslate"><span class="pre">PyFiberModes.coordinates</span></code>.</p>
+need stricter construction boundaries. The compiled <code class="docutils literal notranslate"><span class="pre">PyFiberModes.coordinates</span></code>
+module owns Cartesian and cylindrical grids. Field reconstruction and
+square grid generation share the same C++ sampling formula.</p>
 </section>
 <section id="services">
 <h2>Services<a class="headerlink" href="#services" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">fiber.analysis</span></code> owns geometry-aware modal and cutoff caches and exposes
-structured <code class="docutils literal notranslate"><span class="pre">SolverResult</span></code> diagnostics. <code class="docutils literal notranslate"><span class="pre">fiber.fields</span></code> constructs sampled
-field grids. Existing methods such as <code class="docutils literal notranslate"><span class="pre">fiber.get_effective_index</span></code> delegate
-to these services, keeping established code compatible.</p>
+<p>The C++ engine holds a geometry snapshot and caches modal roots, derivatives,
+cutoffs and radial fields. Changing a boundary, index, wavelength or solver
+setting invalidates the active engine. In-flight calculations keep their
+original snapshot. Use <code class="docutils literal notranslate"><span class="pre">fiber.analysis</span></code> for diagnostics and cache management
+and <code class="docutils literal notranslate"><span class="pre">fiber.fields</span></code> to construct sampled grids.</p>
+</section>
+<section id="native-libraries">
+<h2>Native libraries<a class="headerlink" href="#native-libraries" title="Link to this heading">#</a></h2>
+<p>Each folder under <code class="docutils literal notranslate"><span class="pre">cpp/</span></code> builds a static library. Its headers declare
+the C++ API, its implementation files contain the numerical algorithms,
+and its <code class="docutils literal notranslate"><span class="pre">interface.cpp</span></code> exposes the Python bindings. The local
+<code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> declares the sources and library dependencies.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bessel_subroutine</span></code> wraps AMOS. <code class="docutils literal notranslate"><span class="pre">solver</span></code> uses it for two-layer and
+multilayer equations, root finding and cutoffs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">coordinates</span></code> supplies grid sampling to <code class="docutils literal notranslate"><span class="pre">fields</span></code>. The <code class="docutils literal notranslate"><span class="pre">radial</span></code>
+library solves the finite-volume eigenproblem for sampled profiles.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">spectrum</span></code> computes wavelength sweeps and derivatives. <code class="docutils literal notranslate"><span class="pre">tracking</span></code>
+uses field overlaps to follow modes across a sweep.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">engine</span></code> caches solutions for one fiber snapshot. <code class="docutils literal notranslate"><span class="pre">geometry</span></code> owns
+the editable layers, and <code class="docutils literal notranslate"><span class="pre">optimization</span></code> evaluates candidate designs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">propagation</span></code> evolves coupled amplitudes. <code class="docutils literal notranslate"><span class="pre">resonance</span></code> computes open
+modes and bend loss.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">coordinates</span></code>, <code class="docutils literal notranslate"><span class="pre">_radial</span></code> and <code class="docutils literal notranslate"><span class="pre">_bessel</span></code> extensions each expose
+one library. <code class="docutils literal notranslate"><span class="pre">cpp/interface.cpp</span></code> registers the remaining bindings in
+<code class="docutils literal notranslate"><span class="pre">_solver</span></code> so they share the same mode, fiber and field types.
+Configure CMake with <code class="docutils literal notranslate"><span class="pre">-DPFM_NATIVE_TESTS=ON</span></code> to build the C++ tests
+against the same libraries as the extensions.</p>
 </section>
 <section id="solver-contracts">
 <h2>Solver contracts<a class="headerlink" href="#solver-contracts" title="Link to this heading">#</a></h2>
@@ -584,10 +624,11 @@ to these services, keeping established code compatible.</p>
 backends. Third-party implementations can satisfy these interfaces without
 inheriting package internals. Package exceptions distinguish invalid physical
 input from solver and convergence failures.</p>
-<p>Concrete solvers use descriptive namespaces: <code class="docutils literal notranslate"><span class="pre">solver.two_layer</span></code> provides
-effective-index, cutoff, and radial-field calculations;
-<code class="docutils literal notranslate"><span class="pre">solver.three_layer</span></code> provides three-layer cutoff calculations; and
-<code class="docutils literal notranslate"><span class="pre">solver.multilayer</span></code> provides the general effective-index calculation.</p>
+<p>The public Python API validates physical quantities and converts them to SI.
+The native solver selects equations from the layer geometry and mode family.
+Batched solves release the GIL during numerical work, including continuation,
+overlap assignment and alignment of nearly degenerate modes. Python handles
+custom material callbacks and attaches units to results.</p>
 </section>
 <section id="performance">
 <h2>Performance<a class="headerlink" href="#performance" title="Link to this heading">#</a></h2>
@@ -624,6 +665,7 @@ Install the <code class="docutils literal notranslate"><span class="pre">benchma
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physical-models">Physical models</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#services">Services</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#native-libraries">Native libraries</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solver-contracts">Solver contracts</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performance">Performance</a></li>
 </ul>

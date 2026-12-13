@@ -71,6 +71,23 @@ behavior.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This report compares analytical LP01 with the radial finite-volume solver. All cell counts put the core boundary exactly on a cell face. Mesh refinement alone cannot diagnose an outer boundary placed too close to the core.">
+
+.. only:: html
+
+  .. image:: /gallery/validation/images/thumb/sphx_glr_plot_solver_report_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/plot_solver_report`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Independent solver and dispersion checks</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -84,4 +101,5 @@ behavior.
    /gallery/validation/plot_effective_index_bounds
    /gallery/validation/plot_field_area_convergence
    /gallery/validation/plot_normalized_effective_index
+   /gallery/validation/plot_solver_report
 

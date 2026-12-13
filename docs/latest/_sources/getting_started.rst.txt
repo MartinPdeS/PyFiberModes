@@ -16,6 +16,17 @@ Install the optional plotting dependency if you intend to render field maps:
 
    python -m pip install "PyFiberModes[plotting]"
 
+The base package supports guided and radial modes, overlap tracking,
+resonances, bend estimates, built-in inverse design and coupled-mode propagation without
+SciPy. Install the SciPy extra for external
+optimizers such as L-BFGS-B, or advanced integration options such as events.
+
+.. code-block:: bash
+
+   python -m pip install "PyFiberModes[scipy]"
+
+The ``experiment`` extra includes SciPy for NetCDF export.
+
 Your first guided mode
 ----------------------
 
@@ -28,8 +39,8 @@ the cladding and core indices.
    from PyFiberModes import LP01, load_fiber
    from PyFiberModes.units import ureg
 
-   fiber = load_fiber("SMF28", wavelength=1550 * ureg.nanometer)
-   neff = fiber.get_effective_index(LP01)
+   fiber = load_fiber(fiber_name="SMF28", wavelength=1550 * ureg.nanometer)
+   neff = fiber.get_effective_index(mode=LP01)
    assert fiber.last_layer.refractive_index < neff < fiber.maximum_index
    print(f"{neff.magnitude:.6f}")
 
@@ -57,6 +68,20 @@ The area increases from about 64.417 to 64.519 µm² as the window includes more
 of the evanescent tail. The last grid keeps the window fixed and halves the
 spacing, giving about 64.515 µm². Repeat these checks for the mode and
 accuracy you need, especially near cutoff.
+
+Compare wavelengths
+-------------------
+
+.. figure:: _static/figures/mode_cutoff.png
+   :alt: LP01 remains guided as higher orders reach cutoff. LP11 ends near 1500 nm.
+
+   Follow the green dashed LP11 curve to the cladding limit at 1499.7 nm.
+   The SMF28 example above operates to the right of that cutoff.
+
+Run :doc:`the wavelength sweep <gallery/analysis/plot_mode_cutoff>`
+or :doc:`inspect the fields at 850 nm <gallery/fields/plot_mode_atlas>`.
+These calculations use the bundled step-index approximation. Compare a
+measurement with the index profile and cutoff definition of the actual fiber.
 
 Where to go next
 ----------------

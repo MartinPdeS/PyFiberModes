@@ -14,8 +14,8 @@ from PyFiberModes import LP01
 from PyFiberModes.fiber import load_fiber
 
 wavelengths = np.linspace(1260e-9, 1650e-9, 60) * ureg.meter
-fiber = load_fiber("SMF28", wavelength=wavelengths[0])
-result = fiber.sweep(wavelengths, modes=(LP01,), metrics=("effective_index",))
+fiber = load_fiber(fiber_name="SMF28", wavelength=wavelengths[0])
+result = fiber.sweep(parameters=wavelengths, modes=(LP01,), metrics=("effective_index",))
 effective_index = result["effective_index"][:, 0]
 cladding_index = fiber.last_layer.refractive_index
 core_index = fiber.maximum_index

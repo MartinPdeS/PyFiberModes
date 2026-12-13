@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Fibers and layers &#8212; PyFiberModes 1.0.6 documentation</title>
+    <title>Fibers and layers &#8212; PyFiberModes 1.1.3 documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/default.css?v=1c2bbcbb" />
+    <link rel="stylesheet" type="text/css" href="../_static/default.css?v=c70d8352" />
     <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="../_static/martinpdes_brand.css?v=51269e3d" />
   
@@ -45,17 +45,16 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=0fdcb4f0"></script>
+    <script src="../_static/documentation_options.js?v=0ac1cb89"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'code/fibers';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.0.6" />
+  <meta name="docsearch:version" content="1.1.3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -163,8 +162,8 @@
       
     
     
-    <img src="../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.0.6 documentation - Home"/>
-    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.0.6 documentation - Home"/>
+    <img src="../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.1.3 documentation - Home"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.3 documentation - Home"/>
   
   
 </a></div>
@@ -189,6 +188,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../guide.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../experiments.html">
+    Experiments
   </a>
 </li>
 
@@ -365,6 +371,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../experiments.html">
+    Experiments
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../examples.html">
     Examples
   </a>
@@ -516,10 +529,6 @@
     
     <li class="nav-item"><a class="nav-link" href="#PyFiberModes.factory.FiberFactory">FiberFactory</a></li>
     
-    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.stepindex.Geometry">Geometry</a></li>
-    
-    <li class="nav-item"><a class="nav-link" href="#PyFiberModes.stepindex.StepIndex">StepIndex</a></li>
-    
   </ul>
   
 </nav></div>
@@ -587,7 +596,7 @@
 <p>Unit-checked public fiber model backed by numerical SI solvers.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Layer">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fiber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Layer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Layer" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fiber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Layer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Layer" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Unit-aware view of a numerical step-index layer.</p>
 <p>Radius and index assignments update the owning fiber and invalidate caches.</p>
@@ -643,7 +652,7 @@
 
 <dl class="py class">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Fiber</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Fiber</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Multilayer fiber with explicit quantities for all physical parameters.</p>
 <dl class="field-list simple">
@@ -677,7 +686,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.update_wavelength">
-<span class="sig-name descname"><span class="pre">update_wavelength</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.update_wavelength"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.update_wavelength" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">update_wavelength</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.update_wavelength"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.update_wavelength" title="Link to this definition">#</a></dt>
 <dd><p>Validate and update the wavelength, clearing numerical caches.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -691,7 +700,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.add_layer">
-<span class="sig-name descname"><span class="pre">add_layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.add_layer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.add_layer" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">add_layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.add_layer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.add_layer" title="Link to this definition">#</a></dt>
 <dd><p>Add a layer with a length radius and a dimensionless index quantity.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -821,7 +830,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.scale">
-<span class="sig-name descname"><span class="pre">scale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">factor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.scale"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.scale" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">scale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">factor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.scale"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.scale" title="Link to this definition">#</a></dt>
 <dd><p>Return an independent fiber scaled by a dimensionless factor.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -838,7 +847,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_layer_at_radius">
-<span class="sig-name descname"><span class="pre">get_layer_at_radius</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_layer_at_radius"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_layer_at_radius" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">get_layer_at_radius</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_layer_at_radius"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_layer_at_radius" title="Link to this definition">#</a></dt>
 <dd><p>Find the layer containing a length-valued radial position.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -849,7 +858,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_index_at_radius">
-<span class="sig-name descname"><span class="pre">get_index_at_radius</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_index_at_radius"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_index_at_radius" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">get_index_at_radius</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_index_at_radius"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_index_at_radius" title="Link to this definition">#</a></dt>
 <dd><p>Return the dimensionless refractive index at a radial position.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -860,7 +869,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_index_profile">
-<span class="sig-name descname"><span class="pre">get_index_profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_index_profile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_index_profile" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">get_index_profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_index_profile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_index_profile" title="Link to this definition">#</a></dt>
 <dd><p>Evaluate a dimensionless index profile at length-valued positions.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -870,14 +879,107 @@
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.solve">
+<span class="sig-name descname"><span class="pre">solve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'analytical'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1200</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.solve"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.solve" title="Link to this definition">#</a></dt>
+<dd><p>Return effective-index diagnostics for analytical or radial LP solves.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>)</p></td>
+<td><p>Candidate guided mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>backend</strong> (<em>{&quot;analytical&quot;</em><em>, </em><em>&quot;radial&quot;}</em>)</p></td>
+<td><p>Use the exact layer solver or scalar finite volumes.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>limit</strong> (<em>Length</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Outer radial boundary, defaulting to six finite fiber radii.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>samples</strong> (<em>int</em>)</p></td>
+<td><p>Radial cell count.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Effective index and numerical diagnostics.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="analysis.html#PyFiberModes.solver.results.SolverResult" title="PyFiberModes.solver.results.SolverResult">SolverResult</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.solve_effective_index">
-<span class="sig-name descname"><span class="pre">solve_effective_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.solve_effective_index"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.solve_effective_index" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">solve_effective_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.solve_effective_index"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.solve_effective_index" title="Link to this definition">#</a></dt>
 <dd><p>Return solver diagnostics with a quantity-valued effective index.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_propagation_constant_from_omega">
+<span class="sig-name descname"><span class="pre">get_propagation_constant_from_omega</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_propagation_constant_from_omega"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_propagation_constant_from_omega" title="Link to this definition">#</a></dt>
+<dd><p>Evaluate propagation at a trial frequency with frozen indices.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>)</p></td>
+<td><p>Guided branch.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>omega</strong> (<em>Quantity</em>)</p></td>
+<td><p>Positive angular frequency in radians per second.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Propagation constant in inverse meters.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Quantity</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_wavelength_from_V0">
+<span class="sig-name descname"><span class="pre">get_wavelength_from_V0</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalized_frequency</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_wavelength_from_V0"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_wavelength_from_V0" title="Link to this definition">#</a></dt>
+<dd><p>Convert a dimensionless V-number to a vacuum wavelength.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>normalized_frequency</strong> (<em>float</em>) – Nonnegative V-number. Zero gives an infinite wavelength.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Vacuum wavelength for the current indices.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Length</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_U_parameter">
+<span class="sig-name descname"><span class="pre">get_U_parameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_U_parameter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_U_parameter" title="Link to this definition">#</a></dt>
+<dd><p>Return the dimensionless transverse core parameter for two layers.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_mode_field">
-<span class="sig-name descname"><span class="pre">get_mode_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_point</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">101</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_mode_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_mode_field" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">get_mode_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_point</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">101</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_mode_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_mode_field" title="Link to this definition">#</a></dt>
 <dd><p>Sample a field on a grid with an optional length-valued half-width.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -891,7 +993,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_radial_field">
-<span class="sig-name descname"><span class="pre">get_radial_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_radial_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_radial_field" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">get_radial_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_radial_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_radial_field" title="Link to this definition">#</a></dt>
 <dd><p>Return electric (V/m) and magnetic (A/m) cylindrical components.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -902,7 +1004,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_radial_fields">
-<span class="sig-name descname"><span class="pre">get_radial_fields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_radial_fields"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_radial_fields" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">get_radial_fields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_radial_fields"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_radial_fields" title="Link to this definition">#</a></dt>
 <dd><p>Return electric and magnetic components over a length-valued array.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -913,7 +1015,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_radial_field_norm">
-<span class="sig-name descname"><span class="pre">get_radial_field_norm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_radial_field_norm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_radial_field_norm" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">get_radial_field_norm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_radial_field_norm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_radial_field_norm" title="Link to this definition">#</a></dt>
 <dd><p>Return the electric-field norm in volts per meter.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -924,19 +1026,19 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.does_mode_exist">
-<span class="sig-name descname"><span class="pre">does_mode_exist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">mode_list</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.does_mode_exist"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.does_mode_exist" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">does_mode_exist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode_list</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.does_mode_exist"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.does_mode_exist" title="Link to this definition">#</a></dt>
 <dd><p>Return existence flags for the supplied modes.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.find_modes">
-<span class="sig-name descname"><span class="pre">find_modes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">families</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('LP',)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_nu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.find_modes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.find_modes" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">find_modes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">families</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('LP',)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_nu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.find_modes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.find_modes" title="Link to this definition">#</a></dt>
 <dd><p>Discover guided modes within the requested search bounds.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.print_data">
-<span class="sig-name descname"><span class="pre">print_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data_type_list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode_list</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.print_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.print_data" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">print_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_type_list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode_list</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.print_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.print_data" title="Link to this definition">#</a></dt>
 <dd><p>Print modal quantities including their output units.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -950,253 +1052,220 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.sweep">
-<span class="sig-name descname"><span class="pre">sweep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.sweep"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.sweep" title="Link to this definition">#</a></dt>
-<dd><p>Sweep length-valued wavelengths or a custom quantity parameter.</p>
+<span class="sig-name descname"><span class="pre">sweep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.sweep"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.sweep" title="Link to this definition">#</a></dt>
+<dd><p>Sweep wavelengths or a custom parameter, optionally tracking a taper.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>parameters</strong> (<em>Quantity</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Original single-axis sweep values.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>**kwargs</strong></p></td>
+<td><p>Pass radius_scale or tracking with explicit modes to request an
+ExperimentResult. Other calls retain the original sweep API.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Single-axis data or labeled scale, wavelength and branch arrays.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="analysis.html#PyFiberModes.analysis.ModeSweepResult" title="PyFiberModes.analysis.ModeSweepResult">ModeSweepResult</a> or ExperimentResult</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_S_parameter">
-<span class="sig-name descname"><span class="pre">get_S_parameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_S_parameter" title="Link to this definition">#</a></dt>
-<dd><p>Compute the S-parameter (third-order dispersion).</p>
-<p>The S-parameter is defined as:</p>
-<div class="math notranslate nohighlight">
-\[S = 10^{-3} \cdot \left( \frac{2 \pi c}{\lambda^2} \right)^2 \cdot \frac{\partial^3 \beta}{\partial \omega^3}\]</div>
+<span class="sig-name descname"><span class="pre">get_S_parameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_S_parameter" title="Link to this definition">#</a></dt>
+<dd><p>Calculate S parameter for one mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – The optical mode to consider.</p>
+<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – Circular-fiber mode identifier.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p><em>pint.Quantity</em> – The S-parameter in appropriate units.</p></li>
-<li><p><strong>Output unit</strong> (<em>picosecond / nanometer *</em> 2 / kilometer.*)</p></li>
-</ul>
-</p>
+<dd class="field-even"><p>Modal result in picosecond / nanometer ** 2 / kilometer.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>Quantity</em></p>
+<dd class="field-odd"><p>Quantity</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_dispersion">
-<span class="sig-name descname"><span class="pre">get_dispersion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_dispersion" title="Link to this definition">#</a></dt>
-<dd><p>Compute the modal dispersion in the fiber.</p>
-<p>Dispersion is defined as:</p>
-<div class="math notranslate nohighlight">
-\[D = - \frac{2 \pi c}{\lambda^2} \cdot \frac{\partial^2 \beta}{\partial \omega^2}\]</div>
-<dl class="simple">
-<dt>where:</dt><dd><ul class="simple">
-<li><p><span class="math notranslate nohighlight">\(c\)</span> is the speed of light.</p></li>
-<li><p><span class="math notranslate nohighlight">\(\lambda\)</span> is the wavelength.</p></li>
-<li><p><span class="math notranslate nohighlight">\(\beta\)</span> is the propagation constant.</p></li>
-</ul>
-</dd>
-</dl>
+<span class="sig-name descname"><span class="pre">get_dispersion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_dispersion" title="Link to this definition">#</a></dt>
+<dd><p>Calculate dispersion for one mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – The optical mode to consider.</p>
+<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – Circular-fiber mode identifier.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The dispersion in units of ps/nm/km.</p>
+<dd class="field-even"><p>Modal result in picosecond / nanometer / kilometer.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pint.Quantity</p>
+<dd class="field-odd"><p>Quantity</p>
 </dd>
 </dl>
-<p class="rubric">Notes</p>
-<p>Dispersion affects pulse broadening in fiber optics, particularly for long-haul transmission.</p>
-<p>Output unit: picosecond / nanometer / kilometer.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_effective_index">
-<span class="sig-name descname"><span class="pre">get_effective_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_effective_index" title="Link to this definition">#</a></dt>
-<dd><p>Gets the effective index.</p>
+<span class="sig-name descname"><span class="pre">get_effective_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_effective_index" title="Link to this definition">#</a></dt>
+<dd><p>Calculate effective index for one mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – The mode to consider</p>
+<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – Circular-fiber mode identifier.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p><em>pint.Quantity</em> – The effective index.</p></li>
-<li><p><strong>Output unit</strong> (<em>dimensionless.</em>)</p></li>
-</ul>
-</p>
+<dd class="field-even"><p>Modal result in dimensionless.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>Quantity</em></p>
+<dd class="field-odd"><p>Quantity</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_group_index">
-<span class="sig-name descname"><span class="pre">get_group_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_group_index" title="Link to this definition">#</a></dt>
-<dd><p>Gets the group index.</p>
+<span class="sig-name descname"><span class="pre">get_group_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_group_index" title="Link to this definition">#</a></dt>
+<dd><p>Calculate group index for one mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – The mode to consider</p>
+<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – Circular-fiber mode identifier.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p><em>pint.Quantity</em> – The group index.</p></li>
-<li><p><strong>Output unit</strong> (<em>dimensionless.</em>)</p></li>
-</ul>
-</p>
+<dd class="field-even"><p>Modal result in dimensionless.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>Quantity</em></p>
+<dd class="field-odd"><p>Quantity</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_group_velocity">
-<span class="sig-name descname"><span class="pre">get_group_velocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_group_velocity" title="Link to this definition">#</a></dt>
-<dd><p>Compute the correctly named modal group velocity.</p>
+<span class="sig-name descname"><span class="pre">get_group_velocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_group_velocity" title="Link to this definition">#</a></dt>
+<dd><p>Calculate group velocity for one mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – Mode to evaluate.</p>
+<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – Circular-fiber mode identifier.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p><em>pint.Quantity</em> – Group velocity in meters per second.</p></li>
-<li><p><strong>Output unit</strong> (<em>meter / second.</em>)</p></li>
-</ul>
-</p>
+<dd class="field-even"><p>Modal result in meter / second.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>Quantity</em></p>
+<dd class="field-odd"><p>Quantity</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_group_velocity_dispersion">
-<span class="sig-name descname"><span class="pre">get_group_velocity_dispersion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_group_velocity_dispersion" title="Link to this definition">#</a></dt>
-<dd><p>Gets the fiber group velocity dispersion defined as:</p>
-<div class="math notranslate nohighlight">
-\[\frac{\partial^2 \beta}{\partial \omega^2}\]</div>
+<span class="sig-name descname"><span class="pre">get_group_velocity_dispersion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_group_velocity_dispersion" title="Link to this definition">#</a></dt>
+<dd><p>Calculate group velocity dispersion for one mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – The mode to consider</p>
+<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – Circular-fiber mode identifier.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p><em>pint.Quantity</em> – The group_velocity dispersion</p></li>
-<li><p><strong>Output unit</strong> (<em>second *</em> 2 / meter.*)</p></li>
-</ul>
-</p>
+<dd class="field-even"><p>Modal result in second ** 2 / meter.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>Quantity</em></p>
+<dd class="field-odd"><p>Quantity</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_mode_cutoff_v0">
-<span class="sig-name descname"><span class="pre">get_mode_cutoff_v0</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_mode_cutoff_v0" title="Link to this definition">#</a></dt>
-<dd><p>Gets the cutoff wavelength of the fiber.</p>
+<span class="sig-name descname"><span class="pre">get_mode_cutoff_v0</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_mode_cutoff_v0" title="Link to this definition">#</a></dt>
+<dd><p>Calculate mode cutoff v0 for one mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – The mode to consider</p>
+<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – Circular-fiber mode identifier.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p><em>pint.Quantity</em> – The cutoff wavelength.</p></li>
-<li><p><strong>Output unit</strong> (<em>dimensionless.</em>)</p></li>
-</ul>
-</p>
+<dd class="field-even"><p>Modal result in dimensionless.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>Quantity</em></p>
+<dd class="field-odd"><p>Quantity</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_mode_cutoff_wavelength">
-<span class="sig-name descname"><span class="pre">get_mode_cutoff_wavelength</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_mode_cutoff_wavelength" title="Link to this definition">#</a></dt>
-<dd><p>Compute the cutoff wavelength for a given mode.</p>
+<span class="sig-name descname"><span class="pre">get_mode_cutoff_wavelength</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_mode_cutoff_wavelength" title="Link to this definition">#</a></dt>
+<dd><p>Calculate mode cutoff wavelength for one mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – The optical mode for which to calculate the cutoff wavelength.</p>
+<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – Circular-fiber mode identifier.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The cutoff wavelength of the specified mode.</p>
+<dd class="field-even"><p>Modal result in meter.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pint.Quantity</p>
+<dd class="field-odd"><p>Quantity</p>
 </dd>
 </dl>
-<p class="rubric">Notes</p>
-<p>A mode is no longer guided when the wavelength exceeds the cutoff.</p>
-<p>Output unit: meter.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_normalized_beta">
-<span class="sig-name descname"><span class="pre">get_normalized_beta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_normalized_beta" title="Link to this definition">#</a></dt>
-<dd><p>Gets the normalized propagation constant [beta].</p>
+<span class="sig-name descname"><span class="pre">get_normalized_beta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_normalized_beta" title="Link to this definition">#</a></dt>
+<dd><p>Calculate normalized beta for one mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – The mode to consider</p>
+<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – Circular-fiber mode identifier.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p><em>pint.Quantity</em> – The normalized propagation constant.</p></li>
-<li><p><strong>Output unit</strong> (<em>dimensionless.</em>)</p></li>
-</ul>
-</p>
+<dd class="field-even"><p>Modal result in dimensionless.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>Quantity</em></p>
+<dd class="field-odd"><p>Quantity</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_phase_velocity">
-<span class="sig-name descname"><span class="pre">get_phase_velocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_phase_velocity" title="Link to this definition">#</a></dt>
-<dd><p>Compute the phase velocity of a mode in the fiber.</p>
+<span class="sig-name descname"><span class="pre">get_phase_velocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_phase_velocity" title="Link to this definition">#</a></dt>
+<dd><p>Calculate phase velocity for one mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – The optical mode for which to compute the phase velocity.</p>
+<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – Circular-fiber mode identifier.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The phase velocity of the mode, in meters per second.</p>
+<dd class="field-even"><p>Modal result in meter / second.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pint.Quantity</p>
+<dd class="field-odd"><p>Quantity</p>
 </dd>
 </dl>
-<p class="rubric">Notes</p>
-<p>Phase velocity is given by:</p>
-<div class="math notranslate nohighlight">
-\[v_p = \frac{c}{n_{eff}}\]</div>
-<p>where <span class="math notranslate nohighlight">\(n_{eff}\)</span> is the effective refractive index.</p>
-<p>Output unit: meter / second.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_propagation_constant">
-<span class="sig-name descname"><span class="pre">get_propagation_constant</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_propagation_constant" title="Link to this definition">#</a></dt>
-<dd><p>Gets the propagation constant [<span class="math notranslate nohighlight">\(beta\)</span>].</p>
+<span class="sig-name descname"><span class="pre">get_propagation_constant</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_propagation_constant" title="Link to this definition">#</a></dt>
+<dd><p>Calculate propagation constant for one mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – The mode to consider</p>
+<dd class="field-odd"><p><strong>mode</strong> (<a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><em>Mode</em></a>) – Circular-fiber mode identifier.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p><em>pint.Quantity</em> – The propagation constant [<span class="math notranslate nohighlight">\(beta\)</span>].</p></li>
-<li><p><strong>Output unit</strong> (<em>1 / meter.</em>)</p></li>
-</ul>
-</p>
+<dd class="field-even"><p>Modal result in 1 / meter.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>Quantity</em></p>
+<dd class="field-odd"><p>Quantity</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1205,7 +1274,7 @@
 
 <dl class="py function">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.load_fiber">
-<span class="sig-name descname"><span class="pre">load_fiber</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fiber_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add_air_layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">materials</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">MaterialRegistry(models={'fused_silica':</span> <span class="pre">FusedSilica(),</span> <span class="pre">'silica':</span> <span class="pre">FusedSilica()})</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#load_fiber"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.load_fiber" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">load_fiber</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fiber_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add_air_layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">materials</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">MaterialRegistry(models={'fused_silica':</span> <span class="pre">FusedSilica(),</span> <span class="pre">'silica':</span> <span class="pre">FusedSilica()})</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#load_fiber"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.load_fiber" title="Link to this definition">#</a></dt>
 <dd><p>Load YAML geometry (stored in SI) at a length-valued vacuum wavelength.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1224,21 +1293,45 @@
 
 <dl class="py function">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.get_fiber_from_delta_and_V0">
-<span class="sig-name descname"><span class="pre">get_fiber_from_delta_and_V0</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#get_fiber_from_delta_and_V0"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.get_fiber_from_delta_and_V0" title="Link to this definition">#</a></dt>
-<dd><p>Construct a fiber from dimensionless contrast, V-number and wavelength.</p>
-<dl class="field-list simple">
+<span class="sig-name descname"><span class="pre">get_fiber_from_delta_and_V0</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cladding_index</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#get_fiber_from_delta_and_V0"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.get_fiber_from_delta_and_V0" title="Link to this definition">#</a></dt>
+<dd><p>Construct a two-layer step-index fiber.</p>
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>wavelength</strong> (<em>Length</em>)</p>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>delta</strong> (<em>float</em>)</p></td>
+<td><p>Relative squared-index contrast and normalized frequency.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>V0</strong> (<em>float</em>)</p></td>
+<td><p>Relative squared-index contrast and normalized frequency.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>wavelength</strong> (<em>Length</em>)</p></td>
+<td><p>Vacuum wavelength.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>cladding_index</strong> (<em>RefractiveIndex</em>)</p></td>
+<td><p>Dimensionless index of the unbounded exterior.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a></p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Fiber with the core index and radius determined by the inputs.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber">Fiber</a></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.ModalAnalysis">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ModalAnalysis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fiber</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#ModalAnalysis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.ModalAnalysis" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ModalAnalysis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fiber</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#ModalAnalysis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.ModalAnalysis" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Unit-aware view of a fiber’s cached numerical modal-analysis service.</p>
 <dl class="py property">
@@ -1261,19 +1354,19 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.ModalAnalysis.effective_index">
-<span class="sig-name descname"><span class="pre">effective_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#ModalAnalysis.effective_index"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.ModalAnalysis.effective_index" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">effective_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#ModalAnalysis.effective_index"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.ModalAnalysis.effective_index" title="Link to this definition">#</a></dt>
 <dd><p>Return a dimensionless effective-index quantity.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.ModalAnalysis.effective_index_result">
-<span class="sig-name descname"><span class="pre">effective_index_result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#ModalAnalysis.effective_index_result"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.ModalAnalysis.effective_index_result" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">effective_index_result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#ModalAnalysis.effective_index_result"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.ModalAnalysis.effective_index_result" title="Link to this definition">#</a></dt>
 <dd><p>Return unit-bearing effective-index solver diagnostics.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.ModalAnalysis.cutoff_result">
-<span class="sig-name descname"><span class="pre">cutoff_result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#ModalAnalysis.cutoff_result"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.ModalAnalysis.cutoff_result" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">cutoff_result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#ModalAnalysis.cutoff_result"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.ModalAnalysis.cutoff_result" title="Link to this definition">#</a></dt>
 <dd><p>Return unit-bearing normalized-cutoff solver diagnostics.</p>
 </dd></dl>
 
@@ -1281,12 +1374,12 @@
 
 <dl class="py class">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.FieldAnalysis">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FieldAnalysis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fiber</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#FieldAnalysis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.FieldAnalysis" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FieldAnalysis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fiber</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#FieldAnalysis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.FieldAnalysis" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Unit-aware field-construction service.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.FieldAnalysis.mode_field">
-<span class="sig-name descname"><span class="pre">mode_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_point</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">101</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#FieldAnalysis.mode_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.FieldAnalysis.mode_field" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">mode_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_point</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">101</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#FieldAnalysis.mode_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.FieldAnalysis.mode_field" title="Link to this definition">#</a></dt>
 <dd><p>Construct a field with a length-valued sampling limit.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1303,7 +1396,7 @@
 <p id="module-PyFiberModes.factory">Factories for constructing parameterized multilayer fibers.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="PyFiberModes.factory.ProxyLayer">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProxyLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/factory.html#ProxyLayer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.factory.ProxyLayer" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProxyLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/factory.html#ProxyLayer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.factory.ProxyLayer" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Represents a layer configuration in a fiber, with name, radius, and refractive index.</p>
 <dl class="field-list">
@@ -1336,12 +1429,12 @@
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="PyFiberModes.factory.ProxyLayer.radius">
-<span class="sig-name descname"><span class="pre">radius</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span></span><a class="headerlink" href="#PyFiberModes.factory.ProxyLayer.radius" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">radius</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Length</span></span><a class="headerlink" href="#PyFiberModes.factory.ProxyLayer.radius" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="PyFiberModes.factory.ProxyLayer.index">
-<span class="sig-name descname"><span class="pre">index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span></span><a class="headerlink" href="#PyFiberModes.factory.ProxyLayer.index" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">RefractiveIndex</span></span><a class="headerlink" href="#PyFiberModes.factory.ProxyLayer.index" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -1362,7 +1455,7 @@
 
 <dl class="py class">
 <dt class="sig sig-object py" id="PyFiberModes.factory.FiberFactory">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FiberFactory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/factory.html#FiberFactory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.factory.FiberFactory" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FiberFactory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/factory.html#FiberFactory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.factory.FiberFactory" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Factory to create and manage multiple Fiber instances with various configurations.</p>
 <dl class="field-list simple">
@@ -1376,9 +1469,15 @@
 </ul>
 </dd>
 </dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="PyFiberModes.factory.FiberFactory.wavelength">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">wavelength</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Length</span></span><a class="headerlink" href="#PyFiberModes.factory.FiberFactory.wavelength" title="Link to this definition">#</a></dt>
+<dd><p>Vacuum wavelength used when constructing each fiber.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.factory.FiberFactory.add_layer">
-<span class="sig-name descname"><span class="pre">add_layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;Quantity(inf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'meter')&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/factory.html#FiberFactory.add_layer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.factory.FiberFactory.add_layer" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">add_layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/factory.html#FiberFactory.add_layer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.factory.FiberFactory.add_layer" title="Link to this definition">#</a></dt>
 <dd><p>Add a new layer to the fiber factory.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1392,11 +1491,11 @@
 <tr class="row-even"><td><p><strong>index</strong> (<em>TypedUnit.RefractiveIndex</em>)</p></td>
 <td><p>Refractive index of the layer.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>name</strong> (<em>str</em><em>, </em><em>optional</em>)</p></td>
-<td><p>Name of the layer (default is an empty string).</p></td>
+<tr class="row-odd"><td><p><strong>name</strong> (<em>str</em>)</p></td>
+<td><p>Name of the layer.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>radius</strong> (<em>TypedUnit.Length</em><em>, </em><em>optional</em>)</p></td>
-<td><p>Radius of the layer (defaults to an unbounded outer layer).</p></td>
+<tr class="row-even"><td><p><strong>radius</strong> (<em>TypedUnit.Length</em>)</p></td>
+<td><p>Outer radius. Use an infinite length for an unbounded exterior.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1415,369 +1514,6 @@
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>itertools.product</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-<p id="module-PyFiberModes.stepindex">Step-index layer model and radial electromagnetic field coefficients.</p>
-<dl class="py class">
-<dt class="sig sig-object py" id="PyFiberModes.stepindex.Geometry">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Geometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">radius_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius_out</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index_list</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/stepindex.html#Geometry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.stepindex.Geometry" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Represents a geometric structure with refractive indices and radii.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>radius_in</strong> (<em>float</em>)</p></td>
-<td><p>Minimum radius of the structure.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>radius_out</strong> (<em>float</em>)</p></td>
-<td><p>Maximum radius of the structure.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>index_list</strong> (<em>list</em>)</p></td>
-<td><p>List of refractive indices for the structure.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-</dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="PyFiberModes.stepindex.Geometry.radius_in">
-<span class="sig-name descname"><span class="pre">radius_in</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#PyFiberModes.stepindex.Geometry.radius_in" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="PyFiberModes.stepindex.Geometry.radius_out">
-<span class="sig-name descname"><span class="pre">radius_out</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#PyFiberModes.stepindex.Geometry.radius_out" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="PyFiberModes.stepindex.Geometry.index_list">
-<span class="sig-name descname"><span class="pre">index_list</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span></span><a class="headerlink" href="#PyFiberModes.stepindex.Geometry.index_list" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="PyFiberModes.stepindex.StepIndex">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">StepIndex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">radius_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius_out</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index_list</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/stepindex.html#StepIndex"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.stepindex.StepIndex" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference internal" href="#PyFiberModes.stepindex.Geometry" title="PyFiberModes.stepindex.Geometry"><code class="xref py py-class docutils literal notranslate"><span class="pre">Geometry</span></code></a></p>
-<p>Represent one annular step-index layer.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>radius_in</strong> (<em>float</em>)</p></td>
-<td><p>Inner layer radius in meters.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>radius_out</strong> (<em>float</em>)</p></td>
-<td><p>Outer layer radius in meters.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>index_list</strong> (<em>list</em><em> of </em><em>float</em>)</p></td>
-<td><p>Refractive-index values associated with the layer.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-</dl>
-<dl class="py method">
-<dt class="sig sig-object py" id="PyFiberModes.stepindex.StepIndex.get_index_at_radius">
-<span class="sig-name descname"><span class="pre">get_index_at_radius</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/stepindex.html#StepIndex.get_index_at_radius"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.stepindex.StepIndex.get_index_at_radius" title="Link to this definition">#</a></dt>
-<dd><p>Get the refractive index at a specific radius.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>radius</strong> (<em>float</em>) – Radius for evaluation.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Refractive index at the given radius if within bounds, else None.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float or None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PyFiberModes.stepindex.StepIndex.get_U_W_parameter">
-<span class="sig-name descname"><span class="pre">get_U_W_parameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neff</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/stepindex.html#StepIndex.get_U_W_parameter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.stepindex.StepIndex.get_U_W_parameter" title="Link to this definition">#</a></dt>
-<dd><p>Calculate the U or W parameter for waveguides.</p>
-<p>The U and W parameters are defined as:</p>
-<div class="math notranslate nohighlight">
-\[ \begin{align}\begin{aligned}U = k_0 \rho \sqrt{n_{\text{core}}^2 - n_{\text{eff}}^2}\\W = k_0 \rho \sqrt{n_{\text{eff}}^2 - n_{\text{clad}}^2}\end{aligned}\end{align} \]</div>
-<p>where:
-- (k_0) is the free-space wave number ((2 pi / lambda)).
-- (n_{text{core}}), (n_{text{clad}}) are the refractive indices.
-- (n_{text{eff}}) is the effective refractive index.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>radius</strong> (<em>float</em>)</p></td>
-<td><p>Radius for evaluation.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
-<td><p>Effective refractive index.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>U or W parameter value.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PyFiberModes.stepindex.StepIndex.get_psi">
-<span class="sig-name descname"><span class="pre">get_psi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">C</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/stepindex.html#StepIndex.get_psi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.stepindex.StepIndex.get_psi" title="Link to this definition">#</a></dt>
-<dd><p>Compute the <span class="math notranslate nohighlight">\(\psi\)</span> function and its derivative.</p>
-<p>The function <span class="math notranslate nohighlight">\(\psi\)</span> is computed using Bessel functions for core layers
-and modified Bessel functions for cladding layers. The equations used are:</p>
-<p>Core Layer:</p>
-<div class="math notranslate nohighlight">
-\[ \begin{align}\begin{aligned}\psi = C_0 J_\nu(U) + C_1 Y_\nu(U)\\\dot{\psi} = C_0 U J'_\nu(U) + C_1 U Y'_\nu(U)\end{aligned}\end{align} \]</div>
-<p>Cladding Layer:</p>
-<div class="math notranslate nohighlight">
-\[ \begin{align}\begin{aligned}\psi = C_0 I_\nu(U) + C_1 K_\nu(U)\\\dot{\psi} = C_0 U I'_\nu(U) + C_1 U K'_\nu(U)\end{aligned}\end{align} \]</div>
-<dl class="simple">
-<dt>where:</dt><dd><ul class="simple">
-<li><p>J$_nu$, Y$_nu$: Bessel functions of the first and second kind.</p></li>
-<li><p>I$_nu$, K$_nu$: Modified Bessel functions of the first and second kind.</p></li>
-<li><p>C$_0$, C$_1$: Coefficients.</p></li>
-<li><p>U: Parameter related to radius and refractive indices.</p></li>
-</ul>
-</dd>
-</dl>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>radius</strong> (<em>float</em>)</p></td>
-<td><p>The radius at which the field is evaluated.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
-<td><p>The effective refractive index.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
-<td><p>The order of the Bessel function (mode number).</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>C</strong> (<em>list</em>)</p></td>
-<td><p>Coefficients for the Bessel functions. Must have at least one value,
-with the second value optional (defaults to 0).</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>A tuple containing <span class="math notranslate nohighlight">\(\psi\)</span>: The field value and <span class="math notranslate nohighlight">\(\dot{\psi}\)</span>: The derivative of the field value.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>tuple</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PyFiberModes.stepindex.StepIndex.get_LP_constants">
-<span class="sig-name descname"><span class="pre">get_LP_constants</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/stepindex.html#StepIndex.get_LP_constants"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.stepindex.StepIndex.get_LP_constants" title="Link to this definition">#</a></dt>
-<dd><p>Calculate the LP mode constants.</p>
-<p>The constants are derived from Bessel or modified Bessel functions
-for specific mode conditions.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>radius</strong> (<em>float</em>)</p></td>
-<td><p>Radius for evaluation.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
-<td><p>Effective refractive index.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
-<td><p>Mode number.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>A</strong> (<em>list</em>)</p></td>
-<td><p>Coefficients for Bessel functions.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>LP mode constants.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>tuple</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PyFiberModes.stepindex.StepIndex.EH_fields">
-<span class="sig-name descname"><span class="pre">EH_fields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">radius_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius_out</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">EH</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TM</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/stepindex.html#StepIndex.EH_fields"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.stepindex.StepIndex.EH_fields" title="Link to this definition">#</a></dt>
-<dd><p>Compute the EH field components.</p>
-<p>The EH field components are derived based on the mode parameters and
-the coefficients (C_i).</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>radius_in</strong> (<em>float</em>)</p></td>
-<td><p>Inner radius of the structure.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>radius_out</strong> (<em>float</em>)</p></td>
-<td><p>Outer radius of the structure.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
-<td><p>Mode number.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
-<td><p>Effective refractive index.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>EH</strong> (<em>list</em>)</p></td>
-<td><p>List of field components.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>TM</strong> (<em>bool</em><em>, </em><em>optional</em>)</p></td>
-<td><p>Indicates if TM mode (default is True).</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Updated EH field components.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PyFiberModes.stepindex.StepIndex.get_V_constant">
-<span class="sig-name descname"><span class="pre">get_V_constant</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">radius_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius_out</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">EH</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/stepindex.html#StepIndex.get_V_constant"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.stepindex.StepIndex.get_V_constant" title="Link to this definition">#</a></dt>
-<dd><p>Compute the V constants for the mode.</p>
-<p>This method calculates the constants using Bessel or modified Bessel
-functions based on the refractive index regime.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>radius_in</strong> (<em>float</em>)</p></td>
-<td><p>Inner radius of the structure.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>radius_out</strong> (<em>float</em>)</p></td>
-<td><p>Outer radius of the structure.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
-<td><p>Effective refractive index.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>nu</strong> (<em>int</em>)</p></td>
-<td><p>Mode number.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>EH</strong> (<em>np.ndarray</em>)</p></td>
-<td><p>Electric and magnetic field components.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Solution to the linear system representing the V constants.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>np.ndarray</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="PyFiberModes.stepindex.StepIndex.get_TE_TM_constants">
-<span class="sig-name descname"><span class="pre">get_TE_TM_constants</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">radius_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius_out</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">EH</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">idx</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/stepindex.html#StepIndex.get_TE_TM_constants"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.stepindex.StepIndex.get_TE_TM_constants" title="Link to this definition">#</a></dt>
-<dd><p>Compute the TE/TM constants for the waveguide.</p>
-<p>This method calculates the constants using standard or modified Bessel
-functions depending on the refractive index regime.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>radius_in</strong> (<em>float</em>)</p></td>
-<td><p>Inner radius of the structure.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>radius_out</strong> (<em>float</em>)</p></td>
-<td><p>Outer radius of the structure.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>neff</strong> (<em>float</em>)</p></td>
-<td><p>Effective refractive index.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>EH</strong> (<em>np.ndarray</em>)</p></td>
-<td><p>Electric and magnetic field components.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>c</strong> (<em>float</em>)</p></td>
-<td><p>Scaling constant for the calculation.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>idx</strong> (<em>tuple</em>)</p></td>
-<td><p>Indices for selecting specific components of the EH array.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Solution to the linear system representing the TE/TM constants.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>np.ndarray</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1850,7 +1586,11 @@ functions depending on the refractive index regime.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.fiber.Fiber.get_layer_at_radius"><code class="docutils literal notranslate"><span class="pre">Fiber.get_layer_at_radius()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.fiber.Fiber.get_index_at_radius"><code class="docutils literal notranslate"><span class="pre">Fiber.get_index_at_radius()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.fiber.Fiber.get_index_profile"><code class="docutils literal notranslate"><span class="pre">Fiber.get_index_profile()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.fiber.Fiber.solve"><code class="docutils literal notranslate"><span class="pre">Fiber.solve()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.fiber.Fiber.solve_effective_index"><code class="docutils literal notranslate"><span class="pre">Fiber.solve_effective_index()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.fiber.Fiber.get_propagation_constant_from_omega"><code class="docutils literal notranslate"><span class="pre">Fiber.get_propagation_constant_from_omega()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.fiber.Fiber.get_wavelength_from_V0"><code class="docutils literal notranslate"><span class="pre">Fiber.get_wavelength_from_V0()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.fiber.Fiber.get_U_parameter"><code class="docutils literal notranslate"><span class="pre">Fiber.get_U_parameter()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.fiber.Fiber.get_mode_field"><code class="docutils literal notranslate"><span class="pre">Fiber.get_mode_field()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.fiber.Fiber.get_radial_field"><code class="docutils literal notranslate"><span class="pre">Fiber.get_radial_field()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.fiber.Fiber.get_radial_fields"><code class="docutils literal notranslate"><span class="pre">Fiber.get_radial_fields()</span></code></a></li>
@@ -1895,24 +1635,9 @@ functions depending on the refractive index regime.</p>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.factory.FiberFactory"><code class="docutils literal notranslate"><span class="pre">FiberFactory</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.factory.FiberFactory.wavelength"><code class="docutils literal notranslate"><span class="pre">FiberFactory.wavelength</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.factory.FiberFactory.add_layer"><code class="docutils literal notranslate"><span class="pre">FiberFactory.add_layer()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.factory.FiberFactory.get_overall_generator"><code class="docutils literal notranslate"><span class="pre">FiberFactory.get_overall_generator()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.stepindex.Geometry"><code class="docutils literal notranslate"><span class="pre">Geometry</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.stepindex.Geometry.radius_in"><code class="docutils literal notranslate"><span class="pre">Geometry.radius_in</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.stepindex.Geometry.radius_out"><code class="docutils literal notranslate"><span class="pre">Geometry.radius_out</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.stepindex.Geometry.index_list"><code class="docutils literal notranslate"><span class="pre">Geometry.index_list</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.stepindex.StepIndex"><code class="docutils literal notranslate"><span class="pre">StepIndex</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.stepindex.StepIndex.get_index_at_radius"><code class="docutils literal notranslate"><span class="pre">StepIndex.get_index_at_radius()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.stepindex.StepIndex.get_U_W_parameter"><code class="docutils literal notranslate"><span class="pre">StepIndex.get_U_W_parameter()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.stepindex.StepIndex.get_psi"><code class="docutils literal notranslate"><span class="pre">StepIndex.get_psi()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.stepindex.StepIndex.get_LP_constants"><code class="docutils literal notranslate"><span class="pre">StepIndex.get_LP_constants()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.stepindex.StepIndex.EH_fields"><code class="docutils literal notranslate"><span class="pre">StepIndex.EH_fields()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.stepindex.StepIndex.get_V_constant"><code class="docutils literal notranslate"><span class="pre">StepIndex.get_V_constant()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.stepindex.StepIndex.get_TE_TM_constants"><code class="docutils literal notranslate"><span class="pre">StepIndex.get_TE_TM_constants()</span></code></a></li>
 </ul>
 </li>
 </ul>

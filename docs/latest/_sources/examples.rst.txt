@@ -8,6 +8,17 @@ fundamentals, continue with measured fibers and field analysis, then explore
 design, validation, and performance. Every gallery page includes downloadable
 Python source and a notebook.
 
+Four calculations to try
+------------------------
+
+* :doc:`Read the nodes of four LP modes <gallery/fields/plot_mode_atlas>` from the sign of the electric field.
+* :doc:`Find the single-mode range <gallery/analysis/plot_mode_cutoff>` with a wavelength sweep.
+* :doc:`Locate zero dispersion <gallery/analysis/plot_dispersion_budget>` and compare the two contributions.
+* :doc:`Infer a core radius <gallery/analysis/plot_radius_fit>` and verify the fit across the design interval.
+
+Browse by topic
+---------------
+
 .. toctree::
    :maxdepth: 2
    :hidden:
@@ -20,7 +31,7 @@ Python source and a notebook.
    /gallery/validation/index
    /gallery/benchmarks/index
 
-.. grid:: 3
+.. grid:: 1 2 3 3
    :gutter: 2
 
    .. grid-item-card:: Fundamentals

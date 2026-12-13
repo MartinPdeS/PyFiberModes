@@ -12,10 +12,10 @@ import numpy as np
 from PyFiberModes import LP01
 from PyFiberModes.fiber import load_fiber
 
-fiber = load_fiber("SMF28", wavelength=1310e-9 * ureg.meter)
+fiber = load_fiber(fiber_name="SMF28", wavelength=1310e-9 * ureg.meter)
 wavelengths = np.linspace(1260e-9, 1650e-9, 80) * ureg.meter
 result = fiber.sweep(
-    wavelengths,
+    parameters=wavelengths,
     modes=(LP01,),
     metrics=("effective_index", "group_index"),
 )

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Guided-mode discovery &#8212; PyFiberModes 1.0.6 documentation</title>
+    <title>Guided-mode discovery &#8212; PyFiberModes 1.1.3 documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=1c2bbcbb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=c70d8352" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=51269e3d" />
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=0fdcb4f0"></script>
+    <script src="../../_static/documentation_options.js?v=0ac1cb89"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -62,12 +62,12 @@
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Structured wavelength sweep" href="plot_structured_wavelength_sweep.html" />
-    <link rel="prev" title="Coupled-mode power exchange" href="plot_coupled_mode_exchange.html" />
+    <link rel="next" title="When does the fiber become single mode?" href="plot_mode_cutoff.html" />
+    <link rel="prev" title="Find the zero-dispersion wavelength" href="plot_dispersion_budget.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.0.6" />
+  <meta name="docsearch:version" content="1.1.3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -162,8 +162,8 @@
       
     
     
-    <img src="../../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.0.6 documentation - Home"/>
-    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.0.6 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.1.3 documentation - Home"/>
+    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.3 documentation - Home"/>
   
   
 </a></div>
@@ -188,6 +188,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../guide.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../experiments.html">
+    Experiments
   </a>
 </li>
 
@@ -359,6 +366,13 @@
 </li>
 
 
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../experiments.html">
+    Experiments
+  </a>
+</li>
+
+
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../../examples.html">
     Examples
@@ -514,13 +528,17 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../fields/index.html">Fields and power</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../fields/plot_confinement_by_radius.html">Confinement by radius</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fields/plot_mode_atlas.html">Read the nodes of four LP modes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../fields/plot_polarization_rotation.html">Polarization rotation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../fields/plot_vector_components.html">Vector field components</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Analysis and design</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="plot_coupled_mode_exchange.html">Coupled-mode power exchange</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_coupled_mode_exchange.html">Check power exchange between two modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_dispersion_budget.html">Find the zero-dispersion wavelength</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Guided-mode discovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_mode_cutoff.html">When does the fiber become single mode?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_radius_fit.html">Infer a core radius from an effective index</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_structured_wavelength_sweep.html">Structured wavelength sweep</a></li>
 </ul>
 </details></li>
@@ -528,6 +546,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../validation/plot_effective_index_bounds.html">Effective-index bounds</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../validation/plot_field_area_convergence.html">Effective-area convergence</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../validation/plot_normalized_effective_index.html">Normalized effective index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_solver_report.html">Independent solver and dispersion checks</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../benchmarks/index.html">Benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -617,9 +636,9 @@ indices at one wavelength.</p>
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="nn">.</span><span class="nn">analysis</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-function reference internal" href="../../code/analysis.html#PyFiberModes.analysis.find_modes" title="PyFiberModes.find_modes"><span class="n">find_modes</span></a><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="nn">.</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.Fiber"><span class="nn">fiber</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-function reference internal" href="../../code/fibers.html#PyFiberModes.fiber.load_fiber" title="PyFiberModes.load_fiber"><span class="n">load_fiber</span></a><span class="w">
 </span><span class="w">
-</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.Fiber"><span class="n">fiber</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-function reference internal" href="../../code/fibers.html#PyFiberModes.fiber.load_fiber" title="PyFiberModes.load_fiber"><span class="n">load_fiber</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">SMF28</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mf">1310e-9</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">)</span><span class="w">
-</span><span class="n">modes</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-function reference internal" href="../../code/analysis.html#PyFiberModes.analysis.find_modes" title="PyFiberModes.find_modes"><span class="n">find_modes</span></a><span class="p">(</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.Fiber"><span class="n">fiber</span></a><span class="p">,</span> <span class="n">families</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">LP</span><span class="s2">&quot;</span><span class="p">,</span><span class="p">)</span><span class="p">,</span> <span class="n">max_nu</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">max_m</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="w">
-</span><span class="n">effective_indices</span> <span class="o">=</span> <span class="p">[</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-method reference internal" href="../../code/fibers.html#PyFiberModes.fiber.Fiber.get_effective_index" title="PyFiberModes.Fiber.get_effective_index"><span class="n">fiber</span><span class="o">.</span><span class="n">get_effective_index</span></a><span class="p">(</span><span class="n">mode</span><span class="p">)</span> <span class="k">for</span> <span class="n">mode</span> <span class="ow">in</span> <span class="n">modes</span><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.Fiber"><span class="n">fiber</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-function reference internal" href="../../code/fibers.html#PyFiberModes.fiber.load_fiber" title="PyFiberModes.load_fiber"><span class="n">load_fiber</span></a><span class="p">(</span><span class="n">fiber_name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">SMF28</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mf">1310e-9</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">)</span><span class="w">
+</span><span class="n">modes</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-function reference internal" href="../../code/analysis.html#PyFiberModes.analysis.find_modes" title="PyFiberModes.find_modes"><span class="n">find_modes</span></a><span class="p">(</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.Fiber"><span class="n">fiber</span></a><span class="o">=</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.Fiber"><span class="n">fiber</span></a><span class="p">,</span> <span class="n">families</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">LP</span><span class="s2">&quot;</span><span class="p">,</span><span class="p">)</span><span class="p">,</span> <span class="n">max_nu</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">max_m</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span><span class="n">effective_indices</span> <span class="o">=</span> <span class="p">[</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-method reference internal" href="../../code/fibers.html#PyFiberModes.fiber.Fiber.get_effective_index" title="PyFiberModes.Fiber.get_effective_index"><span class="n">fiber</span><span class="o">.</span><span class="n">get_effective_index</span></a><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">)</span> <span class="k">for</span> <span class="n">mode</span> <span class="ow">in</span> <span class="n">modes</span><span class="p">]</span><span class="w">
 </span></pre></div></div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span><span class="p">,</span> <span class="n">axis</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">axis</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">mode</span><span class="p">)</span> <span class="k">for</span> <span class="n">mode</span> <span class="ow">in</span> <span class="n">modes</span><span class="p">]</span><span class="p">,</span> <span class="n">effective_indices</span><span class="p">)</span><span class="w">
@@ -627,7 +646,7 @@ indices at one wavelength.</p>
 </span><span class="n">axis</span><span class="o">.</span><span class="n">ticklabel_format</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">useOffset</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_guided_mode_discovery_001.png" srcset="../../_images/sphx_glr_plot_guided_mode_discovery_001.png" alt="SMF-28 at 1310 nm" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.054 seconds)</p>
+<img src="../../_images/sphx_glr_plot_guided_mode_discovery_001.png" srcset="../../_images/sphx_glr_plot_guided_mode_discovery_001.png" alt="SMF-28 at 1310 nm" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.052 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-analysis-plot-guided-mode-discovery-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/cd125030bd3c5020cdf7050ef20dd4b0/plot_guided_mode_discovery.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_guided_mode_discovery.ipynb</span></code></a></p>

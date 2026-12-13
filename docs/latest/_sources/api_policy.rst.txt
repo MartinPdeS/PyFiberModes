@@ -25,7 +25,7 @@ Internal modules
 
 Imports from implementation modules are not stable unless the object is also
 exported at the package root. In particular, ``PyFiberModes.solver.*``,
-``PyFiberModes.services``, and private names beginning with an underscore are
+and private names beginning with an underscore are
 internal machinery. They may change between minor versions. Advanced users
 may inspect or extend them, but should isolate those dependencies in their own
 adapter layer.

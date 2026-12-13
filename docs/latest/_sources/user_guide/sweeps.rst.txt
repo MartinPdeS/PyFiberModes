@@ -14,15 +14,15 @@ correspond to parameter values and columns to modes:
    import numpy as np
    from PyFiberModes import LP01, LP11, load_fiber
 
-   fiber = load_fiber("SMF28", wavelength=1.55e-6 * ureg.meter)
+   fiber = load_fiber(fiber_name="SMF28", wavelength=1.55e-6 * ureg.meter)
    wavelengths = np.linspace(1.30e-6, 1.65e-6, 71) * ureg.meter
    result = fiber.sweep(
-       wavelengths,
+       parameters=wavelengths,
        modes=(LP01, LP11),
        metrics=("effective_index", "group_index", "dispersion"),
    )
 
-   lp01 = result.for_mode(LP01)
+   lp01 = result.for_mode(mode=LP01)
    table_rows = result.as_records()
 
 Unguided or failed solutions are ``NaN``. Do not silently interpolate through
@@ -47,7 +47,7 @@ on each copied fiber:
 
    radii = np.linspace(3.5e-6, 5.0e-6, 31) * ureg.meter
    result = fiber.sweep(
-       radii,
+       parameters=radii,
        parameter_name="core_radius",
        setter=set_core_radius,
        modes=(LP01,),
@@ -67,13 +67,13 @@ return value is non-negative:
 
    from PyFiberModes import DesignParameter, optimize_fiber
 
-   radius = DesignParameter.layer_radius(0, bounds=(3.5e-6 * ureg.meter, 5.0e-6 * ureg.meter))
+   radius = DesignParameter.layer_radius(layer=0, bounds=(3.5e-6 * ureg.meter, 5.0e-6 * ureg.meter))
    design = optimize_fiber(
-       fiber,
+       fiber=fiber,
        parameters=(radius,),
-       objective=lambda candidate: abs(candidate.get_dispersion(LP01).to("ps / nm / km").magnitude),
+       objective=lambda candidate: abs(candidate.get_dispersion(mode=LP01).to("ps / nm / km").magnitude),
        constraints=(
-           lambda candidate: candidate.get_effective_index(LP01)
+           lambda candidate: candidate.get_effective_index(mode=LP01)
            - candidate.last_layer.refractive_index,
        ),
        options={"seed": 7},

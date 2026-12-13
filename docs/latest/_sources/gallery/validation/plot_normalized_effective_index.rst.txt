@@ -37,8 +37,8 @@ for a guided fundamental mode.
     from PyFiberModes.fiber import load_fiber
 
     wavelengths = np.linspace(1260e-9, 1650e-9, 60) * ureg.meter
-    fiber = load_fiber("SMF28", wavelength=wavelengths[0])
-    result = fiber.sweep(wavelengths, modes=(LP01,), metrics=("effective_index",))
+    fiber = load_fiber(fiber_name="SMF28", wavelength=wavelengths[0])
+    result = fiber.sweep(parameters=wavelengths, modes=(LP01,), metrics=("effective_index",))
     effective_index = result["effective_index"][:, 0]
     cladding_index = fiber.last_layer.refractive_index
     core_index = fiber.maximum_index
@@ -86,7 +86,7 @@ for a guided fundamental mode.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.097 seconds)
+   **Total running time of the script:** (0 minutes 0.070 seconds)
 
 
 .. _sphx_glr_download_gallery_validation_plot_normalized_effective_index.py:

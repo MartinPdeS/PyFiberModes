@@ -85,15 +85,15 @@ Here we create the different fiber design that we want to explore
     mode_cutoff_wavelength @ wavelength: 1.31e-06 meter
     HE11: inf meter
     LP01: inf meter
-    TE01: 1.4997130892840177e-06 meter
-    LP11: 1.4997130892840177e-06 meter
-    LP02: 9.412382876877604e-07 meter
-    LP21: 9.412382876877604e-07 meter
-    LP12: 6.533509661032724e-07 meter
-    HE22: 6.531503532628028e-07 meter
-    LP31: 7.022612167231315e-07 meter
-    LP22: 5.14076517910921e-07 meter
-    LP41: 5.652753684236695e-07 meter
+    TE01: 1.4997130892840237e-06 meter
+    LP11: 1.4997130892840237e-06 meter
+    LP02: 9.412382876877647e-07 meter
+    LP21: 9.412382876877647e-07 meter
+    LP12: 6.533509661032751e-07 meter
+    HE22: 6.531503532628056e-07 meter
+    LP31: 7.022612167231346e-07 meter
+    LP22: 5.140765179109232e-07 meter
+    LP41: 5.652753684236718e-07 meter
     effective_index @ wavelength: 1.31e-06 meter
     HE11: 1.4509073523458274 dimensionless
     LP01: 1.4509131222977205 dimensionless
@@ -107,10 +107,10 @@ Here we create the different fiber design that we want to explore
     LP22: nan dimensionless
     LP41: nan dimensionless
     dispersion @ wavelength: 1.31e-06 meter
-    HE11: 1.1399738885603026 picosecond / kilometer / nanometer
-    LP01: -1.0354515265649626 picosecond / kilometer / nanometer
-    TE01: -33.95106566984884 picosecond / kilometer / nanometer
-    LP11: -33.95106566984884 picosecond / kilometer / nanometer
+    HE11: -1.0325182535496997 picosecond / kilometer / nanometer
+    LP01: -1.0233209055592996 picosecond / kilometer / nanometer
+    TE01: -35.955829441867095 picosecond / kilometer / nanometer
+    LP11: -35.955829441867095 picosecond / kilometer / nanometer
     LP02: nan picosecond / kilometer / nanometer
     LP21: nan picosecond / kilometer / nanometer
     LP12: nan picosecond / kilometer / nanometer
@@ -125,7 +125,7 @@ Here we create the different fiber design that we want to explore
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.019 seconds)
+   **Total running time of the script:** (0 minutes 0.008 seconds)
 
 
 .. _sphx_glr_download_gallery_SMF28_plot_smf28.py:

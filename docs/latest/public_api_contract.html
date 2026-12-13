@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Public API contract &#8212; PyFiberModes 1.0.6 documentation</title>
+    <title>Public API contract &#8212; PyFiberModes 1.1.3 documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/default.css?v=1c2bbcbb" />
+    <link rel="stylesheet" type="text/css" href="_static/default.css?v=c70d8352" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=51269e3d" />
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=0fdcb4f0"></script>
+    <script src="_static/documentation_options.js?v=0ac1cb89"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.0.6" />
+  <meta name="docsearch:version" content="1.1.3" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -163,8 +163,8 @@
       
     
     
-    <img src="_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.0.6 documentation - Home"/>
-    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.0.6 documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.1.3 documentation - Home"/>
+    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.3 documentation - Home"/>
   
   
 </a></div>
@@ -189,6 +189,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guide.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="experiments.html">
+    Experiments
   </a>
 </li>
 
@@ -360,6 +367,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guide.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="experiments.html">
+    Experiments
   </a>
 </li>
 
@@ -575,6 +589,10 @@ Pint quantities, including dimensionless refractive indices. Physical outputs
 are quantities; use <code class="docutils literal notranslate"><span class="pre">.to(unit).magnitude</span></code> at numerical or plotting boundaries.
 Bare physical inputs raise <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> and incompatible dimensions raise
 <code class="docutils literal notranslate"><span class="pre">pint.DimensionalityError</span></code>. YAML geometry and private solvers use SI numbers.</p>
+<p>Public constructors, functions and methods take keyword-only arguments.
+Physical inputs such as wavelengths, layer radii and refractive indices
+must be supplied explicitly or resolved from a selected material or catalog.
+Numerical controls such as grid sizes and solver tolerances have defaults.</p>
 </section>
 <section id="core-models">
 <h2>Core models<a class="headerlink" href="#core-models" title="Link to this heading">#</a></h2>
@@ -593,22 +611,22 @@ Bare physical inputs raise <code class="docutils literal notranslate"><span clas
 </thead>
 <tbody>
 <tr class="row-even"><td><p><a class="reference internal" href="code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mode</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Mode(family,</span> <span class="pre">nu,</span> <span class="pre">m)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Mode(family=family,</span> <span class="pre">nu=nu,</span> <span class="pre">m=m)</span></code></p></td>
 <td><p>Immutable identifier. <code class="docutils literal notranslate"><span class="pre">family</span></code> accepts a string or
 <a class="reference internal" href="code/fundamentals.html#PyFiberModes.mode.Family" title="PyFiberModes.mode.Family"><code class="xref py py-class docutils literal notranslate"><span class="pre">Family</span></code></a>; <code class="docutils literal notranslate"><span class="pre">nu</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">&gt;=</span> <span class="pre">1</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="code/fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><code class="xref py py-class docutils literal notranslate"><span class="pre">Fiber</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Fiber(wavelength)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Fiber(wavelength=wavelength)</span></code></p></td>
 <td><p>Mutable physical model; wavelength and radii require length quantities.
 Layer property assignments validate units and invalidate caches.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="code/fundamentals.html#PyFiberModes.models.LayerSpec" title="PyFiberModes.models.LayerSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">LayerSpec</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">LayerSpec(name,</span> <span class="pre">radius,</span> <span class="pre">refractive_index)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LayerSpec(name=name,</span> <span class="pre">radius=radius,</span> <span class="pre">refractive_index=refractive_index)</span></code></p></td>
 <td><p>Immutable validated layer input; radius is metres and index is
 dimensionless.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="code/fundamentals.html#PyFiberModes.models.SolverSettings" title="PyFiberModes.models.SolverSettings"><code class="xref py py-class docutils literal notranslate"><span class="pre">SolverSettings</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">SolverSettings(...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SolverSettings(tolerance=...)</span></code></p></td>
 <td><p>Immutable numerical settings. Tolerances must be positive.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CartesianCoordinates</span></code>, <code class="docutils literal notranslate"><span class="pre">CylindricalCoordinates</span></code></p></td>
@@ -643,23 +661,23 @@ dimensionless.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ValidationError</span></code>, <code class="docutils literal notranslate"><span class="pre">KeyError</span></code>, or file-loading exception for invalid
 definitions</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fiber.solve_effective_index(mode)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fiber.solve_effective_index(mode=mode)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">SolverResult[Quantity]</span></code>; effective index is dimensionless</p></td>
 <td><p>No</p></td>
 <td><p>Failed numerical or unguided solve is represented by
 <code class="docutils literal notranslate"><span class="pre">converged=False</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fiber.get_effective_index(mode)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fiber.get_effective_index(mode=mode)</span></code></p></td>
 <td><p>Effective index or <code class="docutils literal notranslate"><span class="pre">NaN</span></code></p></td>
 <td><p>No</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">NaN</span></code> only for an unsuccessful numerical/unguided solve</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fiber.get_mode_cutoff_v0(mode)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fiber.get_mode_cutoff_v0(mode=mode)</span></code></p></td>
 <td><p>Dimensionless cutoff V-number or <code class="docutils literal notranslate"><span class="pre">NaN</span></code></p></td>
 <td><p>No</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">UnsupportedGeometryError</span></code> when the geometry has no cutoff backend</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fiber.get_mode_field(mode,</span> <span class="pre">limit=None,</span> <span class="pre">n_point=101)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fiber.get_mode_field(mode=mode,</span> <span class="pre">limit=None,</span> <span class="pre">n_point=101)</span></code></p></td>
 <td><p>Sampled <code class="docutils literal notranslate"><span class="pre">Field</span></code></p></td>
 <td><p>No</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> for invalid input; <code class="docutils literal notranslate"><span class="pre">ConvergenceError</span></code> when the

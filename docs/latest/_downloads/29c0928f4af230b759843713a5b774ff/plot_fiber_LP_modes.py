@@ -19,7 +19,7 @@ import numpy
 core_indexes = numpy.linspace(1.454, 1.494, 30)
 factory = FiberFactory(wavelength=1550e-9 * ureg.meter)
 factory.add_layer(name="core", radius=7e-6 * ureg.meter, index=(core_indexes) * ureg.dimensionless)
-factory.add_layer(name="cladding", index=1.4444 * ureg.dimensionless)
+factory.add_layer(name="cladding", radius=float("inf") * ureg.m, index=1.4444 * ureg.dimensionless)
 
 
 # %%
@@ -36,7 +36,7 @@ for mode in [HE11, HE12, HE22]:
     neff = []
     for fiber in factory:
         try:
-            effective_index = fiber.get_group_index(mode)
+            effective_index = fiber.get_group_index(mode=mode)
         except ConvergenceError:
             # Higher-order modes can be unguided below cutoff. Use NaN so the
             # plot shows a gap without obscuring other guided solutions.

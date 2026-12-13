@@ -36,8 +36,8 @@ A guided mode must remain between the cladding and maximum material indices.
     from PyFiberModes.fiber import load_fiber
 
     wavelengths = np.linspace(1260e-9, 1650e-9, 80) * ureg.meter
-    fiber = load_fiber("SMF28", wavelength=wavelengths[0])
-    result = fiber.sweep(wavelengths, modes=(LP01,), metrics=("effective_index",))
+    fiber = load_fiber(fiber_name="SMF28", wavelength=wavelengths[0])
+    result = fiber.sweep(parameters=wavelengths, modes=(LP01,), metrics=("effective_index",))
     neff = result["effective_index"][:, 0]
 
 
@@ -80,7 +80,7 @@ A guided mode must remain between the cladding and maximum material indices.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.122 seconds)
+   **Total running time of the script:** (0 minutes 0.086 seconds)
 
 
 .. _sphx_glr_download_gallery_validation_plot_effective_index_bounds.py:

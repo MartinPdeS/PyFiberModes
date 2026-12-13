@@ -18,7 +18,7 @@ from PyFiberModes.field import Field
 core_indexes = 1.54
 factory = FiberFactory(wavelength=1550e-9 * ureg.meter)
 factory.add_layer(name="core", radius=4e-6 * ureg.meter, index=(core_indexes) * ureg.dimensionless)
-factory.add_layer(name="cladding", index=1.4444 * ureg.dimensionless)
+factory.add_layer(name="cladding", radius=float("inf") * ureg.m, index=1.4444 * ureg.dimensionless)
 
 mode = LP02
 

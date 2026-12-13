@@ -34,9 +34,9 @@ Evaluate several components together so they share one radial solver pass.
     from PyFiberModes import HE11
     from PyFiberModes.fiber import load_fiber
 
-    fiber = load_fiber("SMF28", wavelength=1550e-9 * ureg.meter)
-    field = fiber.get_mode_field(HE11, limit=12e-6 * ureg.meter, n_point=151)
-    components = field.get_components(("Ex", "Ey", "Ez"))
+    fiber = load_fiber(fiber_name="SMF28", wavelength=1550e-9 * ureg.meter)
+    field = fiber.get_mode_field(mode=HE11, limit=12e-6 * ureg.meter, n_point=151)
+    components = field.get_components(components=("Ex", "Ey", "Ez"))
 
 
 
@@ -72,7 +72,7 @@ Evaluate several components together so they share one radial solver pass.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.310 seconds)
+   **Total running time of the script:** (0 minutes 0.279 seconds)
 
 
 .. _sphx_glr_download_gallery_fields_plot_vector_components.py:

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Getting started &#8212; PyFiberModes 1.0.6 documentation</title>
+    <title>Getting started &#8212; PyFiberModes 1.1.3 documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/default.css?v=1c2bbcbb" />
+    <link rel="stylesheet" type="text/css" href="_static/default.css?v=c70d8352" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=51269e3d" />
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=0fdcb4f0"></script>
+    <script src="_static/documentation_options.js?v=0ac1cb89"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,11 +63,11 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Guide" href="guide.html" />
-    <link rel="prev" title="PyFiberModes documentation" href="index.html" />
+    <link rel="prev" title="PyFiberModes" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.0.6" />
+  <meta name="docsearch:version" content="1.1.3" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -162,8 +162,8 @@
       
     
     
-    <img src="_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.0.6 documentation - Home"/>
-    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.0.6 documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.1.3 documentation - Home"/>
+    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.3 documentation - Home"/>
   
   
 </a></div>
@@ -188,6 +188,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guide.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="experiments.html">
+    Experiments
   </a>
 </li>
 
@@ -364,6 +371,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="experiments.html">
+    Experiments
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="examples.html">
     Examples
   </a>
@@ -504,10 +518,11 @@
 <li class="toctree-l3"><a class="reference internal" href="user_guide/reproducibility.html">Validation and reproducibility</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2"><a class="reference internal" href="workflows.html">Workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html">From a fiber model to a design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory.html">Theory and conventions</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1"><a class="reference internal" href="experiments.html">Experiments</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/basic/index.html">Examples: API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_U_vs_V.html">Figure 3.13 of Jacques Bures</a></li>
@@ -536,13 +551,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/fields/index.html">Fields and power</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/fields/plot_confinement_by_radius.html">Confinement by radius</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fields/plot_mode_atlas.html">Read the nodes of four LP modes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/fields/plot_polarization_rotation.html">Polarization rotation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/fields/plot_vector_components.html">Vector field components</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/analysis/index.html">Analysis and design</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_coupled_mode_exchange.html">Coupled-mode power exchange</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_coupled_mode_exchange.html">Check power exchange between two modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_dispersion_budget.html">Find the zero-dispersion wavelength</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_guided_mode_discovery.html">Guided-mode discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_mode_cutoff.html">When does the fiber become single mode?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_structured_wavelength_sweep.html">Structured wavelength sweep</a></li>
 </ul>
 </details></li>
@@ -550,6 +569,7 @@
 <li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_effective_index_bounds.html">Effective-index bounds</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_field_area_convergence.html">Effective-area convergence</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_normalized_effective_index.html">Normalized effective index</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_solver_report.html">Independent solver and dispersion checks</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/benchmarks/index.html">Benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -650,6 +670,14 @@ python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"PyFiberModes[plotting]"</span>
 </pre></div>
 </div>
+<p>The base package supports guided and radial modes, overlap tracking,
+resonances, bend estimates, built-in inverse design and coupled-mode propagation without
+SciPy. Install the SciPy extra for external
+optimizers such as L-BFGS-B, or advanced integration options such as events.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"PyFiberModes[scipy]"</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">experiment</span></code> extra includes SciPy for NetCDF export.</p>
 <section id="your-first-guided-mode">
 <h2>Your first guided mode<a class="headerlink" href="#your-first-guided-mode" title="Link to this heading">#</a></h2>
 <p>Load the bundled SMF28 step-index model at a vacuum wavelength of 1550 nm.
@@ -658,8 +686,8 @@ the cladding and core indices.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">LP01</span><span class="p">,</span> <span class="n">load_fiber</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
 
-<span class="n">fiber</span> <span class="o">=</span> <span class="n">load_fiber</span><span class="p">(</span><span class="s2">"SMF28"</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mi">1550</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">)</span>
-<span class="n">neff</span> <span class="o">=</span> <span class="n">fiber</span><span class="o">.</span><span class="n">get_effective_index</span><span class="p">(</span><span class="n">LP01</span><span class="p">)</span>
+<span class="n">fiber</span> <span class="o">=</span> <span class="n">load_fiber</span><span class="p">(</span><span class="n">fiber_name</span><span class="o">=</span><span class="s2">"SMF28"</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mi">1550</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">)</span>
+<span class="n">neff</span> <span class="o">=</span> <span class="n">fiber</span><span class="o">.</span><span class="n">get_effective_index</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="n">LP01</span><span class="p">)</span>
 <span class="k">assert</span> <span class="n">fiber</span><span class="o">.</span><span class="n">last_layer</span><span class="o">.</span><span class="n">refractive_index</span> <span class="o">&lt;</span> <span class="n">neff</span> <span class="o">&lt;</span> <span class="n">fiber</span><span class="o">.</span><span class="n">maximum_index</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">neff</span><span class="o">.</span><span class="n">magnitude</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
@@ -685,6 +713,20 @@ The area increases from about 64.417 to 64.519 µm² as the window includes more
 of the evanescent tail. The last grid keeps the window fixed and halves the
 spacing, giving about 64.515 µm². Repeat these checks for the mode and
 accuracy you need, especially near cutoff.</p>
+</section>
+<section id="compare-wavelengths">
+<h2>Compare wavelengths<a class="headerlink" href="#compare-wavelengths" title="Link to this heading">#</a></h2>
+<figure class="align-default" id="id1">
+<img alt="LP01 remains guided as higher orders reach cutoff. LP11 ends near 1500 nm." src="_images/mode_cutoff.png" />
+<figcaption>
+<p><span class="caption-text">Follow the green dashed LP11 curve to the cladding limit at 1499.7 nm.
+The SMF28 example above operates to the right of that cutoff.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Run <a class="reference internal" href="gallery/analysis/plot_mode_cutoff.html"><span class="doc">the wavelength sweep</span></a>
+or <a class="reference internal" href="gallery/fields/plot_mode_atlas.html"><span class="doc">inspect the fields at 850 nm</span></a>.
+These calculations use the bundled step-index approximation. Compare a
+measurement with the index profile and cutoff definition of the actual fiber.</p>
 </section>
 <section id="where-to-go-next">
 <h2>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">#</a></h2>
@@ -721,6 +763,7 @@ downloadable examples and <a class="reference internal" href="code.html"><span c
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#your-first-guided-mode">Your first guided mode</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-the-sampled-mode-area">Check the sampled mode area</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-wavelengths">Compare wavelengths</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-go-next">Where to go next</a></li>
 </ul>
   </nav></div>

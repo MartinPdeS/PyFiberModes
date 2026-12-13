@@ -35,10 +35,10 @@ Sweep a mode without mutating the original fiber state.
     from PyFiberModes import LP01
     from PyFiberModes.fiber import load_fiber
 
-    fiber = load_fiber("SMF28", wavelength=1310e-9 * ureg.meter)
+    fiber = load_fiber(fiber_name="SMF28", wavelength=1310e-9 * ureg.meter)
     wavelengths = np.linspace(1260e-9, 1650e-9, 80) * ureg.meter
     result = fiber.sweep(
-        wavelengths,
+        parameters=wavelengths,
         modes=(LP01,),
         metrics=("effective_index", "group_index"),
     )
@@ -82,7 +82,7 @@ Sweep a mode without mutating the original fiber state.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.216 seconds)
+   **Total running time of the script:** (0 minutes 0.085 seconds)
 
 
 .. _sphx_glr_download_gallery_analysis_plot_structured_wavelength_sweep.py:

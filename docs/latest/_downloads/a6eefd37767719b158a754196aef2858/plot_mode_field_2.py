@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Here we create the different fiber design that we want to explore
 fiber = load_fiber(fiber_name='SMF28', wavelength=1550e-9 * ureg.meter)
-fiber = fiber.scale(3.5)
+fiber = fiber.scale(factor=3.5)
 
 # %%
 # Preparing the figure

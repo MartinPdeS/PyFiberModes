@@ -33,10 +33,13 @@ exceptions only when a missing point is an expected outcome:
 .. code-block:: python
 
    import numpy as np
-   from PyFiberModes import ConvergenceError, SolverError
+   from TypedUnit import ureg
+   from PyFiberModes import LP11, ConvergenceError, SolverError, load_fiber
 
+   fiber = load_fiber(fiber_name="SMF28", wavelength=1550 * ureg.nm)
+   mode = LP11
    try:
-       effective_index = fiber.get_effective_index(mode)
+       effective_index = fiber.get_effective_index(mode=mode)
    except (SolverError, ConvergenceError):
        effective_index = np.nan
 

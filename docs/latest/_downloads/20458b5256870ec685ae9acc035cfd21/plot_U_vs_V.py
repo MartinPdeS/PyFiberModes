@@ -12,7 +12,6 @@ import numpy
 
 from PyFiberModes.fiber import get_fiber_from_delta_and_V0
 from PyFiberModes import HE11, TE01, TM01, HE21, EH11, HE31, HE12, HE22, HE32
-from PyFiberModes.fundamentals import get_U_parameter
 import matplotlib.pyplot as plt
 
 # %%
@@ -32,15 +31,11 @@ for mode in [HE11, TE01, TM01, HE21, EH11, HE31, HE12, HE22, HE32]:
         fiber = get_fiber_from_delta_and_V0(
             delta=0.3,
             V0=V0,
-            wavelength=1310e-9 * ureg.meter
+            cladding_index=1.444 * ureg.dimensionless,
+            wavelength=1310e-9 * ureg.meter,
         )
 
-        data = get_U_parameter(
-            fiber=fiber,
-            mode=mode,
-            wavelength=fiber.wavelength
-        )
-
+        data = fiber.get_U_parameter(mode=mode).magnitude
         data_list.append(data)
 
     ax.plot(V0_list, data_list, label=str(mode), linewidth=1.5)

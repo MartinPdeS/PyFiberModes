@@ -39,6 +39,23 @@ shared field solution.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="At 850 nm the bundled SMF28 model guides four distinct LP labels. Plot the signed horizontal electric field to distinguish a change of sign from a simple dip in intensity. The dashed circle marks the core.">
+
+.. only:: html
+
+  .. image:: /gallery/fields/images/thumb/sphx_glr_plot_mode_atlas_thumb.png
+    :alt:
+
+  :doc:`/gallery/fields/plot_mode_atlas`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Read the nodes of four LP modes</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Rotate the fundamental vector mode without recomputing its shared radial solution.">
 
 .. only:: html
@@ -82,6 +99,7 @@ shared field solution.
    :hidden:
 
    /gallery/fields/plot_confinement_by_radius
+   /gallery/fields/plot_mode_atlas
    /gallery/fields/plot_polarization_rotation
    /gallery/fields/plot_vector_components
 

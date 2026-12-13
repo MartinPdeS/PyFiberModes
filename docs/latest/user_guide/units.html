@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Units and conventions &#8212; PyFiberModes 1.0.6 documentation</title>
+    <title>Units and conventions &#8212; PyFiberModes 1.1.3 documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/default.css?v=1c2bbcbb" />
+    <link rel="stylesheet" type="text/css" href="../_static/default.css?v=c70d8352" />
     <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="../_static/martinpdes_brand.css?v=51269e3d" />
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=0fdcb4f0"></script>
+    <script src="../_static/documentation_options.js?v=0ac1cb89"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.0.6" />
+  <meta name="docsearch:version" content="1.1.3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -163,8 +163,8 @@
       
     
     
-    <img src="../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.0.6 documentation - Home"/>
-    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.0.6 documentation - Home"/>
+    <img src="../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.1.3 documentation - Home"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.3 documentation - Home"/>
   
   
 </a></div>
@@ -189,6 +189,13 @@
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../guide.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../experiments.html">
+    Experiments
   </a>
 </li>
 
@@ -365,6 +372,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../experiments.html">
+    Experiments
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../examples.html">
     Examples
   </a>
@@ -501,7 +515,7 @@
 <li class="toctree-l2"><a class="reference internal" href="reproducibility.html">Validation and reproducibility</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../workflows.html">Workflows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workflows.html">From a fiber model to a design</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory.html">Theory and conventions</a></li>
 </ul></div>
   
@@ -570,9 +584,21 @@
   
   <section id="units-and-conventions">
 <h1>Units and conventions<a class="headerlink" href="#units-and-conventions" title="Link to this heading">#</a></h1>
-<p>PyFiberModes accepts bare numbers and uses SI units internally. Unit-aware
-objects are not converted automatically, so convert values before passing them
-to the package.</p>
+<p>Use the shared TypedUnit registry for physical inputs. The Python API
+validates dimensions and converts compatible units for the native solver.
+Bare physical inputs raise <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. Incompatible dimensions raise
+<code class="docutils literal notranslate"><span class="pre">pint.DimensionalityError</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">LP01</span><span class="p">,</span> <span class="n">load_fiber</span>
+
+<span class="n">fiber</span> <span class="o">=</span> <span class="n">load_fiber</span><span class="p">(</span><span class="n">fiber_name</span><span class="o">=</span><span class="s2">"SMF28"</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mi">1550</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="p">)</span>
+<span class="n">field</span> <span class="o">=</span> <span class="n">fiber</span><span class="o">.</span><span class="n">get_mode_field</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="n">LP01</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">20</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">um</span><span class="p">,</span> <span class="n">n_point</span><span class="o">=</span><span class="mi">201</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">get_effective_area</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"um**2"</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">.to(...)</span></code> to keep units and <code class="docutils literal notranslate"><span class="pre">.m_as(...)</span></code> to obtain a numerical value
+in a specific unit. Scalar lengths such as the wavelength must be positive
+and finite. An unbounded exterior uses <code class="docutils literal notranslate"><span class="pre">float(&quot;inf&quot;)</span> <span class="pre">*</span> <span class="pre">ureg.m</span></code> for its radius.</p>
 <div class="pst-scrollable-table-container"><table class="table" id="id1">
 <caption><span class="caption-text">Quantity conventions</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
 <colgroup>
@@ -589,31 +615,31 @@ to the package.</p>
 <tbody>
 <tr class="row-even"><td><p>Wavelength, radius, distance</p></td>
 <td><p>m</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1550e-9</span></code> for 1550 nm</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1550</span> <span class="pre">*</span> <span class="pre">ureg.nm</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Refractive index, numerical aperture</p></td>
 <td><p>dimensionless</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1.444</span></code> or <code class="docutils literal notranslate"><span class="pre">0.14</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.444</span> <span class="pre">*</span> <span class="pre">ureg.dimensionless</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Propagation constant <span class="math notranslate nohighlight">\(\beta\)</span></p></td>
 <td><p>rad/m</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fiber.get_propagation_constant(mode)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fiber.get_propagation_constant(mode=mode)</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Phase or group velocity</p></td>
 <td><p>m/s</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fiber.get_group_velocity(mode)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fiber.get_group_velocity(mode=mode)</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Group-velocity dispersion</p></td>
 <td><p>s<sup>2</sup>/m</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fiber.get_group_velocity_dispersion(mode)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fiber.get_group_velocity_dispersion(mode=mode)</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Dispersion</p></td>
 <td><p>ps/(nm km)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fiber.get_dispersion(mode)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fiber.get_dispersion(mode=mode)</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Effective area</p></td>
 <td><p>m<sup>2</sup></p></td>
-<td><p>Multiply by <code class="docutils literal notranslate"><span class="pre">1e12</span></code> for <span class="math notranslate nohighlight">\(\mu\mathrm{m}^2\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">field.get_effective_area().to(&quot;um**2&quot;)</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -635,8 +661,8 @@ and radial order <code class="docutils literal notranslate"><span class="pre">m<
 the scalar weak-guidance representation and should not be mixed with vector
 families when counting physically distinct modes without accounting for their
 correspondence and degeneracy.</p>
-<p>Angles passed as <code class="docutils literal notranslate"><span class="pre">phi</span></code> and <code class="docutils literal notranslate"><span class="pre">theta</span></code> to field component methods are in
-radians. <code class="docutils literal notranslate"><span class="pre">phi</span></code> selects the azimuthal phase of the modal pattern; <code class="docutils literal notranslate"><span class="pre">theta</span></code>
+<p>Supply explicit angular units for <code class="docutils literal notranslate"><span class="pre">phi</span></code> and <code class="docutils literal notranslate"><span class="pre">theta</span></code>, for example
+<code class="docutils literal notranslate"><span class="pre">90</span> <span class="pre">*</span> <span class="pre">ureg.degree</span></code> or <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">*</span> <span class="pre">ureg.radian</span></code>. <code class="docutils literal notranslate"><span class="pre">phi</span></code> selects the azimuthal phase of the modal pattern; <code class="docutils literal notranslate"><span class="pre">theta</span></code>
 rotates the transverse observation axes.</p>
 </section>
 </section>

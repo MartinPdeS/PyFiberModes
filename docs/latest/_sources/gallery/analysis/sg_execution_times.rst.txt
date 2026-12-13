@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:00.366** total execution time for 3 files **from gallery/analysis**:
+**00:01.725** total execution time for 6 files **from gallery/analysis**:
 
 .. container::
 
@@ -32,12 +32,21 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_gallery_analysis_plot_structured_wavelength_sweep.py` (``plot_structured_wavelength_sweep.py``)
-     - 00:00.216
+   * - :ref:`sphx_glr_gallery_analysis_plot_dispersion_budget.py` (``plot_dispersion_budget.py``)
+     - 00:00.982
+     - 0.0
+   * - :ref:`sphx_glr_gallery_analysis_plot_mode_cutoff.py` (``plot_mode_cutoff.py``)
+     - 00:00.389
+     - 0.0
+   * - :ref:`sphx_glr_gallery_analysis_plot_radius_fit.py` (``plot_radius_fit.py``)
+     - 00:00.112
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_plot_coupled_mode_exchange.py` (``plot_coupled_mode_exchange.py``)
-     - 00:00.097
+     - 00:00.105
+     - 0.0
+   * - :ref:`sphx_glr_gallery_analysis_plot_structured_wavelength_sweep.py` (``plot_structured_wavelength_sweep.py``)
+     - 00:00.085
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_plot_guided_mode_discovery.py` (``plot_guided_mode_discovery.py``)
-     - 00:00.054
+     - 00:00.052
      - 0.0

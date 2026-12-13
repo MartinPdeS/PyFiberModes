@@ -11,9 +11,9 @@ import matplotlib.pyplot as plt
 from PyFiberModes import LP01, LP11, LP21
 from PyFiberModes.fiber import load_fiber
 
-fiber = load_fiber("DCF1300S_20", wavelength=1550e-9 * ureg.meter)
+fiber = load_fiber(fiber_name="DCF1300S_20", wavelength=1550e-9 * ureg.meter)
 modes = (LP01, LP11, LP21)
-effective_indices = [fiber.get_effective_index(mode) for mode in modes]
+effective_indices = [fiber.get_effective_index(mode=mode) for mode in modes]
 
 # %%
 figure, axis = plt.subplots()

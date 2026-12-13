@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Defining fibers and materials &#8212; PyFiberModes 1.0.6 documentation</title>
+    <title>Defining fibers and materials &#8212; PyFiberModes 1.1.3 documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/default.css?v=1c2bbcbb" />
+    <link rel="stylesheet" type="text/css" href="../_static/default.css?v=c70d8352" />
     <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="../_static/martinpdes_brand.css?v=51269e3d" />
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=0fdcb4f0"></script>
+    <script src="../_static/documentation_options.js?v=0ac1cb89"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.0.6" />
+  <meta name="docsearch:version" content="1.1.3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -162,8 +162,8 @@
       
     
     
-    <img src="../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.0.6 documentation - Home"/>
-    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.0.6 documentation - Home"/>
+    <img src="../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.1.3 documentation - Home"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.3 documentation - Home"/>
   
   
 </a></div>
@@ -188,6 +188,13 @@
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../guide.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../experiments.html">
+    Experiments
   </a>
 </li>
 
@@ -364,6 +371,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../experiments.html">
+    Experiments
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../examples.html">
     Examples
   </a>
@@ -500,7 +514,7 @@
 <li class="toctree-l2"><a class="reference internal" href="reproducibility.html">Validation and reproducibility</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../workflows.html">Workflows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workflows.html">From a fiber model to a design</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory.html">Theory and conventions</a></li>
 </ul></div>
   
@@ -572,13 +586,13 @@
 <section id="bundled-definitions">
 <h2>Bundled definitions<a class="headerlink" href="#bundled-definitions" title="Link to this heading">#</a></h2>
 <p>The simplest route is <a class="reference internal" href="../code/fibers.html#PyFiberModes.fiber.load_fiber" title="PyFiberModes.fiber.load_fiber"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_fiber()</span></code></a>. Pass a bundled
-YAML filename without its extension and always provide the wavelength when a
-layer uses a dispersive material:</p>
+YAML filename without its extension and supply the vacuum wavelength.
+The loader evaluates dispersive materials at that wavelength.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_fiber</span>
 
-<span class="n">fiber</span> <span class="o">=</span> <span class="n">load_fiber</span><span class="p">(</span><span class="s2">"SMF28"</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mf">1.55e-6</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">)</span>
+<span class="n">fiber</span> <span class="o">=</span> <span class="n">load_fiber</span><span class="p">(</span><span class="n">fiber_name</span><span class="o">=</span><span class="s2">"SMF28"</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mf">1.55e-6</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">fiber</span><span class="o">.</span><span class="n">layers</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">layer</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">layer</span><span class="o">.</span><span class="n">radius_in</span><span class="p">,</span> <span class="n">layer</span><span class="o">.</span><span class="n">radius_out</span><span class="p">,</span> <span class="n">layer</span><span class="o">.</span><span class="n">refractive_index</span><span class="p">)</span>
 </pre></div>
@@ -604,16 +618,19 @@ relative to the adjacent outer layer. A compact two-layer definition is:</p>
 <p>Use <code class="xref py py-class docutils literal notranslate"><span class="pre">MaterialRegistry</span></code> when a definition names a
 material that is not built in. A model can be any callable receiving wavelength
 as a length quantity and returning a dimensionless index quantity:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">MaterialRegistry</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">MaterialRegistry</span><span class="p">,</span> <span class="n">load_fiber</span>
-
-<span class="n">materials</span> <span class="o">=</span> <span class="n">MaterialRegistry</span><span class="p">({</span>
+<span class="n">materials</span> <span class="o">=</span> <span class="n">MaterialRegistry</span><span class="p">(</span><span class="n">models</span><span class="o">=</span><span class="p">{</span>
     <span class="s2">"my_glass"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">wavelength</span><span class="p">:</span> <span class="p">(</span><span class="mf">1.46</span> <span class="o">-</span> <span class="mf">0.003</span> <span class="o">*</span> <span class="p">(</span><span class="n">wavelength</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"micrometer"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">))</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">dimensionless</span><span class="p">,</span>
 <span class="p">})</span>
-<span class="n">fiber</span> <span class="o">=</span> <span class="n">load_fiber</span><span class="p">(</span><span class="s2">"my_fiber"</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mf">1.55e-6</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span> <span class="n">materials</span><span class="o">=</span><span class="n">materials</span><span class="p">)</span>
+<span class="n">index</span> <span class="o">=</span> <span class="n">materials</span><span class="o">.</span><span class="n">refractive_index</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"my_glass"</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mi">1550</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>  <span class="c1"># 1.45835 dimensionless</span>
 </pre></div>
 </div>
+<p>This linear model illustrates the registry interface. To use it in a
+fiber, pass <code class="docutils literal notranslate"><span class="pre">index</span></code> to <code class="docutils literal notranslate"><span class="pre">add_layer</span></code> or reference <code class="docutils literal notranslate"><span class="pre">my_glass</span></code> in a YAML
+definition and pass <code class="docutils literal notranslate"><span class="pre">materials=materials</span></code> to <code class="docutils literal notranslate"><span class="pre">load_fiber</span></code>.</p>
 </section>
 <section id="programmatic-construction">
 <h2>Programmatic construction<a class="headerlink" href="#programmatic-construction" title="Link to this heading">#</a></h2>
@@ -625,7 +642,7 @@ from the center outward, and initialize it once all interfaces are defined:</p>
 
 <span class="n">fiber</span> <span class="o">=</span> <span class="n">Fiber</span><span class="p">(</span><span class="n">wavelength</span><span class="o">=</span><span class="mf">1.55e-6</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">)</span>
 <span class="n">fiber</span><span class="o">.</span><span class="n">add_layer</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"core"</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">4.1e-6</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="mf">1.450</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">dimensionless</span><span class="p">)</span>
-<span class="n">fiber</span><span class="o">.</span><span class="n">add_layer</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"cladding"</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">62.5e-6</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="mf">1.444</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">dimensionless</span><span class="p">)</span>
+<span class="n">fiber</span><span class="o">.</span><span class="n">add_layer</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"cladding"</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="mf">1.444</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">dimensionless</span><span class="p">)</span>
 <span class="n">fiber</span><span class="o">.</span><span class="n">initialize_layers</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -635,8 +652,8 @@ iterables and you want the Cartesian product of several designs.</p>
 <section id="mutation-and-caches">
 <h2>Mutation and caches<a class="headerlink" href="#mutation-and-caches" title="Link to this heading">#</a></h2>
 <p>Call <a class="reference internal" href="../code/fibers.html#PyFiberModes.fiber.Fiber.update_wavelength" title="PyFiberModes.fiber.Fiber.update_wavelength"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update_wavelength()</span></code></a> when changing
-wavelength; it updates dependent state and clears cached modal and radial-field
-solutions. Layer radius and refractive-index assignments also validate units and clear caches. Prefer
+wavelength. This clears cached solutions and keeps the existing indices.
+Reload the catalog fiber at the new wavelength to reevaluate its materials. Layer radius and refractive-index assignments also validate units and clear caches. Prefer
 <a class="reference internal" href="../code/fibers.html#PyFiberModes.fiber.Fiber.sweep" title="PyFiberModes.fiber.Fiber.sweep"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sweep()</span></code></a> or the optimization helpers for repeated
 calculations because they work on copies and keep the input fiber unchanged.</p>
 </section>

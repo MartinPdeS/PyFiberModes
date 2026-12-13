@@ -21,7 +21,7 @@ Discover guided modes, run structured sweeps, and study coupled-mode dynamics.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Propagate two lossless modes coupled by a Hermitian matrix.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Launch light into the first of two phase-matched modes. A real symmetric coupling matrix transfers power between them while preserving total power. The first complete transfer occurs at a distance π / (2κ).">
 
 .. only:: html
 
@@ -32,7 +32,24 @@ Discover guided modes, run structured sweeps, and study coupled-mode dynamics.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Coupled-mode power exchange</div>
+      <div class="sphx-glr-thumbnail-title">Check power exchange between two modes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A pulse near 1.3 µm sees two competing contributions to dispersion. Reevaluate the glass index at each wavelength, then compare the result with the waveguide contribution obtained by freezing the indices locally.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_plot_dispersion_budget_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/plot_dispersion_budget`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Find the zero-dispersion wavelength</div>
     </div>
 
 
@@ -50,6 +67,40 @@ Discover guided modes, run structured sweeps, and study coupled-mode dynamics.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Guided-mode discovery</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="For fixed core radius and numerical aperture, increasing the wavelength lowers the normalized frequency. Follow four scalar LP branches and check where the higher orders stop guiding.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_plot_mode_cutoff_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/plot_mode_cutoff`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">When does the fiber become single mode?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Suppose LP01 has an effective index of 1.4478 at 1550 nm. What core radius is consistent with that observation if both glass indices are known? Use the SMF28 material indices and vary only the core boundary.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_plot_radius_fit_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/plot_radius_fit`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Infer a core radius from an effective index</div>
     </div>
 
 
@@ -81,6 +132,9 @@ Discover guided modes, run structured sweeps, and study coupled-mode dynamics.
    :hidden:
 
    /gallery/analysis/plot_coupled_mode_exchange
+   /gallery/analysis/plot_dispersion_budget
    /gallery/analysis/plot_guided_mode_discovery
+   /gallery/analysis/plot_mode_cutoff
+   /gallery/analysis/plot_radius_fit
    /gallery/analysis/plot_structured_wavelength_sweep
 

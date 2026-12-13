@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Example galleries &#8212; PyFiberModes 1.0.6 documentation</title>
+    <title>Example galleries &#8212; PyFiberModes 1.1.3 documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/default.css?v=1c2bbcbb" />
+    <link rel="stylesheet" type="text/css" href="_static/default.css?v=c70d8352" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=51269e3d" />
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=0fdcb4f0"></script>
+    <script src="_static/documentation_options.js?v=0ac1cb89"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,11 +63,11 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Examples: API" href="gallery/basic/index.html" />
-    <link rel="prev" title="Theory and conventions" href="theory.html" />
+    <link rel="prev" title="Experiments and numerical validation" href="experiments.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.0.6" />
+  <meta name="docsearch:version" content="1.1.3" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -162,8 +162,8 @@
       
     
     
-    <img src="_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.0.6 documentation - Home"/>
-    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.0.6 documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.1.3 documentation - Home"/>
+    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.3 documentation - Home"/>
   
   
 </a></div>
@@ -188,6 +188,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guide.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="experiments.html">
+    Experiments
   </a>
 </li>
 
@@ -319,6 +326,10 @@
   
 
   
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -355,6 +366,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guide.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="experiments.html">
+    Experiments
   </a>
 </li>
 
@@ -514,13 +532,17 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="gallery/fields/index.html">Fields and power</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="gallery/fields/plot_confinement_by_radius.html">Confinement by radius</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gallery/fields/plot_mode_atlas.html">Read the nodes of four LP modes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="gallery/fields/plot_polarization_rotation.html">Polarization rotation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="gallery/fields/plot_vector_components.html">Vector field components</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="gallery/analysis/index.html">Analysis and design</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gallery/analysis/plot_coupled_mode_exchange.html">Coupled-mode power exchange</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gallery/analysis/plot_coupled_mode_exchange.html">Check power exchange between two modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gallery/analysis/plot_dispersion_budget.html">Find the zero-dispersion wavelength</a></li>
 <li class="toctree-l2"><a class="reference internal" href="gallery/analysis/plot_guided_mode_discovery.html">Guided-mode discovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gallery/analysis/plot_mode_cutoff.html">When does the fiber become single mode?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gallery/analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></li>
 <li class="toctree-l2"><a class="reference internal" href="gallery/analysis/plot_structured_wavelength_sweep.html">Structured wavelength sweep</a></li>
 </ul>
 </details></li>
@@ -528,6 +550,7 @@
 <li class="toctree-l2"><a class="reference internal" href="gallery/validation/plot_effective_index_bounds.html">Effective-index bounds</a></li>
 <li class="toctree-l2"><a class="reference internal" href="gallery/validation/plot_field_area_convergence.html">Effective-area convergence</a></li>
 <li class="toctree-l2"><a class="reference internal" href="gallery/validation/plot_normalized_effective_index.html">Normalized effective index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gallery/validation/plot_solver_report.html">Independent solver and dispersion checks</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="gallery/benchmarks/index.html">Benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -601,10 +624,21 @@
 fundamentals, continue with measured fibers and field analysis, then explore
 design, validation, and performance. Every gallery page includes downloadable
 Python source and a notebook.</p>
+<section id="four-calculations-to-try">
+<h2>Four calculations to try<a class="headerlink" href="#four-calculations-to-try" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="gallery/fields/plot_mode_atlas.html"><span class="doc">Read the nodes of four LP modes</span></a> from the sign of the electric field.</p></li>
+<li><p><a class="reference internal" href="gallery/analysis/plot_mode_cutoff.html"><span class="doc">Find the single-mode range</span></a> with a wavelength sweep.</p></li>
+<li><p><a class="reference internal" href="gallery/analysis/plot_dispersion_budget.html"><span class="doc">Locate zero dispersion</span></a> and compare the two contributions.</p></li>
+<li><p><a class="reference internal" href="gallery/analysis/plot_radius_fit.html"><span class="doc">Infer a core radius</span></a> and verify the fit across the design interval.</p></li>
+</ul>
+</section>
+<section id="browse-by-topic">
+<h2>Browse by topic<a class="headerlink" href="#browse-by-topic" title="Link to this heading">#</a></h2>
 <div class="toctree-wrapper compound">
 </div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
-<div class="sd-row sd-row-cols-3 sd-row-cols-xs-3 sd-row-cols-sm-3 sd-row-cols-md-3 sd-row-cols-lg-3 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-3 sd-row-cols-lg-3 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover sd-text-center docutils">
 <div class="sd-card-body docutils">
@@ -671,6 +705,7 @@ Benchmarks</div>
 </div>
 </div>
 </section>
+</section>
 
 
 
@@ -683,6 +718,25 @@ Benchmarks</div>
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#four-calculations-to-try">Four calculations to try</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#browse-by-topic">Browse by topic</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

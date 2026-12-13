@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Modal dispersion VS core index &#8212; PyFiberModes 1.0.6 documentation</title>
+    <title>Modal dispersion VS core index &#8212; PyFiberModes 1.1.3 documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=1c2bbcbb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=c70d8352" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=51269e3d" />
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=0fdcb4f0"></script>
+    <script src="../../_static/documentation_options.js?v=0ac1cb89"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.0.6" />
+  <meta name="docsearch:version" content="1.1.3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -162,8 +162,8 @@
       
     
     
-    <img src="../../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.0.6 documentation - Home"/>
-    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.0.6 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.1.3 documentation - Home"/>
+    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.3 documentation - Home"/>
   
   
 </a></div>
@@ -188,6 +188,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../guide.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../experiments.html">
+    Experiments
   </a>
 </li>
 
@@ -363,6 +370,13 @@
 </li>
 
 
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../experiments.html">
+    Experiments
+  </a>
+</li>
+
+
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../../examples.html">
     Examples
@@ -518,13 +532,17 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../fields/index.html">Fields and power</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../fields/plot_confinement_by_radius.html">Confinement by radius</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fields/plot_mode_atlas.html">Read the nodes of four LP modes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../fields/plot_polarization_rotation.html">Polarization rotation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../fields/plot_vector_components.html">Vector field components</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../analysis/index.html">Analysis and design</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../analysis/plot_coupled_mode_exchange.html">Coupled-mode power exchange</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analysis/plot_coupled_mode_exchange.html">Check power exchange between two modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analysis/plot_dispersion_budget.html">Find the zero-dispersion wavelength</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_guided_mode_discovery.html">Guided-mode discovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analysis/plot_mode_cutoff.html">When does the fiber become single mode?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_structured_wavelength_sweep.html">Structured wavelength sweep</a></li>
 </ul>
 </details></li>
@@ -532,6 +550,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../validation/plot_effective_index_bounds.html">Effective-index bounds</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../validation/plot_field_area_convergence.html">Effective-area convergence</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../validation/plot_normalized_effective_index.html">Normalized effective index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_solver_report.html">Independent solver and dispersion checks</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../benchmarks/index.html">Benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -637,15 +656,15 @@ to download the full example code.</p>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>mode_cutoff_wavelength @ wavelength: 1.31e-06 meter
 HE11: inf meter
 LP01: inf meter
-TE01: 1.4997130892840177e-06 meter
-LP11: 1.4997130892840177e-06 meter
-LP02: 9.412382876877604e-07 meter
-LP21: 9.412382876877604e-07 meter
-LP12: 6.533509661032724e-07 meter
-HE22: 6.531503532628028e-07 meter
-LP31: 7.022612167231315e-07 meter
-LP22: 5.14076517910921e-07 meter
-LP41: 5.652753684236695e-07 meter
+TE01: 1.4997130892840237e-06 meter
+LP11: 1.4997130892840237e-06 meter
+LP02: 9.412382876877647e-07 meter
+LP21: 9.412382876877647e-07 meter
+LP12: 6.533509661032751e-07 meter
+HE22: 6.531503532628056e-07 meter
+LP31: 7.022612167231346e-07 meter
+LP22: 5.140765179109232e-07 meter
+LP41: 5.652753684236718e-07 meter
 effective_index @ wavelength: 1.31e-06 meter
 HE11: 1.4509073523458274 dimensionless
 LP01: 1.4509131222977205 dimensionless
@@ -659,10 +678,10 @@ LP31: nan dimensionless
 LP22: nan dimensionless
 LP41: nan dimensionless
 dispersion @ wavelength: 1.31e-06 meter
-HE11: 1.1399738885603026 picosecond / kilometer / nanometer
-LP01: -1.0354515265649626 picosecond / kilometer / nanometer
-TE01: -33.95106566984884 picosecond / kilometer / nanometer
-LP11: -33.95106566984884 picosecond / kilometer / nanometer
+HE11: -1.0325182535496997 picosecond / kilometer / nanometer
+LP01: -1.0233209055592996 picosecond / kilometer / nanometer
+TE01: -35.955829441867095 picosecond / kilometer / nanometer
+LP11: -35.955829441867095 picosecond / kilometer / nanometer
 LP02: nan picosecond / kilometer / nanometer
 LP21: nan picosecond / kilometer / nanometer
 LP12: nan picosecond / kilometer / nanometer
@@ -672,7 +691,7 @@ LP22: nan picosecond / kilometer / nanometer
 LP41: nan picosecond / kilometer / nanometer
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.019 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.008 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-smf28-plot-smf28-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/28e1bfa841342b3ac0070c8315dd9b7c/plot_smf28.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_smf28.ipynb</span></code></a></p>

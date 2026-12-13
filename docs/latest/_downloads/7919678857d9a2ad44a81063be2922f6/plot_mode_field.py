@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 # Generating the fiber structures
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Here we create the different fiber design that we want to explore
-fiber = load_fiber('SMF28', wavelength=1310e-9 * ureg.meter)
+fiber = load_fiber(fiber_name='SMF28', wavelength=1310e-9 * ureg.meter)
 
 # %%
 # Preparing the figure

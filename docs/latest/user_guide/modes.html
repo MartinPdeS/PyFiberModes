@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Modes and modal properties &#8212; PyFiberModes 1.0.6 documentation</title>
+    <title>Modes and modal properties &#8212; PyFiberModes 1.1.3 documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/default.css?v=1c2bbcbb" />
+    <link rel="stylesheet" type="text/css" href="../_static/default.css?v=c70d8352" />
     <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="../_static/martinpdes_brand.css?v=51269e3d" />
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=0fdcb4f0"></script>
+    <script src="../_static/documentation_options.js?v=0ac1cb89"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.0.6" />
+  <meta name="docsearch:version" content="1.1.3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -162,8 +162,8 @@
       
     
     
-    <img src="../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.0.6 documentation - Home"/>
-    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.0.6 documentation - Home"/>
+    <img src="../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.1.3 documentation - Home"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.3 documentation - Home"/>
   
   
 </a></div>
@@ -188,6 +188,13 @@
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../guide.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../experiments.html">
+    Experiments
   </a>
 </li>
 
@@ -364,6 +371,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../experiments.html">
+    Experiments
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../examples.html">
     Examples
   </a>
@@ -500,7 +514,7 @@
 <li class="toctree-l2"><a class="reference internal" href="reproducibility.html">Validation and reproducibility</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../workflows.html">Workflows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../workflows.html">From a fiber model to a design</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory.html">Theory and conventions</a></li>
 </ul></div>
   
@@ -581,7 +595,7 @@ common instances from the package root:</p>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">HE11</span><span class="p">,</span> <span class="n">LP01</span><span class="p">,</span> <span class="n">Mode</span>
 
-<span class="n">lp21</span> <span class="o">=</span> <span class="n">Mode</span><span class="p">(</span><span class="s2">"LP"</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">lp21</span> <span class="o">=</span> <span class="n">Mode</span><span class="p">(</span><span class="n">family</span><span class="o">=</span><span class="s2">"LP"</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="k">assert</span> <span class="n">LP01</span><span class="o">.</span><span class="n">nu</span> <span class="o">==</span> <span class="mi">0</span>
 </pre></div>
 </div>
@@ -594,15 +608,19 @@ properties derive from it and its wavelength dependence:</p>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">LP01</span><span class="p">,</span> <span class="n">load_fiber</span>
 
-<span class="n">fiber</span> <span class="o">=</span> <span class="n">load_fiber</span><span class="p">(</span><span class="s2">"SMF28"</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mf">1.55e-6</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">)</span>
+<span class="n">fiber</span> <span class="o">=</span> <span class="n">load_fiber</span><span class="p">(</span><span class="n">fiber_name</span><span class="o">=</span><span class="s2">"SMF28"</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mf">1.55e-6</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">)</span>
 <span class="n">values</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"effective index"</span><span class="p">:</span> <span class="n">fiber</span><span class="o">.</span><span class="n">get_effective_index</span><span class="p">(</span><span class="n">LP01</span><span class="p">),</span>
-    <span class="s2">"propagation constant"</span><span class="p">:</span> <span class="n">fiber</span><span class="o">.</span><span class="n">get_propagation_constant</span><span class="p">(</span><span class="n">LP01</span><span class="p">),</span>
-    <span class="s2">"group index"</span><span class="p">:</span> <span class="n">fiber</span><span class="o">.</span><span class="n">get_group_index</span><span class="p">(</span><span class="n">LP01</span><span class="p">),</span>
-    <span class="s2">"dispersion"</span><span class="p">:</span> <span class="n">fiber</span><span class="o">.</span><span class="n">get_dispersion</span><span class="p">(</span><span class="n">LP01</span><span class="p">),</span>
+    <span class="s2">"effective index"</span><span class="p">:</span> <span class="n">fiber</span><span class="o">.</span><span class="n">get_effective_index</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="n">LP01</span><span class="p">),</span>
+    <span class="s2">"propagation constant"</span><span class="p">:</span> <span class="n">fiber</span><span class="o">.</span><span class="n">get_propagation_constant</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="n">LP01</span><span class="p">),</span>
+    <span class="s2">"group index"</span><span class="p">:</span> <span class="n">fiber</span><span class="o">.</span><span class="n">get_group_index</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="n">LP01</span><span class="p">),</span>
+    <span class="s2">"dispersion"</span><span class="p">:</span> <span class="n">fiber</span><span class="o">.</span><span class="n">get_dispersion</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="n">LP01</span><span class="p">),</span>
 <span class="p">}</span>
 </pre></div>
 </div>
+<p>Here <code class="docutils literal notranslate"><span class="pre">get_dispersion</span></code> holds the layer indices fixed. It gives the
+waveguide contribution, about −3.37 ps/(nm km) at 1550 nm. For
+<a class="reference internal" href="../gallery/analysis/plot_dispersion_budget.html"><span class="doc">total dispersion</span></a>,
+use a catalog-based experiment to include material dispersion.</p>
 <p>A guided solution should have an effective index between the exterior index
 and the largest layer index. Close to cutoff, repeat the calculation at nearby
 wavelengths because derivative-based group and dispersion quantities become
@@ -616,7 +634,7 @@ known in advance:</p>
 
 <span class="n">modes</span> <span class="o">=</span> <span class="n">fiber</span><span class="o">.</span><span class="n">find_modes</span><span class="p">(</span><span class="n">families</span><span class="o">=</span><span class="p">(</span><span class="s2">"LP"</span><span class="p">,),</span> <span class="n">max_nu</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">max_m</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">mode</span> <span class="ow">in</span> <span class="n">modes</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">fiber</span><span class="o">.</span><span class="n">get_effective_index</span><span class="p">(</span><span class="n">mode</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">fiber</span><span class="o">.</span><span class="n">get_effective_index</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">))</span>
 </pre></div>
 </div>
 <p>The bounds describe candidate orders, not the number of returned modes. Keep
@@ -626,7 +644,7 @@ representations of the same weak-guidance mode as independent solutions.</p>
 </section>
 <section id="cutoff-and-normalized-quantities">
 <h2>Cutoff and normalized quantities<a class="headerlink" href="#cutoff-and-normalized-quantities" title="Link to this heading">#</a></h2>
-<p>For two-layer fibers, <a class="reference internal" href="../code/fibers.html#PyFiberModes.fiber.Fiber.V_number" title="PyFiberModes.fiber.Fiber.V_number"><code class="xref py py-meth docutils literal notranslate"><span class="pre">V_number()</span></code></a> describes the
+<p>For two-layer fibers, <a class="reference internal" href="../code/fibers.html#PyFiberModes.fiber.Fiber.V_number" title="PyFiberModes.fiber.Fiber.V_number"><code class="xref py py-attr docutils literal notranslate"><span class="pre">V_number</span></code></a> describes the
 normalized frequency and <a class="reference internal" href="../code/fibers.html#PyFiberModes.fiber.Fiber.get_normalized_beta" title="PyFiberModes.fiber.Fiber.get_normalized_beta"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_normalized_beta()</span></code></a>
 places the propagation constant between the core and cladding limits.
 <code class="docutils literal notranslate"><span class="pre">get_mode_cutoff_v0</span></code> and <code class="docutils literal notranslate"><span class="pre">get_mode_cutoff_wavelength</span></code> expose the analytical

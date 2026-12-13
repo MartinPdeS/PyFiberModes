@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PyFiberModes.optimization &#8212; PyFiberModes 1.0.6 documentation</title>
+    <title>PyFiberModes.optimization &#8212; PyFiberModes 1.1.3 documentation</title>
   
   
   
@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=1c2bbcbb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=c70d8352" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=51269e3d" />
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=0fdcb4f0"></script>
+    <script src="../../_static/documentation_options.js?v=0ac1cb89"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.0.6" />
+  <meta name="docsearch:version" content="1.1.3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -159,8 +159,8 @@
       
     
     
-    <img src="../../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.0.6 documentation - Home"/>
-    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.0.6 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.1.3 documentation - Home"/>
+    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.3 documentation - Home"/>
   
   
 </a></div>
@@ -185,6 +185,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../guide.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../experiments.html">
+    Experiments
   </a>
 </li>
 
@@ -359,6 +366,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../experiments.html">
+    Experiments
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../examples.html">
     Examples
   </a>
@@ -527,15 +541,32 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
-
+<span class="kn">from</span><span class="w"> </span><span class="nn">secrets</span><span class="w"> </span><span class="kn">import</span> <span class="n">randbits</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">differential_evolution</span><span class="p">,</span> <span class="n">minimize</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">Quantity</span><span class="p">,</span> <span class="n">scalar</span><span class="p">,</span> <span class="n">quantity</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">_solver</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">MODAL_UNITS</span><span class="p">,</span> <span class="n">Quantity</span><span class="p">,</span> <span class="n">in_units</span><span class="p">,</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConvergenceError</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_LayerVariable</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Identify a built-in index or shared interface setter."""</span>
+
+    <span class="n">layer</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">radius</span><span class="p">:</span> <span class="nb">bool</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fiber</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Apply one quantity-valued parameter to a candidate."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">:</span>
+            <span class="n">fiber</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">]</span><span class="o">.</span><span class="n">radius_out</span> <span class="o">=</span> <span class="n">value</span>
+            <span class="n">fiber</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">layer</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">radius_in</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">fiber</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">]</span><span class="o">.</span><span class="n">refractive_index</span> <span class="o">=</span> <span class="n">value</span>
 
 
 <div class="viewcode-block" id="DesignParameter">
 <a class="viewcode-back" href="../../code/analysis.html#PyFiberModes.optimization.DesignParameter">[docs]</a>
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">DesignParameter</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Describe one bounded scalar fiber design variable.</span>
 
@@ -556,7 +587,7 @@
 <div class="viewcode-block" id="DesignParameter.layer_radius">
 <a class="viewcode-back" href="../../code/analysis.html#PyFiberModes.optimization.DesignParameter.layer_radius">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">layer_radius</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">layer</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">bounds</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="n">Quantity</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Quantity</span><span class="p">]):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layer_radius</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">layer</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">bounds</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="n">Quantity</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Quantity</span><span class="p">]):</span>
 <span class="w">        </span><span class="sd">"""Create a parameter controlling a layer interface radius.</span>
 
 <span class="sd">        Parameters</span>
@@ -572,20 +603,15 @@
 <span class="sd">            Radius design variable that keeps adjacent interfaces continuous.</span>
 <span class="sd">        """</span>
 
-        <span class="k">def</span><span class="w"> </span><span class="nf">set_radius</span><span class="p">(</span><span class="n">fiber</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
-<span class="w">            </span><span class="sd">"""Apply a shared interface radius to adjacent layers."""</span>
-            <span class="n">fiber</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">layer</span><span class="p">]</span><span class="o">.</span><span class="n">radius_out</span> <span class="o">=</span> <span class="n">value</span>
-            <span class="n">fiber</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">layer</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">radius_in</span> <span class="o">=</span> <span class="n">value</span>
-
         <span class="k">for</span> <span class="n">bound</span> <span class="ow">in</span> <span class="n">bounds</span><span class="p">:</span>
-            <span class="n">scalar</span><span class="p">(</span><span class="n">bound</span><span class="p">,</span> <span class="s2">"meter"</span><span class="p">,</span> <span class="s2">"bounds"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="sa">f</span><span class="s2">"layer_</span><span class="si">{</span><span class="n">layer</span><span class="si">}</span><span class="s2">_radius"</span><span class="p">,</span> <span class="n">bounds</span><span class="p">,</span> <span class="n">set_radius</span><span class="p">)</span></div>
+            <span class="n">in_units</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">bound</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"meter"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"bounds"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(),</span> <span class="n">finite</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"layer_</span><span class="si">{</span><span class="n">layer</span><span class="si">}</span><span class="s2">_radius"</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="n">bounds</span><span class="p">,</span> <span class="n">setter</span><span class="o">=</span><span class="n">_LayerVariable</span><span class="p">(</span><span class="n">layer</span><span class="o">=</span><span class="n">layer</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="DesignParameter.layer_index">
 <a class="viewcode-back" href="../../code/analysis.html#PyFiberModes.optimization.DesignParameter.layer_index">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">layer_index</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">layer</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">bounds</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="n">Quantity</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Quantity</span><span class="p">]):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layer_index</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">layer</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">bounds</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="n">Quantity</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Quantity</span><span class="p">]):</span>
 <span class="w">        </span><span class="sd">"""Create a parameter controlling one layer refractive index.</span>
 
 <span class="sd">        Parameters</span>
@@ -601,11 +627,11 @@
 <span class="sd">            Refractive-index design variable.</span>
 <span class="sd">        """</span>
         <span class="k">for</span> <span class="n">bound</span> <span class="ow">in</span> <span class="n">bounds</span><span class="p">:</span>
-            <span class="n">scalar</span><span class="p">(</span><span class="n">bound</span><span class="p">,</span> <span class="s2">"dimensionless"</span><span class="p">,</span> <span class="s2">"bounds"</span><span class="p">)</span>
+            <span class="n">in_units</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">bound</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"dimensionless"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"bounds"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(),</span> <span class="n">finite</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"layer_</span><span class="si">{</span><span class="n">layer</span><span class="si">}</span><span class="s2">_index"</span><span class="p">,</span>
-            <span class="n">bounds</span><span class="p">,</span>
-            <span class="k">lambda</span> <span class="n">fiber</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">setattr</span><span class="p">(</span><span class="n">fiber</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">layer</span><span class="p">],</span> <span class="s2">"refractive_index"</span><span class="p">,</span> <span class="n">value</span><span class="p">),</span>
+            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"layer_</span><span class="si">{</span><span class="n">layer</span><span class="si">}</span><span class="s2">_index"</span><span class="p">,</span>
+            <span class="n">bounds</span><span class="o">=</span><span class="n">bounds</span><span class="p">,</span>
+            <span class="n">setter</span><span class="o">=</span><span class="n">_LayerVariable</span><span class="p">(</span><span class="n">layer</span><span class="o">=</span><span class="n">layer</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
         <span class="p">)</span></div>
 </div>
 
@@ -613,7 +639,7 @@
 
 <div class="viewcode-block" id="DesignResult">
 <a class="viewcode-back" href="../../code/analysis.html#PyFiberModes.optimization.DesignResult">[docs]</a>
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">DesignResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Store the outcome of a fiber optimization.</span>
 
@@ -642,13 +668,98 @@
 
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_minimize</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">loss</span><span class="p">,</span> <span class="n">bounds</span><span class="p">,</span> <span class="n">method</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="n">native_loss</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Select a native box optimizer or preserve unsupported SciPy options.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    loss : callable</span>
+<span class="sd">        Penalized objective in physical coordinates.</span>
+<span class="sd">    native_loss : _solver.ModalLoss, optional</span>
+<span class="sd">        Fully native objective on the normalized unit cube.</span>
+<span class="sd">    bounds : sequence of pairs</span>
+<span class="sd">        Lower and upper magnitudes in each parameter's original unit.</span>
+<span class="sd">    method : str</span>
+<span class="sd">        Requested optimization algorithm.</span>
+<span class="sd">    options : dict</span>
+<span class="sd">        Solver controls. Native tolerances use the corresponding bound units.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple</span>
+<span class="sd">        Best coordinates, loss, convergence status, message and evaluation count.</span>
+<span class="sd">    """</span>
+    <span class="n">supported</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"bounded"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"maxiter"</span><span class="p">,</span> <span class="s2">"xatol"</span><span class="p">},</span>
+        <span class="s2">"Nelder-Mead"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"maxiter"</span><span class="p">,</span> <span class="s2">"xatol"</span><span class="p">,</span> <span class="s2">"fatol"</span><span class="p">},</span>
+        <span class="s2">"differential_evolution"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"maxiter"</span><span class="p">,</span> <span class="s2">"popsize"</span><span class="p">,</span> <span class="s2">"seed"</span><span class="p">,</span> <span class="s2">"tol"</span><span class="p">,</span> <span class="s2">"atol"</span><span class="p">,</span> <span class="s2">"polish"</span><span class="p">,</span>
+                                   <span class="s2">"recombination"</span><span class="p">,</span> <span class="s2">"mutation"</span><span class="p">,</span> <span class="s2">"strategy"</span><span class="p">},</span>
+    <span class="p">}</span>
+    <span class="n">limits</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="o">=</span> <span class="n">limits</span><span class="o">.</span><span class="n">T</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">lower</span> <span class="o">&gt;</span> <span class="n">upper</span><span class="p">)</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">limits</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"invalid design bounds"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"bounded"</span> <span class="ow">and</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bounds</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">limits</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+                                <span class="ow">or</span> <span class="n">options</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="o">-</span> <span class="n">supported</span><span class="p">[</span><span class="s2">"bounded"</span><span class="p">]):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"bounded requires one finite interval and accepts xatol and maxiter"</span><span class="p">)</span>
+    <span class="n">seed</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"seed"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">supported</span> <span class="ow">or</span> <span class="n">options</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="o">-</span> <span class="n">supported</span><span class="p">[</span><span class="n">method</span><span class="p">]</span>
+            <span class="ow">or</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"strategy"</span><span class="p">,</span> <span class="s2">"best1bin"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"best1bin"</span>
+            <span class="ow">or</span> <span class="p">(</span><span class="n">seed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">seed</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">)))</span>
+            <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">limits</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">differential_evolution</span><span class="p">,</span> <span class="n">minimize</span>
+        <span class="k">except</span> <span class="ne">ModuleNotFoundError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">error</span><span class="o">.</span><span class="n">name</span> <span class="o">!=</span> <span class="s2">"scipy"</span><span class="p">:</span>
+                <span class="k">raise</span>
+            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s2">"This optimizer configuration requires PyFiberModes[scipy]"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+
+        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"differential_evolution"</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">differential_evolution</span><span class="p">(</span><span class="n">loss</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="n">bounds</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">minimize</span><span class="p">(</span><span class="n">loss</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="n">limits</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">bounds</span><span class="o">=</span><span class="n">bounds</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">fun</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">success</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">message</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">nfev</span>
+
+    <span class="n">active</span> <span class="o">=</span> <span class="n">upper</span> <span class="o">&gt;</span> <span class="n">lower</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">active</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">loss</span><span class="p">(</span><span class="n">lower</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">lower</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="s2">"All coordinates fixed"</span><span class="p">,</span> <span class="mi">1</span>
+    <span class="n">width</span> <span class="o">=</span> <span class="p">(</span><span class="n">upper</span> <span class="o">-</span> <span class="n">lower</span><span class="p">)[</span><span class="n">active</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">width</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"design intervals exceed floating point range"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">physical</span><span class="p">(</span><span class="n">point</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Map normalized free coordinates into physical bounds including fixed axes."""</span>
+        <span class="n">coordinates</span> <span class="o">=</span> <span class="n">lower</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">coordinates</span><span class="p">[</span><span class="n">active</span><span class="p">]</span> <span class="o">+=</span> <span class="n">width</span> <span class="o">*</span> <span class="n">point</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">coordinates</span><span class="p">,</span> <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">)</span>
+
+    <span class="n">mutation</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"mutation"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+    <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="p">(</span><span class="n">mutation</span><span class="p">,</span> <span class="n">mutation</span><span class="p">)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">mutation</span><span class="p">)</span> <span class="k">else</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">mutation</span><span class="p">)</span>
+    <span class="n">tolerance</span> <span class="o">=</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">options</span><span class="p">[</span><span class="s2">"xatol"</span><span class="p">])</span><span class="o">/</span><span class="n">width</span> <span class="k">if</span> <span class="s2">"xatol"</span> <span class="ow">in</span> <span class="n">options</span>
+                 <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">width</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="mf">1e-8</span><span class="p">))</span>
+    <span class="n">point</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">success</span><span class="p">,</span> <span class="n">evaluations</span> <span class="o">=</span> <span class="n">_solver</span><span class="o">.</span><span class="n">minimize</span><span class="p">(</span>
+        <span class="n">objective</span><span class="o">=</span><span class="n">native_loss</span> <span class="k">if</span> <span class="n">native_loss</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="k">lambda</span> <span class="n">point</span><span class="p">:</span> <span class="n">loss</span><span class="p">(</span><span class="n">physical</span><span class="p">(</span><span class="n">point</span><span class="p">)),</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
+        <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"maxiter"</span><span class="p">,</span> <span class="mi">1000</span><span class="p">),</span>
+        <span class="n">ftol</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fatol"</span><span class="p">,</span> <span class="mf">1e-8</span><span class="p">),</span> <span class="n">population</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"popsize"</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span>
+        <span class="n">seed</span><span class="o">=</span><span class="n">randbits</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span> <span class="k">if</span> <span class="n">seed</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">seed</span><span class="p">),</span>
+        <span class="n">relative</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"tol"</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">),</span> <span class="n">absolute</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"atol"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+        <span class="n">crossover</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"recombination"</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">),</span> <span class="n">low</span><span class="o">=</span><span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="n">high</span><span class="p">,</span>
+        <span class="n">polish</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"polish"</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">message</span> <span class="o">=</span> <span class="s2">"Converged"</span> <span class="k">if</span> <span class="n">success</span> <span class="k">else</span> <span class="s2">"Iteration budget exhausted"</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+        <span class="n">message</span> <span class="o">=</span> <span class="s2">"No finite objective found"</span>
+    <span class="k">return</span> <span class="n">physical</span><span class="p">(</span><span class="n">point</span><span class="p">),</span> <span class="n">value</span><span class="p">,</span> <span class="n">success</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">evaluations</span>
+
+
 <div class="viewcode-block" id="optimize_fiber">
 <a class="viewcode-back" href="../../code/analysis.html#PyFiberModes.optimization.optimize_fiber">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">optimize_fiber</span><span class="p">(</span>
+    <span class="o">*</span><span class="p">,</span>
     <span class="n">fiber</span><span class="p">,</span>
     <span class="n">parameters</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">DesignParameter</span><span class="p">],</span>
     <span class="n">objective</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">object</span><span class="p">],</span> <span class="nb">float</span><span class="p">],</span>
-    <span class="o">*</span><span class="p">,</span>
     <span class="n">constraints</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Callable</span><span class="p">[[</span><span class="nb">object</span><span class="p">],</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">(),</span>
     <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"differential_evolution"</span><span class="p">,</span>
     <span class="n">penalty</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e12</span><span class="p">,</span>
@@ -667,12 +778,15 @@
 <span class="sd">    constraints : sequence of callable, optional</span>
 <span class="sd">        Inequality functions that are non-negative when satisfied.</span>
 <span class="sd">    method : str, optional</span>
-<span class="sd">        ``"differential_evolution"`` or a method accepted by</span>
-<span class="sd">        :func:`scipy.optimize.minimize`.</span>
+<span class="sd">        Native differential_evolution, Nelder-Mead or bounded (one variable).</span>
+<span class="sd">        Other minimize methods and extended options use SciPy.</span>
 <span class="sd">    penalty : float, optional</span>
 <span class="sd">        Quadratic penalty multiplier for constraint violations.</span>
 <span class="sd">    options : dict, optional</span>
-<span class="sd">        Options forwarded to the selected SciPy optimizer.</span>
+<span class="sd">        Native methods accept maxiter. Local methods accept xatol in the</span>
+<span class="sd">        units of the first bound of each parameter. Nelder-Mead accepts</span>
+<span class="sd">        fatol. Differential evolution accepts seed, popsize, mutation,</span>
+<span class="sd">        recombination, tol, atol and polish (local simplex refinement).</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -691,14 +805,33 @@
     <span class="k">if</span> <span class="ow">not</span> <span class="n">parameters</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"at least one design parameter is required"</span><span class="p">)</span>
     <span class="n">template</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">fiber</span><span class="p">)</span>
+    <span class="n">shared_geometry</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">template</span><span class="p">,</span> <span class="s2">"_geometry"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">_solver</span><span class="o">.</span><span class="n">FiberGeometry</span><span class="p">)</span>
+    <span class="n">built_in</span> <span class="o">=</span> <span class="n">shared_geometry</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">parameter</span><span class="o">.</span><span class="n">setter</span><span class="p">,</span> <span class="n">_LayerVariable</span><span class="p">)</span> <span class="k">for</span> <span class="n">parameter</span> <span class="ow">in</span> <span class="n">parameters</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Construct a candidate fiber from optimizer coordinates."""</span>
         <span class="n">candidate</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">template</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">built_in</span><span class="p">:</span>
+            <span class="c1"># Validate the final stack together. A valid outward move may cross</span>
+            <span class="c1"># the old position of an interface that is also moving outward.</span>
+            <span class="n">geometry</span> <span class="o">=</span> <span class="n">candidate</span><span class="o">.</span><span class="n">_geometry</span>
+            <span class="n">radii</span><span class="p">,</span> <span class="n">indices</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">boundaries</span><span class="p">,</span> <span class="n">geometry</span><span class="o">.</span><span class="n">indices</span>
+            <span class="k">for</span> <span class="n">parameter</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">parameters</span><span class="p">,</span> <span class="n">values</span><span class="p">):</span>
+                <span class="n">variable</span> <span class="o">=</span> <span class="n">parameter</span><span class="o">.</span><span class="n">setter</span>
+                <span class="n">unit</span> <span class="o">=</span> <span class="s2">"meter"</span> <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">radius</span> <span class="k">else</span> <span class="s2">"dimensionless"</span>
+                <span class="n">axis</span> <span class="o">=</span> <span class="n">radii</span> <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">radius</span> <span class="k">else</span> <span class="n">indices</span>
+                <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">radius</span> <span class="ow">and</span> <span class="n">variable</span><span class="o">.</span><span class="n">layer</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">radii</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the exterior has no finite outer interface"</span><span class="p">)</span>
+                <span class="n">axis</span><span class="p">[</span><span class="n">variable</span><span class="o">.</span><span class="n">layer</span><span class="p">]</span> <span class="o">=</span> <span class="n">ureg</span><span class="o">.</span><span class="n">Quantity</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="n">parameter</span><span class="o">.</span><span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">units</span><span class="p">)</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="n">unit</span><span class="p">)</span>
+            <span class="n">updated</span> <span class="o">=</span> <span class="n">_solver</span><span class="o">.</span><span class="n">FiberGeometry</span><span class="p">(</span><span class="n">geometry</span><span class="o">.</span><span class="n">wavelength</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">geometry</span><span class="o">.</span><span class="n">names</span><span class="p">,</span> <span class="n">radii</span><span class="p">,</span> <span class="n">indices</span><span class="p">):</span>
+                <span class="n">updated</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+            <span class="n">candidate</span><span class="o">.</span><span class="n">_geometry</span> <span class="o">=</span> <span class="n">updated</span>
+            <span class="k">return</span> <span class="n">candidate</span>
         <span class="k">for</span> <span class="n">parameter</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">parameters</span><span class="p">,</span> <span class="n">values</span><span class="p">):</span>
             <span class="n">parameter</span><span class="o">.</span><span class="n">setter</span><span class="p">(</span>
                 <span class="n">candidate</span><span class="p">,</span>
-                <span class="n">quantity</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="n">parameter</span><span class="o">.</span><span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">units</span><span class="p">)</span>
+                <span class="n">ureg</span><span class="o">.</span><span class="n">Quantity</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="n">parameter</span><span class="o">.</span><span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">units</span><span class="p">)</span>
                 <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">parameter</span><span class="o">.</span><span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">Quantity</span><span class="p">)</span>
                 <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">),</span>
             <span class="p">)</span>
@@ -707,36 +840,152 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">loss</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Evaluate the penalized objective for optimizer coordinates."""</span>
         <span class="n">candidate</span> <span class="o">=</span> <span class="n">build</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
-        <span class="n">violation</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="nb">float</span><span class="p">(</span><span class="n">rule</span><span class="p">(</span><span class="n">candidate</span><span class="p">)))</span> <span class="o">**</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="n">constraints</span><span class="p">)</span>
+        <span class="n">margins</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">rule</span><span class="p">(</span><span class="n">candidate</span><span class="p">))</span> <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="n">constraints</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">margins</span><span class="p">)):</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+        <span class="n">violation</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="n">margin</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">margin</span> <span class="ow">in</span> <span class="n">margins</span><span class="p">)</span>
         <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">objective</span><span class="p">(</span><span class="n">candidate</span><span class="p">))</span> <span class="o">+</span> <span class="n">penalty</span> <span class="o">*</span> <span class="n">violation</span>
-        <span class="k">return</span> <span class="n">value</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">max</span>
+        <span class="k">return</span> <span class="n">value</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>
 
     <span class="n">bounds</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="nb">tuple</span><span class="p">(</span><span class="n">scalar</span><span class="p">(</span><span class="n">bound</span><span class="p">,</span> <span class="n">parameter</span><span class="o">.</span><span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">units</span><span class="p">,</span> <span class="s2">"bounds"</span><span class="p">)</span> <span class="k">for</span> <span class="n">bound</span> <span class="ow">in</span> <span class="n">parameter</span><span class="o">.</span><span class="n">bounds</span><span class="p">)</span>
+        <span class="nb">tuple</span><span class="p">(</span>
+            <span class="n">in_units</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">bound</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="n">parameter</span><span class="o">.</span><span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">units</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"bounds"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(),</span> <span class="n">finite</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span>
+            <span class="k">for</span> <span class="n">bound</span> <span class="ow">in</span> <span class="n">parameter</span><span class="o">.</span><span class="n">bounds</span>
+        <span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">parameter</span><span class="o">.</span><span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">Quantity</span><span class="p">)</span>
         <span class="k">else</span> <span class="n">parameter</span><span class="o">.</span><span class="n">bounds</span>
         <span class="k">for</span> <span class="n">parameter</span> <span class="ow">in</span> <span class="n">parameters</span>
     <span class="p">]</span>
-    <span class="n">options</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">options</span> <span class="ow">or</span> <span class="p">{})</span>
-    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"differential_evolution"</span><span class="p">:</span>
-        <span class="n">raw</span> <span class="o">=</span> <span class="n">differential_evolution</span><span class="p">(</span><span class="n">loss</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="n">bounds</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">x0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">bound</span><span class="p">)</span> <span class="k">for</span> <span class="n">bound</span> <span class="ow">in</span> <span class="n">bounds</span><span class="p">])</span>
-        <span class="n">raw</span> <span class="o">=</span> <span class="n">minimize</span><span class="p">(</span><span class="n">loss</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="n">x0</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="n">bounds</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span>
-    <span class="n">best</span> <span class="o">=</span> <span class="n">build</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">penalty</span><span class="p">)</span> <span class="ow">or</span> <span class="n">penalty</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"penalty must be finite and nonnegative"</span><span class="p">)</span>
+    <span class="n">native_loss</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">objective</span><span class="p">,</span> <span class="n">_ModalObjective</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">constraints</span><span class="p">:</span>
+        <span class="n">native_loss</span> <span class="o">=</span> <span class="n">objective</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">fiber</span><span class="o">=</span><span class="n">template</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="n">parameters</span><span class="p">)</span>
+    <span class="n">coordinates</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">success</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">evaluations</span> <span class="o">=</span> <span class="n">_minimize</span><span class="p">(</span>
+        <span class="n">loss</span><span class="o">=</span><span class="n">loss</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="n">bounds</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">options</span> <span class="ow">or</span> <span class="p">{}),</span> <span class="n">native_loss</span><span class="o">=</span><span class="n">native_loss</span>
+    <span class="p">)</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="n">build</span><span class="p">(</span><span class="n">coordinates</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">success</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="nb">float</span><span class="p">(</span><span class="n">rule</span><span class="p">(</span><span class="n">best</span><span class="p">))</span> <span class="o">&gt;=</span> <span class="o">-</span><span class="mf">1e-9</span> <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="n">constraints</span><span class="p">):</span>
+        <span class="n">success</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">message</span> <span class="o">=</span> <span class="s2">"Best design violates an inequality constraint"</span>
     <span class="k">return</span> <span class="n">DesignResult</span><span class="p">(</span>
-        <span class="n">best</span><span class="p">,</span>
-        <span class="p">{</span>
-            <span class="n">parameter</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">quantity</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="n">parameter</span><span class="o">.</span><span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">units</span><span class="p">)</span>
+        <span class="n">fiber</span><span class="o">=</span><span class="n">best</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="o">=</span><span class="p">{</span>
+            <span class="n">parameter</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">ureg</span><span class="o">.</span><span class="n">Quantity</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="n">parameter</span><span class="o">.</span><span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">units</span><span class="p">)</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">parameter</span><span class="o">.</span><span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">Quantity</span><span class="p">)</span>
             <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
-            <span class="k">for</span> <span class="n">parameter</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">parameters</span><span class="p">,</span> <span class="n">raw</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">parameter</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">parameters</span><span class="p">,</span> <span class="n">coordinates</span><span class="p">)</span>
         <span class="p">},</span>
-        <span class="nb">float</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">fun</span><span class="p">),</span>
-        <span class="nb">bool</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">success</span><span class="p">),</span>
-        <span class="nb">str</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">message</span><span class="p">),</span>
-        <span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">nfev</span><span class="p">),</span>
+        <span class="n">objective</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">),</span>
+        <span class="n">success</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">success</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)),</span>
+        <span class="n">message</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">message</span><span class="p">),</span>
+        <span class="n">evaluations</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">evaluations</span><span class="p">),</span>
     <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ModalTarget">
+<a class="viewcode-back" href="../../code/analysis.html#PyFiberModes.optimization.ModalTarget">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ModalTarget</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One unit-aware design target with a strictly positive error scale.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    mode : Mode</span>
+<span class="sd">        Guided mode to optimize.</span>
+<span class="sd">    metric : str</span>
+<span class="sd">        Fiber modal method suffix.</span>
+<span class="sd">    value, tolerance : Quantity</span>
+<span class="sd">        Desired value and scale used to nondimensionalize the error.</span>
+<span class="sd">    """</span>
+
+    <span class="n">mode</span><span class="p">:</span> <span class="nb">object</span>
+    <span class="n">metric</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">value</span><span class="p">:</span> <span class="n">Quantity</span>
+    <span class="n">tolerance</span><span class="p">:</span> <span class="n">Quantity</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Check target dimensions against the public modal API."""</span>
+        <span class="n">unit</span> <span class="o">=</span> <span class="n">MODAL_UNITS</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">metric</span><span class="p">]</span>
+        <span class="n">in_units</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">tolerance</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="n">unit</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"tolerance"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(),</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">in_units</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="n">unit</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"value"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">())</span></div>
+
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_ModalObjective</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Prepare dimensionless residuals for native or custom design parameters."""</span>
+
+    <span class="n">targets</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ModalTarget</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">fiber</span><span class="p">,</span> <span class="n">parameters</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Snapshot SI bounds and target tolerances once for a built-in fit."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">fiber</span><span class="p">,</span> <span class="s2">"_geometry"</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">setter</span><span class="p">,</span> <span class="n">_LayerVariable</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">parameters</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">fiber</span>
+        <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">n_layer</span> <span class="o">&gt;</span> <span class="mi">3</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">metric</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"mode_cutoff"</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">targets</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">variables</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">parameter</span> <span class="ow">in</span> <span class="n">parameters</span><span class="p">:</span>
+            <span class="n">variable</span> <span class="o">=</span> <span class="n">parameter</span><span class="o">.</span><span class="n">setter</span>
+            <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">layer</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">None</span>
+            <span class="n">unit</span> <span class="o">=</span> <span class="s2">"meter"</span> <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">radius</span> <span class="k">else</span> <span class="s2">"dimensionless"</span>
+            <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="o">=</span> <span class="p">(</span><span class="n">bound</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="n">unit</span><span class="p">)</span> <span class="k">for</span> <span class="n">bound</span> <span class="ow">in</span> <span class="n">parameter</span><span class="o">.</span><span class="n">bounds</span><span class="p">)</span>
+            <span class="n">variables</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">variable</span><span class="o">.</span><span class="n">layer</span><span class="p">,</span> <span class="n">variable</span><span class="o">.</span><span class="n">radius</span><span class="p">,</span> <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">))</span>
+        <span class="n">targets</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span> <span class="n">target</span><span class="o">.</span><span class="n">metric</span><span class="p">,</span> <span class="n">target</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="n">MODAL_UNITS</span><span class="p">[</span><span class="n">target</span><span class="o">.</span><span class="n">metric</span><span class="p">]),</span>
+             <span class="n">target</span><span class="o">.</span><span class="n">tolerance</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="n">MODAL_UNITS</span><span class="p">[</span><span class="n">target</span><span class="o">.</span><span class="n">metric</span><span class="p">]))</span>
+            <span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">targets</span>
+        <span class="p">]</span>
+        <span class="n">settings</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">settings</span>
+        <span class="k">return</span> <span class="n">_solver</span><span class="o">.</span><span class="n">ModalLoss</span><span class="p">(</span>
+            <span class="n">fiber</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">_snapshot</span><span class="p">(),</span> <span class="n">variables</span><span class="o">=</span><span class="n">variables</span><span class="p">,</span>
+            <span class="n">targets</span><span class="o">=</span><span class="n">targets</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">tolerance</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">effective_index_step</span><span class="p">,</span>
+            <span class="n">budget</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">max_iterations</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">_geometry</span><span class="o">.</span><span class="n">wavelength</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">candidate</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Evaluate custom candidates and independently check the final fiber."""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">errors</span> <span class="o">=</span> <span class="p">[((</span><span class="nb">getattr</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="s2">"get_"</span> <span class="o">+</span> <span class="n">target</span><span class="o">.</span><span class="n">metric</span><span class="p">)(</span><span class="n">mode</span><span class="o">=</span><span class="n">target</span><span class="o">.</span><span class="n">mode</span><span class="p">)</span><span class="o">-</span><span class="n">target</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+                       <span class="o">/</span><span class="n">target</span><span class="o">.</span><span class="n">tolerance</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"dimensionless"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span> <span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">targets</span><span class="p">]</span>
+        <span class="k">except</span> <span class="n">ConvergenceError</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">square</span><span class="p">(</span><span class="n">errors</span><span class="p">)))</span>
+
+
+<div class="viewcode-block" id="fit_modes">
+<a class="viewcode-back" href="../../code/analysis.html#PyFiberModes.optimization.fit_modes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fit_modes</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">fiber</span><span class="p">,</span> <span class="n">parameters</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Minimize summed squared normalized residuals of several modal targets.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fiber : Fiber</span>
+<span class="sd">        Template at the design wavelength.</span>
+<span class="sd">    parameters : sequence of DesignParameter</span>
+<span class="sd">        Geometry or index variables.</span>
+<span class="sd">    targets : sequence of ModalTarget</span>
+<span class="sd">        Desired observables and their error scales.</span>
+<span class="sd">    **options</span>
+<span class="sd">        Additional optimize_fiber arguments.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    DesignResult</span>
+<span class="sd">        Best fiber and optimizer diagnostics. Unguided final targets fail.</span>
+<span class="sd">    """</span>
+    <span class="n">targets</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">targets</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">targets</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"at least one target is required"</span><span class="p">)</span>
+
+    <span class="n">objective</span> <span class="o">=</span> <span class="n">_ModalObjective</span><span class="p">(</span><span class="n">targets</span><span class="o">=</span><span class="n">targets</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">optimize_fiber</span><span class="p">(</span><span class="n">fiber</span><span class="o">=</span><span class="n">fiber</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="n">parameters</span><span class="p">,</span> <span class="n">objective</span><span class="o">=</span><span class="n">objective</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">objective</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">fiber</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="n">ConvergenceError</span><span class="p">(</span><span class="s2">"no design supports all targets"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span></div>
 
 </pre></div>
 
