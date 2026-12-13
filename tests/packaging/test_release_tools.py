@@ -1,11 +1,19 @@
 import json
 from pathlib import Path
-
 from martinpdes_maintenance import cli
 import yaml
 
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_release_plans_compiled_wheels_for_all_supported_platforms():
+    """Check the platform switches used by the shared release planner."""
+    workflow = yaml.safe_load((ROOT / ".github/workflows/deploy_release.yml").read_text(encoding="utf-8"))
+    inputs = workflow["jobs"]["release"]["with"]
+    assert inputs["pypi_package_type"] == "compiled"
+    for platform in ("linux", "macos", "windows"):
+        assert inputs.get(f"pypi_build_{platform}") is True, platform
 
 
 def test_release_metadata_is_synchronized_and_changelog_has_current_version():

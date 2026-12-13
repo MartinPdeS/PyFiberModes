@@ -6,6 +6,9 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Enabled compiled wheel builds for Linux, macOS and Windows and fixed
+  documentation builds to import the installed wheel.
+
 ## [1.1.1] - 2026-12-13
 
 - Moved Cartesian and cylindrical coordinates into C++ while preserving
