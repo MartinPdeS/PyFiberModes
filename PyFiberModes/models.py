@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import math
 
 from PyFiberModes.exceptions import ValidationError
-from PyFiberModes.units import Length, RefractiveIndex, scalar
+from PyFiberModes.units import Length, RefractiveIndex, in_units
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -29,12 +29,10 @@ class LayerSpec:
         """Validate physical layer values."""
         if not self.name:
             raise ValidationError("layer name must not be empty")
-        radius = scalar(self.radius, "meter", "radius")
-        index = scalar(self.refractive_index, "dimensionless", "refractive_index")
-        if math.isnan(radius) or radius <= 0:
+        radius = in_units(value=self.radius, unit="meter", name="radius", shape=(), positive=True, finite=False).magnitude
+        in_units(value=self.refractive_index, unit="dimensionless", name="refractive_index", shape=(), positive=True)
+        if math.isnan(radius):
             raise ValidationError("layer radius must be positive")
-        if not math.isfinite(index) or index <= 0:
-            raise ValidationError("refractive index must be positive and finite")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

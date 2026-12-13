@@ -1,5 +1,6 @@
 """Enforce explicit selection of physical parameters in the public API."""
 
+import ast
 import inspect
 import pickle
 import pytest
@@ -24,6 +25,13 @@ def test_public_callables_are_keyword_only():
         else:
             continue
         for function in functions:
+            if obj in (pfm.CartesianCoordinates, pfm.CylindricalCoordinates):
+                # pybind11 exposes keyword-only markers in the generated signature.
+                signature = function.__doc__.splitlines()[0]
+                arguments = ast.parse(f"def {signature}: pass").body[0].args
+                assert not arguments.posonlyargs and not arguments.vararg
+                assert all(argument.arg == "self" for argument in arguments.args), signature
+                continue
             for parameter in inspect.signature(function).parameters.values():
                 if parameter.name not in {"self", "cls"}:
                     assert parameter.kind in (parameter.KEYWORD_ONLY, parameter.VAR_KEYWORD), (name, function, parameter)

@@ -1,9 +1,23 @@
 Units and conventions
 =====================
 
-PyFiberModes accepts bare numbers and uses SI units internally. Unit-aware
-objects are not converted automatically, so convert values before passing them
-to the package.
+Use the shared TypedUnit registry for physical inputs. The Python API
+validates dimensions and converts compatible units for the native solver.
+Bare physical inputs raise ``TypeError``. Incompatible dimensions raise
+``pint.DimensionalityError``.
+
+.. code-block:: python
+
+   from TypedUnit import ureg
+   from PyFiberModes import LP01, load_fiber
+
+   fiber = load_fiber(fiber_name="SMF28", wavelength=1550 * ureg.nm)
+   field = fiber.get_mode_field(mode=LP01, limit=20 * ureg.um, n_point=201)
+   print(field.get_effective_area().to("um**2"))
+
+Use ``.to(...)`` to keep units and ``.m_as(...)`` to obtain a numerical value
+in a specific unit. Scalar lengths such as the wavelength must be positive
+and finite. An unbounded exterior uses ``float("inf") * ureg.m`` for its radius.
 
 .. list-table:: Quantity conventions
    :header-rows: 1
@@ -14,10 +28,10 @@ to the package.
      - Example
    * - Wavelength, radius, distance
      - m
-     - ``1550e-9`` for 1550 nm
+     - ``1550 * ureg.nm``
    * - Refractive index, numerical aperture
      - dimensionless
-     - ``1.444`` or ``0.14``
+     - ``1.444 * ureg.dimensionless``
    * - Propagation constant :math:`\beta`
      - rad/m
      - ``fiber.get_propagation_constant(mode=mode)``
@@ -32,7 +46,7 @@ to the package.
      - ``fiber.get_dispersion(mode=mode)``
    * - Effective area
      - m\ :sup:`2`
-     - Multiply by ``1e12`` for :math:`\mu\mathrm{m}^2`
+     - ``field.get_effective_area().to("um**2")``
 
 Geometry convention
 -------------------
@@ -54,6 +68,6 @@ the scalar weak-guidance representation and should not be mixed with vector
 families when counting physically distinct modes without accounting for their
 correspondence and degeneracy.
 
-Angles passed as ``phi`` and ``theta`` to field component methods are in
-radians. ``phi`` selects the azimuthal phase of the modal pattern; ``theta``
+Supply explicit angular units for ``phi`` and ``theta``, for example
+``90 * ureg.degree`` or ``0 * ureg.radian``. ``phi`` selects the azimuthal phase of the modal pattern; ``theta``
 rotates the transverse observation axes.

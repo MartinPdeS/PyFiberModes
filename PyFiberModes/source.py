@@ -1,10 +1,10 @@
 """Optical-source wavelength and frequency conversions."""
 
 import math
-from PyFiberModes.units import c, Length, scalar, quantity
+from PyFiberModes.units import c, Length, in_units, ureg
 
 
-class Source():
+class Source:
     """Represent a monochromatic optical source.
 
     Parameters
@@ -21,10 +21,7 @@ class Source():
         wavelength : TypedUnit.Length
             Vacuum wavelength in meters.
         """
-        value = scalar(wavelength, "meter", "wavelength")
-        if value <= 0 or not math.isfinite(value):
-            raise ValueError("wavelength must be positive and finite")
-        self._wavelength = quantity(value, "meter")
+        self.wavelength = wavelength
 
     @property
     def wavelength(self) -> Length:
@@ -34,10 +31,7 @@ class Source():
     @wavelength.setter
     def wavelength(self, value: Length):
         """Validate wavelength mutations as well as construction."""
-        wavelength = scalar(value, "meter", "wavelength")
-        if not math.isfinite(wavelength) or wavelength <= 0:
-            raise ValueError("wavelength must be positive and finite")
-        self._wavelength = quantity(wavelength, "meter")
+        self._wavelength = in_units(value=value, unit="meter", name="wavelength", shape=(), positive=True)
 
     @property
     def wavenumber(self):
@@ -49,7 +43,7 @@ class Source():
         pint.Quantity
             Wave number in radians per meter.
         """
-        return 2 * math.pi * quantity(1, "radian") / self.wavelength
+        return 2 * math.pi * ureg.Quantity(1, "radian") / self.wavelength
 
     @property
     def omega(self):
@@ -61,7 +55,7 @@ class Source():
         pint.Quantity
             Angular frequency.
         """
-        return quantity(c, "meter / second") * 2 * math.pi * quantity(1, "radian") / self.wavelength
+        return ureg.Quantity(c, "meter / second") * 2 * math.pi * ureg.Quantity(1, "radian") / self.wavelength
 
     @property
     def frequency(self):
@@ -73,7 +67,7 @@ class Source():
         pint.Quantity
             Frequency in Hz.
         """
-        return quantity(c, "meter / second") / self.wavelength
+        return ureg.Quantity(c, "meter / second") / self.wavelength
 
     def __str__(self) -> str:
         """

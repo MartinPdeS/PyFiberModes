@@ -5,7 +5,7 @@ import numpy as np
 from PyFiberModes.exceptions import ConvergenceError
 from PyFiberModes.fiber import load_fiber
 from PyFiberModes.analysis import _sweep
-from PyFiberModes.units import Length, MODAL_UNITS, magnitude, positive_length, quantity
+from PyFiberModes.units import Length, MODAL_UNITS, in_units, ureg
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -26,7 +26,7 @@ class ExperimentResult:
 
     def __post_init__(self):
         """Require physical wavelengths on the result axis."""
-        magnitude(self.wavelength, "meter", "wavelength")
+        in_units(value=self.wavelength, unit="meter", name="wavelength", positive=True)
 
     def __getitem__(self, metric):
         """Return a quantity array for a computed metric."""
@@ -179,21 +179,24 @@ class Experiment:
     ):
         """Validate independent axes before starting any solves."""
         self.fiber = fiber
-        self.wavelength = quantity(np.atleast_1d(magnitude(wavelength, "meter", "wavelength")), "meter")
+        self.wavelength = np.atleast_1d(in_units(value=wavelength, unit="meter", name="wavelength", positive=True))
         self.radius_scale = np.atleast_1d(np.asarray(radius_scale, dtype=float))
         self.modes = tuple(modes)
         if not self.modes or len(set(self.modes)) != len(self.modes):
             raise ValueError("supply distinct modes")
-        for values in (self.wavelength.magnitude, self.radius_scale):
-            if values.ndim != 1 or not values.size or not np.all(np.isfinite(values) & (values > 0)):
-                raise ValueError("axes must be nonempty vectors of positive finite values")
+        if self.wavelength.ndim != 1 or not self.wavelength.size:
+            raise ValueError("wavelength must be a nonempty vector")
+        if self.radius_scale.ndim != 1 or not self.radius_scale.size or not np.all(
+            np.isfinite(self.radius_scale) & (self.radius_scale > 0)
+        ):
+            raise ValueError("radius_scale must be a nonempty vector of positive finite values")
         if tracking not in ("label", "overlap", "index") or axis not in ("wavelength", "radius_scale"):
             raise ValueError("unknown tracking method or axis")
         if not np.isfinite(degeneracy) or degeneracy < 0:
             raise ValueError("invalid degeneracy tolerance")
         self.tracking, self.axis, self.degeneracy = tracking, axis, degeneracy
         if limit is not None:
-            positive_length(value=limit, name="limit")
+            in_units(value=limit, unit="meter", name="limit", shape=(), positive=True)
         self.limit, self.n_point = limit, n_point
 
     def compute(self, *, metrics=("effective_index",), workers=1):
@@ -238,7 +241,7 @@ class Experiment:
         assigned = labels[data["order"]] if "order" in data else np.broadcast_to(labels, shape).copy()
         return ExperimentResult(
             radius_scale=self.radius_scale, wavelength=self.wavelength, modes=self.modes,
-            values={name: quantity(data[name], units[name]) for name in metrics},
+            values={name: ureg.Quantity(data[name], units[name]) for name in metrics},
             status=data["status"], assigned_mode=assigned, error_estimate=data["error_estimate"],
             residual=data["residual"], iterations=data["iterations"],
             overlap=data["overlap"] if "overlap" in data else np.full(shape, np.nan),

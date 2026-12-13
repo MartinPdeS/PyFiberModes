@@ -11,7 +11,7 @@ from PyFiberModes.mode import Mode
 from PyFiberModes.optimization import DesignParameter, ModalTarget, fit_modes
 from PyFiberModes.propagation import CoupledModeSystem
 from PyFiberModes.sensitivity import dispersion_components
-from PyFiberModes.units import Length, Quantity, positive_length, scalar, ureg
+from PyFiberModes.units import Length, Quantity, ureg, in_units
 
 
 @dataclass(kw_only=True)
@@ -37,7 +37,7 @@ class Session:
 
     def __post_init__(self):
         """Check dimensional inputs before a simulation or export."""
-        positive_length(value=self.wavelength, name="wavelength")
+        in_units(value=self.wavelength, unit="meter", name="wavelength", shape=(), positive=True)
         if bool(self.catalog) == bool(self.layers):
             raise ValueError("specify either a fiber catalog name or a layer table")
         if self.view == "Propagation" and self.coupling is None:
@@ -45,9 +45,9 @@ class Session:
         if self.view == "Propagation" and self.propagation_length is None:
             raise ValueError("Propagation requires propagation_length")
         if self.propagation_length is not None:
-            positive_length(value=self.propagation_length, name="propagation_length")
+            in_units(value=self.propagation_length, unit="meter", name="propagation_length", shape=(), positive=True)
         if self.coupling is not None:
-            scalar(self.coupling, "1/meter", "coupling")
+            in_units(value=self.coupling, unit="1/meter", name="coupling", shape=())
         if self.view == "Optimize" and self.target_index is None:
             raise ValueError("Optimize requires target_index")
         if self.target_index is not None and not (self.target_index > 0 and np.isfinite(self.target_index)):
@@ -55,7 +55,7 @@ class Session:
         for number, (radius, _) in enumerate(self.layers or []):
             if radius is None and number == len(self.layers) - 1:
                 continue
-            positive_length(value=radius, name="radius")
+            in_units(value=radius, unit="meter", name="radius", shape=(), positive=True)
 
     @classmethod
     def from_dict(cls, *, data):
@@ -98,16 +98,16 @@ class Session:
             JSON-compatible values in nm, µm, inverse meters and mm.
         """
         values = asdict(self)
-        values["wavelength_nm"] = scalar(values.pop("wavelength"), "nm", "wavelength")
+        values["wavelength_nm"] = float(values.pop("wavelength").m_as("nm"))
         distance = values.pop("propagation_length")
         if distance is not None:
-            values["propagation_length_mm"] = scalar(distance, "mm", "propagation_length")
+            values["propagation_length_mm"] = float(distance.m_as("mm"))
         coupling = values.pop("coupling")
         if coupling is not None:
-            values["coupling_per_m"] = scalar(coupling, "1/meter", "coupling")
+            values["coupling_per_m"] = float(coupling.m_as("1/meter"))
         if self.layers:
             values["layers"] = [
-                [None if radius is None else scalar(radius, "um", "radius"), index]
+                [None if radius is None else float(radius.m_as("um")), index]
                 for radius, index in self.layers
             ]
         return values
@@ -132,7 +132,7 @@ class Session:
                 if np.imag(index):
                     raise ValueError("Studio requires lossless materials")
                 index = np.real(index)
-            radius = np.inf if number == len(self.layers) - 1 else scalar(radius, "um", "radius")
+            radius = np.inf if number == len(self.layers) - 1 else float(radius.m_as("um"))
             if radius <= previous_radius or (number < len(self.layers) - 1 and not np.isfinite(radius)):
                 raise ValueError("interface radii must be finite, positive and increasing")
             previous_radius = radius

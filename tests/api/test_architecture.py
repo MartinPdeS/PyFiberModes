@@ -47,13 +47,13 @@ def test_pyoptik_is_not_a_declared_dependency():
     assert not any("pyoptik" in dependency for dependency in dependencies)
 
 
-def test_importing_core_does_not_import_plotting_module():
-    """Keep the package plotting module outside the core import graph."""
+def test_importing_core_does_not_import_pyplot():
+    """Keep the interactive plotting backend outside the core import graph."""
     script = """
 import sys
 import PyFiberModes
 
-assert "PyFiberModes.plotting" not in sys.modules
+assert "matplotlib.pyplot" not in sys.modules
 assert "PyOptik" not in sys.modules
 """
     subprocess.run(

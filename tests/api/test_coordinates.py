@@ -1,7 +1,11 @@
-import pytest
+import gc
+from importlib.machinery import EXTENSION_SUFFIXES
+import pickle
 import numpy as np
-from PyFiberModes.units import ureg
-from PyFiberModes.coordinates import CartesianCoordinates, CylindricalCoordinates  # Replace `coordinates` with your module name
+import pytest
+from pint import DimensionalityError
+from TypedUnit import ureg
+from PyFiberModes import CartesianCoordinates, CylindricalCoordinates, coordinates
 
 
 def test_cartesian_to_cylindrical():
@@ -138,5 +142,68 @@ def test_centering():
     np.testing.assert_array_almost_equal(cartesian.z.mean().magnitude, 0)
 
 
-if __name__ == "__main__":
-    pytest.main(["-W error", __file__])
+def test_compiled_coordinates_and_keywords():
+    """Import the same native classes through the module and package."""
+    assert coordinates.__file__.endswith(tuple(EXTENSION_SUFFIXES))
+    assert CartesianCoordinates is coordinates.CartesianCoordinates
+    assert CylindricalCoordinates is coordinates.CylindricalCoordinates
+    with pytest.raises(TypeError):
+        CartesianCoordinates(1 * ureg.m, 0 * ureg.m, 0 * ureg.m)
+    with pytest.raises(TypeError):
+        CartesianCoordinates.generate_from_square(10 * ureg.um)
+    with pytest.raises(ValueError):
+        CartesianCoordinates.generate_from_square(length=1 * ureg.um, n_points=1)
+    with pytest.raises(ValueError):
+        CartesianCoordinates.generate_from_square(length=1 * ureg.um, n_points=2**40)
+
+
+def test_native_array_lifetime_and_broadcasting():
+    """Own strided inputs and retain exported arrays after grid deletion."""
+    source = np.arange(10.0)[::-2, None]
+    source.flags.writeable = False
+    grid = CartesianCoordinates(x=source * ureg.m, y=[[1, 2]] * ureg.m, z=0 * ureg.nm)
+    view = grid.x.magnitude
+    assert view.flags.c_contiguous and view.base is not None
+    cylindrical = grid.to_cylindrical()
+    assert cylindrical.to_cylindrical() is cylindrical
+    np.testing.assert_allclose(cylindrical.rho.magnitude, np.hypot(source, [[1, 2]]))
+    restored = cylindrical.to_cartesian()
+    np.testing.assert_allclose(restored.x.magnitude, np.broadcast_to(source, (5, 2)))
+    grid.scale_coordinates(scale=(2, 1, 1))
+    del grid
+    gc.collect()
+    np.testing.assert_allclose(view, 2 * source)
+
+
+def test_native_units_and_atomic_edits():
+    """Check mixed units, live views and rollback when the final axis is invalid."""
+    grid = CartesianCoordinates.generate_from_square(
+        length=4 * ureg.um, center=(1 * ureg.um, 500 * ureg.nm), n_points=5
+    )
+    x = grid.x
+    assert grid.dx.m_as("um") == pytest.approx(1)
+    assert grid.dy.m_as("um") == pytest.approx(1)
+    assert [v.m_as("um") for v in grid.y_boundaries] == pytest.approx([-1.5, 2.5])
+    with pytest.raises(DimensionalityError):
+        grid.shift_coordinates(shift=(1 * ureg.m, 0 * ureg.m, 1 * ureg.s))
+    with pytest.raises(ValueError):
+        grid.scale_coordinates(scale=(3, 2, np.inf))
+    with pytest.raises(TypeError):
+        grid.z = np.zeros(5)
+    np.testing.assert_allclose(x.m_as("um")[:, 0], [-1, 0, 1, 2, 3], atol=1e-14)
+    grid.shift_coordinates(shift=(1 * ureg.um, 0 * ureg.mm, 0 * ureg.m))
+    np.testing.assert_allclose(x.m_as("um")[:, 0], [0, 1, 2, 3, 4], atol=1e-14)
+    restored = pickle.loads(pickle.dumps(grid))
+    assert restored.is_structured and not restored.is_3D
+    np.testing.assert_allclose(restored.x.magnitude, x.magnitude)
+
+
+def test_native_angle_units():
+    """Convert degrees while rejecting bare and dimensionless angles."""
+    grid = CylindricalCoordinates(rho=2 * ureg.um, phi=[0, 90] * ureg.degree, z=0 * ureg.m)
+    np.testing.assert_allclose(grid.to_cartesian().y.m_as("um"), [0, 2])
+    with pytest.raises(ValueError):
+        grid.phi = 1 * ureg.dimensionless
+    with pytest.raises(TypeError):
+        grid.phi = 90
+    np.testing.assert_allclose(pickle.loads(pickle.dumps(grid)).phi.magnitude, [0, np.pi / 2])

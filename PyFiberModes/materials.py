@@ -3,10 +3,8 @@
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Protocol, runtime_checkable
-
-import numpy as np
 from PyFiberModes import _solver
-from PyFiberModes.units import Length, RefractiveIndex, scalar, quantity
+from PyFiberModes.units import Length, RefractiveIndex, in_units, ureg
 
 
 @runtime_checkable
@@ -26,16 +24,12 @@ class ConstantIndex:
 
     def __post_init__(self) -> None:
         """Require a positive finite dimensionless refractive-index quantity."""
-        value = scalar(self.value, "dimensionless", "value")
-        if not np.isfinite(value) or value <= 0:
-            raise ValueError("refractive index must be positive and finite")
+        in_units(value=self.value, unit="dimensionless", name="value", shape=(), positive=True)
 
     def refractive_index(self, *, wavelength: Length) -> RefractiveIndex:
         """Return the constant index after validating the wavelength."""
-        wavelength = scalar(wavelength, "meter", "wavelength")
-        if not np.isfinite(wavelength) or wavelength <= 0:
-            raise ValueError("wavelength must be positive")
-        return quantity(scalar(self.value, "dimensionless", "value"), "dimensionless")
+        in_units(value=wavelength, unit="meter", name="wavelength", shape=(), positive=True)
+        return self.value.to("dimensionless")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -44,10 +38,8 @@ class FusedSilica:
 
     def refractive_index(self, *, wavelength: Length) -> RefractiveIndex:
         """Return fused-silica index for a wavelength expressed in meters."""
-        wavelength = scalar(wavelength, "meter", "wavelength")
-        if not np.isfinite(wavelength) or wavelength <= 0:
-            raise ValueError("wavelength must be positive")
-        return quantity(_solver.silica(wavelength), "dimensionless")
+        wavelength = in_units(value=wavelength, unit="meter", name="wavelength", shape=(), positive=True).magnitude
+        return ureg.Quantity(_solver.silica(wavelength), "dimensionless")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -58,12 +50,8 @@ class CallableIndex:
 
     def refractive_index(self, *, wavelength: Length) -> RefractiveIndex:
         """Evaluate the wrapped callable with a validated length quantity."""
-        value = scalar(wavelength, "meter", "wavelength")
-        if not np.isfinite(value) or value <= 0:
-            raise ValueError("wavelength must be positive and finite")
-        return quantity(
-            scalar(self.function(wavelength), "dimensionless", "refractive_index"), "dimensionless"
-        )
+        in_units(value=wavelength, unit="meter", name="wavelength", shape=(), positive=True)
+        return in_units(value=self.function(wavelength), unit="dimensionless", name="refractive_index", shape=(), positive=True)
 
 
 @dataclass(slots=True, kw_only=True)
@@ -109,15 +97,9 @@ class MaterialRegistry:
 
     def refractive_index(self, *, name: str, wavelength: Length) -> RefractiveIndex:
         """Evaluate a named material at a vacuum wavelength."""
-        value = scalar(wavelength, "meter", "wavelength")
-        if not np.isfinite(value) or value <= 0:
-            raise ValueError("wavelength must be positive and finite")
-        index = scalar(
-            self.resolve(name=name).refractive_index(wavelength=wavelength), "dimensionless", "refractive_index"
-        )
-        if not np.isfinite(index) or index <= 0:
-            raise ValueError("refractive index must be positive and finite")
-        return quantity(index, "dimensionless")
+        in_units(value=wavelength, unit="meter", name="wavelength", shape=(), positive=True)
+        index = self.resolve(name=name).refractive_index(wavelength=wavelength)
+        return in_units(value=index, unit="dimensionless", name="refractive_index", shape=(), positive=True)
 
 
 DEFAULT_MATERIALS = MaterialRegistry()

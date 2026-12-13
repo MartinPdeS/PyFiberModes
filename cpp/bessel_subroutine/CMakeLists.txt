@@ -1,8 +1,10 @@
-add_library(bessel_subroutine STATIC zbesh.for machine.f90 amos_iso_c_fortran_wrapper.f90)
+add_library(bessel_subroutine STATIC bessel.cpp zbesh.for machine.f90 amos_iso_c_fortran_wrapper.f90)
 target_include_directories(bessel_subroutine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-set_target_properties(bessel_subroutine PROPERTIES POSITION_INDEPENDENT_CODE ON)
 if(CMAKE_Fortran_COMPILER_ID STREQUAL "GNU")
-    target_compile_options(bessel_subroutine PRIVATE -frecursive -std=legacy)
+    target_compile_options(bessel_subroutine PRIVATE
+        $<$<COMPILE_LANGUAGE:Fortran>:-frecursive>
+        $<$<COMPILE_LANGUAGE:Fortran>:-std=legacy>
+    )
 endif()
 
 pybind11_add_module(_bessel interface.cpp)

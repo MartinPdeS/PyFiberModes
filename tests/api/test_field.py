@@ -1,6 +1,7 @@
 """Public field reconstruction, physical units, cache lifetime and power."""
 
 import gc
+import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 from scipy.constants import c, epsilon_0, mu_0
@@ -175,4 +176,21 @@ def test_weighted_coupling(field_instance):
 def test_plot(field_instance):
     """Render one or multiple components from the public field."""
     for names in (["Ex", "Ey"], ["Ex"]):
-        assert field_instance.plot(plot_type=names, show=False).axes
+        figure = field_instance.plot(plot_type=names, show=False)
+        assert [axis.get_title() for axis in figure.axes if axis.images] == names
+        plt.close(figure)
+
+
+def test_plot_components_and_interfaces(field_instance, tmp_path):
+    """Save a multi-row field map with physical labels and interface circles."""
+    destination = tmp_path / "field.png"
+    names = ["Ex", "Hy", "Ez", "Epol"]
+    figure = field_instance.plot(components=names, show_interfaces=True, show=False, save_filename=destination)
+    try:
+        maps = [axis for axis in figure.axes if axis.images]
+        assert [axis.get_title() for axis in maps] == names
+        assert all(len(axis.patches) == 1 for axis in maps)
+        assert [axis.images[0].colorbar.ax.get_ylabel() for axis in maps] == ["V/m", "A/m", "V/m", "rad"]
+        assert destination.stat().st_size > 0
+    finally:
+        plt.close(figure)

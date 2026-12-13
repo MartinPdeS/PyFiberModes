@@ -6,7 +6,7 @@ from copy import deepcopy
 from secrets import randbits
 import numpy as np
 from PyFiberModes import _solver
-from PyFiberModes.units import MODAL_UNITS, Quantity, scalar, quantity
+from PyFiberModes.units import MODAL_UNITS, Quantity, in_units, ureg
 from PyFiberModes.exceptions import ConvergenceError
 
 
@@ -62,7 +62,7 @@ class DesignParameter:
         """
 
         for bound in bounds:
-            scalar(bound, "meter", "bounds")
+            in_units(value=bound, unit="meter", name="bounds", shape=(), finite=False)
         return cls(name=f"layer_{layer}_radius", bounds=bounds, setter=_LayerVariable(layer=layer, radius=True))
 
     @classmethod
@@ -82,7 +82,7 @@ class DesignParameter:
             Refractive-index design variable.
         """
         for bound in bounds:
-            scalar(bound, "dimensionless", "bounds")
+            in_units(value=bound, unit="dimensionless", name="bounds", shape=(), finite=False)
         return cls(
             name=f"layer_{layer}_index",
             bounds=bounds,
@@ -270,7 +270,7 @@ def optimize_fiber(
                 axis = radii if variable.radius else indices
                 if variable.radius and variable.layer in (-1, len(radii) - 1):
                     raise ValueError("the exterior has no finite outer interface")
-                axis[variable.layer] = scalar(quantity(float(value), parameter.bounds[0].units), unit, "value")
+                axis[variable.layer] = ureg.Quantity(float(value), parameter.bounds[0].units).m_as(unit)
             updated = _solver.FiberGeometry(geometry.wavelength)
             for name, radius, index in zip(geometry.names, radii, indices):
                 updated.append(name, radius, index)
@@ -279,7 +279,7 @@ def optimize_fiber(
         for parameter, value in zip(parameters, values):
             parameter.setter(
                 candidate,
-                quantity(float(value), parameter.bounds[0].units)
+                ureg.Quantity(float(value), parameter.bounds[0].units)
                 if isinstance(parameter.bounds[0], Quantity)
                 else float(value),
             )
@@ -296,7 +296,10 @@ def optimize_fiber(
         return value if np.isfinite(value) else np.inf
 
     bounds = [
-        tuple(scalar(bound, parameter.bounds[0].units, "bounds") for bound in parameter.bounds)
+        tuple(
+            in_units(value=bound, unit=parameter.bounds[0].units, name="bounds", shape=(), finite=False).magnitude
+            for bound in parameter.bounds
+        )
         if isinstance(parameter.bounds[0], Quantity)
         else parameter.bounds
         for parameter in parameters
@@ -316,7 +319,7 @@ def optimize_fiber(
     return DesignResult(
         fiber=best,
         parameters={
-            parameter.name: quantity(float(value), parameter.bounds[0].units)
+            parameter.name: ureg.Quantity(float(value), parameter.bounds[0].units)
             if isinstance(parameter.bounds[0], Quantity)
             else float(value)
             for parameter, value in zip(parameters, coordinates)
@@ -350,9 +353,8 @@ class ModalTarget:
     def __post_init__(self):
         """Check target dimensions against the public modal API."""
         unit = MODAL_UNITS[self.metric]
-        scale = scalar(self.tolerance, unit, "tolerance")
-        if not (np.isfinite(scale) and scale > 0 and np.isfinite(scalar(self.value, unit, "value"))):
-            raise ValueError("expected finite target and positive tolerance")
+        in_units(value=self.tolerance, unit=unit, name="tolerance", shape=(), positive=True)
+        in_units(value=self.value, unit=unit, name="value", shape=())
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -374,11 +376,12 @@ class _ModalObjective:
             if variable.layer < 0:
                 return None
             unit = "meter" if variable.radius else "dimensionless"
-            lower, upper = [scalar(bound, unit, "bounds") for bound in parameter.bounds]
+            lower, upper = (bound.m_as(unit) for bound in parameter.bounds)
             variables.append((variable.layer, variable.radius, lower, upper))
         targets = [
-            (t.mode, t.metric, scalar(t.value, MODAL_UNITS[t.metric], "value"),
-             scalar(t.tolerance, MODAL_UNITS[t.metric], "tolerance")) for t in self.targets
+            (target.mode, target.metric, target.value.m_as(MODAL_UNITS[target.metric]),
+             target.tolerance.m_as(MODAL_UNITS[target.metric]))
+            for target in self.targets
         ]
         settings = model.analysis.settings
         return _solver.ModalLoss(

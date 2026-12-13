@@ -262,3 +262,28 @@ def test_field_integrals_reject_mismatched_physical_grids(fiber):
         overlap(field_a=first, field_b=other)
     with pytest.raises(ValueError, match="spacing"):
         coupling_matrix(fields=[first, other])
+
+
+def test_field_requires_explicit_angles(fiber):
+    """Distinguish rotations from dimensionless numbers and reject nonfinite angles."""
+    field = fiber.get_mode_field(mode=LP01, n_point=31)
+    for angle in (0 * ureg.dimensionless, np.inf * ureg.radian, [0] * ureg.degree):
+        with pytest.raises(ValueError, match="theta"):
+            field.Ex(theta=angle)
+    np.testing.assert_allclose(
+        field.Ex(theta=90 * ureg.degree).magnitude,
+        field.Ex(theta=np.pi / 2 * ureg.radian).magnitude,
+    )
+
+
+def test_factory_radius_sentinel(fiber):
+    """Allow an infinite exterior while rejecting invalid sizes and indices."""
+    factory = FiberFactory(wavelength=fiber.wavelength)
+    for radius in (np.nan, -np.inf, 0):
+        with pytest.raises(ValueError, match="radius"):
+            factory.add_layer(name="core", radius=radius * ureg.um, index=1.45 * ureg.dimensionless)
+    with pytest.raises(ValueError, match="index"):
+        factory.add_layer(name="core", radius=4 * ureg.um, index=np.inf * ureg.dimensionless)
+    factory.add_layer(name="core", radius=4 * ureg.um, index=1.45 * ureg.dimensionless)
+    factory.add_layer(name="cladding", radius=np.inf * ureg.m, index=1.44 * ureg.dimensionless)
+    assert np.isinf(factory[0].last_layer.radius_out.magnitude)

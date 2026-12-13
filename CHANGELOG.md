@@ -6,6 +6,13 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Moved Cartesian and cylindrical coordinates into C++ while preserving
+  imports from `PyFiberModes.coordinates`.
+- Consolidated field plotting in `Field.plot()` and delegated quantity
+  validation to TypedUnit.
+- Split the native stack into 12 libraries with per-concept CMake targets
+  and pybind11 bindings.
+
 ## [1.1.0] - 2026-12-13
 
 - Breaking change. Public constructors, functions and methods take named

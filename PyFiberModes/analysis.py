@@ -7,7 +7,7 @@ import numpy as np
 from PyFiberModes import _solver
 from PyFiberModes.exceptions import ConvergenceError, ValidationError
 from PyFiberModes.mode import Mode
-from PyFiberModes.units import Length, MODAL_UNITS, Quantity, magnitude, positive_length, quantity
+from PyFiberModes.units import Length, MODAL_UNITS, Quantity, in_units, ureg
 
 
 _LENGTH_AXES = {"wavelength", "radius", "length"}
@@ -43,7 +43,7 @@ class ModeSweepResult:
     def __post_init__(self):
         """Validate physical axes even when constructing results directly."""
         if self.parameter_name in _LENGTH_AXES:
-            magnitude(self.parameters, "meter", "parameters")
+            in_units(value=self.parameters, unit="meter", name="parameters")
 
     def __getitem__(self, metric: str) -> np.ndarray:
         """Return the array associated with a metric name.
@@ -227,7 +227,7 @@ def sweep_modes(
         if isinstance(parameters, Quantity):
             parameter_unit = parameters.units
             if length_axis:
-                magnitude(parameters, "meter", "parameters")
+                in_units(value=parameters, unit="meter", name="parameters")
             parameters = np.asarray(parameters.magnitude, dtype=float)
         else:
             items = tuple(parameters)
@@ -235,10 +235,10 @@ def sweep_modes(
                 raise ValueError("parameters must be a non-empty one-dimensional sequence")
             parameter_unit = items[0].units if isinstance(items[0], Quantity) else "meter"
             parameters = np.asarray(
-                [magnitude(item, parameter_unit, "parameters") for item in items], dtype=float
+                [in_units(value=item, unit=parameter_unit, name="parameters").magnitude for item in items], dtype=float
             )
             if length_axis:
-                quantity(parameters, parameter_unit).to("meter")
+                ureg.Quantity(parameters, parameter_unit).to("meter")
     else:
         parameters = np.asarray(tuple(parameters), dtype=float)
     if parameters.ndim != 1 or not len(parameters):
@@ -250,7 +250,7 @@ def sweep_modes(
         if unit_aware and GRID_METRICS.issuperset(metrics):
             requested = tuple(modes) if modes is not None else candidate_modes(families=families, max_nu=max_nu, max_m=max_m)
             if requested:
-                coordinates = quantity(parameters, parameter_unit)
+                coordinates = ureg.Quantity(parameters, parameter_unit)
                 data = _sweep(
                     fiber=fiber, wavelengths=coordinates,
                     modes=requested, metrics=metrics, workers=workers,
@@ -262,7 +262,7 @@ def sweep_modes(
                     selected = np.flatnonzero(guided.any(axis=0))
                     selected = selected[np.argsort(guided[:, selected].argmax(axis=0), kind="stable")]
                 values = {
-                    metric: quantity(data[metric][0][:, selected], MODAL_UNITS[metric]) for metric in metrics
+                    metric: ureg.Quantity(data[metric][0][:, selected], MODAL_UNITS[metric]) for metric in metrics
                 }
                 return ModeSweepResult(parameter_name=parameter_name, parameters=coordinates, modes=tuple(requested[i] for i in selected),
                                        values=values, status=data["status"][0][:, selected])
@@ -273,7 +273,7 @@ def sweep_modes(
 
     parameter_fibers = tuple(deepcopy(fiber) for _ in parameters)
     for parameter_fiber, parameter in zip(parameter_fibers, parameters, strict=True):
-        setter(parameter_fiber, quantity(parameter, parameter_unit) if parameter_unit is not None else parameter)
+        setter(parameter_fiber, ureg.Quantity(parameter, parameter_unit) if parameter_unit is not None else parameter)
 
     if modes is None:
         discovered = []
@@ -306,9 +306,9 @@ def sweep_modes(
                     if status[i,j] == "converged":
                         status[i,j] = "metric_failed"
     if parameter_unit is not None:
-        parameters = quantity(parameters, parameter_unit)
+        parameters = ureg.Quantity(parameters, parameter_unit)
     if unit_aware:
-        values = {metric: quantity(array, MODAL_UNITS[metric]) for metric, array in values.items()}
+        values = {metric: ureg.Quantity(array, MODAL_UNITS[metric]) for metric, array in values.items()}
     return ModeSweepResult(parameter_name=parameter_name, parameters=parameters, modes=modes, values=values, status=status)
 
 
@@ -359,15 +359,15 @@ def _sweep(
     """
     if not 0 < relative_step < 0.25:
         raise ValueError("relative_step must be between zero and 0.25")
-    wavelengths = np.asarray(magnitude(wavelengths, "meter", "wavelengths"), dtype=float)
-    if wavelengths.ndim != 1 or not wavelengths.size or not np.all(np.isfinite(wavelengths) & (wavelengths > 0)):
+    wavelengths = np.asarray(in_units(value=wavelengths, unit="meter", name="wavelengths", positive=True).magnitude, dtype=float)
+    if wavelengths.ndim != 1 or not wavelengths.size:
         raise ValueError("wavelengths must be a nonempty vector of positive finite lengths")
     snapshots = []
     if callable(fiber):
         offsets = (-4, -2, -1, 0, 1, 2, 4) if spectral else (0,)
         for wavelength in wavelengths:
             for offset in offsets:
-                wave = quantity(wavelength * (1 + offset * relative_step / 2), "meter")
+                wave = ureg.Quantity(wavelength * (1 + offset * relative_step / 2), "meter")
                 candidate = fiber(wave)
                 snapshots.append(candidate._snapshot(wavelength=wave))
     else:
@@ -379,7 +379,7 @@ def _sweep(
         metrics=metrics, tolerance=settings.tolerance, spacing=settings.effective_index_step,
         budget=settings.max_iterations, workers=workers, spectral=spectral, relative_step=relative_step,
         tracking=tracking, radial=radial, side=side, degeneracy=degeneracy,
-        limit=0. if limit is None else positive_length(value=limit, name="limit"),
+        limit=0. if limit is None else in_units(value=limit, unit="meter", name="limit", shape=(), positive=True).magnitude,
     )
     indices = data["effective_index"]
     status = np.asarray(data["status"], dtype="U32").reshape(indices.shape)

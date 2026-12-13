@@ -8,18 +8,7 @@ from PyFiberModes.models import SolverSettings
 from PyFiberModes.exceptions import ValidationError, ConvergenceError, UnsupportedGeometryError
 from PyFiberModes.solver.results import SolverResult
 from PyFiberModes.materials import DEFAULT_MATERIALS, MaterialRegistry
-from PyFiberModes.units import (
-    Length,
-    RefractiveIndex,
-    Quantity,
-    MODAL_UNITS,
-    epsilon_0,
-    mu_0,
-    magnitude,
-    positive_length,
-    quantity,
-    scalar,
-)
+from PyFiberModes.units import Length, RefractiveIndex, Quantity, MODAL_UNITS, epsilon_0, mu_0, in_units, ureg
 
 
 class Layer:
@@ -46,40 +35,36 @@ class Layer:
     @property
     def radius_in(self) -> Length:
         """Inner radius as a length quantity."""
-        return quantity(self._layer.radius_in, "meter")
+        return ureg.Quantity(self._layer.radius_in, "meter")
 
     @radius_in.setter
     def radius_in(self, value: Length):
         """Update the inner radius in meters."""
-        radius = scalar(value, "meter", "radius_in")
-        if not math.isfinite(radius) or radius < 0:
-            raise ValueError("radius_in must be non-negative and finite")
+        radius = in_units(value=value, unit="meter", name="radius_in", shape=(), nonnegative=True).magnitude
         self._layer.radius_in = radius
 
     @property
     def radius_out(self) -> Length:
         """Outer radius as a length quantity."""
-        return quantity(self._layer.radius_out, "meter")
+        return ureg.Quantity(self._layer.radius_out, "meter")
 
     @radius_out.setter
     def radius_out(self, value: Length):
         """Update the outer radius in meters."""
-        radius = scalar(value, "meter", "radius_out")
-        if math.isnan(radius) or radius <= 0:
+        radius = in_units(value=value, unit="meter", name="radius_out", shape=(), positive=True, finite=False).magnitude
+        if math.isnan(radius):
             raise ValueError("radius_out must be positive")
         self._layer.radius_out = radius
 
     @property
     def refractive_index(self) -> RefractiveIndex:
         """Dimensionless refractive index."""
-        return quantity(self._layer.refractive_index, "dimensionless")
+        return ureg.Quantity(self._layer.refractive_index, "dimensionless")
 
     @refractive_index.setter
     def refractive_index(self, value: RefractiveIndex):
         """Update the refractive index."""
-        index = scalar(value, "dimensionless", "refractive_index")
-        if not np.isfinite(index) or index <= 0:
-            raise ValueError("refractive index must be positive and finite")
+        index = in_units(value=value, unit="dimensionless", name="refractive_index", shape=(), positive=True).magnitude
         self._layer.refractive_index = index
 
     @property
@@ -109,7 +94,8 @@ class Fiber:
 
     def __init__(self, *, wavelength: Length):
         """Validate wavelength and initialize an empty numerical fiber."""
-        self._geometry = _solver.FiberGeometry(positive_length(value=wavelength, name="wavelength"))
+        wave = in_units(value=wavelength, unit="meter", name="wavelength", shape=(), positive=True)
+        self._geometry = _solver.FiberGeometry(wave.magnitude)
         self._settings = SolverSettings()
 
     def __deepcopy__(self, memo):
@@ -125,7 +111,9 @@ class Fiber:
 
     def _snapshot(self, *, wavelength: Length | None = None):
         """Copy the SI geometry before a GIL-free calculation."""
-        wave = self._geometry.wavelength if wavelength is None else positive_length(value=wavelength, name="wavelength")
+        wave = self._geometry.wavelength
+        if wavelength is not None:
+            wave = in_units(value=wavelength, unit="meter", name="wavelength", shape=(), positive=True).magnitude
         return self._geometry.snapshot(wave, math.sqrt(epsilon_0 / mu_0))
 
     @property
@@ -146,7 +134,7 @@ class Fiber:
     @property
     def wavelength(self) -> Length:
         """Vacuum wavelength in meters."""
-        return quantity(self._geometry.wavelength, "meter")
+        return ureg.Quantity(self._geometry.wavelength, "meter")
 
     @wavelength.setter
     def wavelength(self, value: Length):
@@ -155,19 +143,17 @@ class Fiber:
 
     def update_wavelength(self, *, wavelength: Length) -> None:
         """Validate and update the wavelength, clearing numerical caches."""
-        value = scalar(wavelength, "meter", "wavelength")
-        if not np.isfinite(value) or value <= 0:
-            raise ValueError("wavelength must be positive and finite")
+        value = in_units(value=wavelength, unit="meter", name="wavelength", shape=(), positive=True).magnitude
         self._geometry.wavelength = value
 
     def add_layer(self, *, name: str, radius: Length, index: RefractiveIndex) -> None:
         """Add a layer with a length radius and a dimensionless index quantity."""
-        radius_si = scalar(radius, "meter", "radius")
-        if np.isnan(radius_si) or radius_si <= 0:
+        radius_si = in_units(value=radius, unit="meter", name="radius", shape=(), positive=True, finite=False).magnitude
+        if np.isnan(radius_si):
             raise ValueError(
                 "radius must be positive; use infinity * ureg.meter for the outer layer"
             )
-        index_si = scalar(index, "dimensionless", "index")
+        index_si = in_units(value=index, unit="dimensionless", name="index", shape=(), positive=True).magnitude
         try:
             self._geometry.append(name, radius_si, index_si)
         except ValueError as error:
@@ -226,41 +212,41 @@ class Fiber:
     @property
     def layer_radius(self):
         """Layer radii as a length array."""
-        return quantity(self._geometry.boundaries, "meter")
+        return ureg.Quantity(self._geometry.boundaries, "meter")
 
     @property
     def index_list(self):
         """Layer refractive indices as a dimensionless array."""
-        return quantity(self._geometry.indices, "dimensionless")
+        return ureg.Quantity(self._geometry.indices, "dimensionless")
 
     @property
     def radius(self) -> Length:
         """Largest finite interface radius."""
-        return quantity(self._geometry.radius, "meter")
+        return ureg.Quantity(self._geometry.radius, "meter")
 
     @property
     def maximum_index(self) -> RefractiveIndex:
         """Largest material refractive index."""
-        return quantity(self._geometry.maximum_index, "dimensionless")
+        return ureg.Quantity(self._geometry.maximum_index, "dimensionless")
 
     @property
     def minimum_index(self) -> RefractiveIndex:
         """Smallest material refractive index."""
-        return quantity(self._geometry.minimum_index, "dimensionless")
+        return ureg.Quantity(self._geometry.minimum_index, "dimensionless")
 
     @property
     def V_number(self):
         """Dimensionless normalized frequency."""
-        return quantity(self._geometry.V_number, "dimensionless")
+        return ureg.Quantity(self._geometry.V_number, "dimensionless")
 
     @property
     def M_number(self):
         """Dimensionless approximate guided-mode count."""
-        return quantity(self._geometry.M_number, "dimensionless")
+        return ureg.Quantity(self._geometry.M_number, "dimensionless")
 
     def get_NA(self):
         """Return the dimensionless numerical aperture."""
-        return quantity(self._geometry.aperture, "dimensionless")
+        return ureg.Quantity(self._geometry.aperture, "dimensionless")
 
     def scale(self, *, factor: float):
         """Return an independent fiber scaled by a dimensionless factor."""
@@ -277,7 +263,8 @@ class Fiber:
 
     def get_layer_at_radius(self, *, radius: Length):
         """Find the layer containing a length-valued radial position."""
-        return self[self._geometry.locate(scalar(radius, "meter", "radius"))]
+        position = in_units(value=radius, unit="meter", name="radius", shape=(), finite=False)
+        return self[self._geometry.locate(position.magnitude)]
 
     def get_index_at_radius(self, *, radius: Length):
         """Return the dimensionless refractive index at a radial position."""
@@ -285,8 +272,8 @@ class Fiber:
 
     def get_index_profile(self, *, radius: Length):
         """Evaluate a dimensionless index profile at length-valued positions."""
-        return quantity(
-            self._geometry.profile(magnitude(radius, "meter", "radius")), "dimensionless"
+        return ureg.Quantity(
+            self._geometry.profile(in_units(value=radius, unit="meter", name="radius", finite=False).magnitude), "dimensionless"
         )
 
     def solve(self, *, mode, backend="analytical", limit: Length | None = None, samples=1200):
@@ -310,7 +297,7 @@ class Fiber:
         """
         if backend == "analytical":
             if limit is not None:
-                positive_length(value=limit, name="limit")
+                in_units(value=limit, unit="meter", name="limit", shape=(), positive=True)
             return self.solve_effective_index(mode=mode)
         if backend != "radial":
             raise ValueError("unknown solver backend")
@@ -342,8 +329,8 @@ class Fiber:
         Quantity
             Propagation constant in inverse meters.
         """
-        beta = self._engine.beta_at(mode, scalar(omega, "radian / second", "omega"))
-        return quantity(beta, "1/meter")
+        beta = self._engine.beta_at(mode, in_units(value=omega, unit="radian / second", name="omega", shape=()).magnitude)
+        return ureg.Quantity(beta, "1/meter")
 
     def get_wavelength_from_V0(self, *, normalized_frequency):
         """Convert a dimensionless V-number to a vacuum wavelength.
@@ -361,13 +348,13 @@ class Fiber:
         value = float(normalized_frequency)
         if value < 0 or math.isnan(value):
             raise ValueError("V-number must be nonnegative")
-        return quantity(self._engine.from_v(value), "meter")
+        return ureg.Quantity(self._engine.from_v(value), "meter")
 
     def get_U_parameter(self, *, mode):
         """Return the dimensionless transverse core parameter for two layers."""
         if self.n_layer != 2:
             raise UnsupportedGeometryError("U-parameter calculations require exactly two layers")
-        return quantity(self._engine.u(mode), "dimensionless")
+        return ureg.Quantity(self._engine.u(mode), "dimensionless")
 
     def get_mode_field(self, *, mode, limit: Length = None, n_point: int = 101):
         """Sample a field on a grid with an optional length-valued half-width."""
@@ -382,13 +369,13 @@ class Fiber:
 
     def get_radial_field(self, *, mode, radius: Length):
         """Return electric (V/m) and magnetic (A/m) cylindrical components."""
-        return self.get_radial_fields(mode=mode, radius=quantity(scalar(radius, "meter", "radius"), "meter"))
+        return self.get_radial_fields(mode=mode, radius=in_units(value=radius, unit="meter", name="radius", shape=()))
 
     def get_radial_fields(self, *, mode, radius: Length):
         """Return electric and magnetic components over a length-valued array."""
         from PyFiberModes.field import radial_quantities
 
-        positions = np.asarray(magnitude(radius, "meter", "radius"), dtype=float)
+        positions = np.asarray(in_units(value=radius, unit="meter", name="radius").magnitude, dtype=float)
         try:
             fields = self._engine.fields(mode, positions.ravel())
         except RuntimeError as error:
@@ -419,7 +406,7 @@ class Fiber:
                 try:
                     value = getattr(self, "get_" + data_type.lower())(mode=mode)
                 except ConvergenceError:
-                    value = quantity(float("nan"), MODAL_UNITS[data_type.lower()])
+                    value = ureg.Quantity(float("nan"), MODAL_UNITS[data_type.lower()])
                 print(f"{mode}: {value}")
 
     def sweep(self, *, parameters=None, **kwargs):
@@ -472,7 +459,7 @@ def _result(*, root, mode=None):
         metadata["error_estimate"] = root.error
     message = root.status.replace("_", " ")
     return SolverResult(
-        value=quantity(root.value, "dimensionless") if root.status == "converged" else None,
+        value=ureg.Quantity(root.value, "dimensionless") if root.status == "converged" else None,
         converged=root.status == "converged", iterations=root.iterations,
         residual=root.residual if math.isfinite(root.residual) else None,
         bracket=(root.lower, root.upper) if math.isfinite(root.lower) else None,
@@ -494,7 +481,7 @@ def _modal_method(name, unit):
                 self.solve_effective_index(mode=mode)
             if name.startswith("group_") or name in ("dispersion", "S_parameter"):
                 raise ConvergenceError(f"{name.replace('_', '-')} derivative failed for {mode}")
-        return quantity(value, unit)
+        return ureg.Quantity(value, unit)
 
     method.__name__ = f"get_{name}"
     method.__qualname__ = f"Fiber.{method.__name__}"
@@ -529,10 +516,10 @@ def load_fiber(
     config = loader.load_fiber_as_dict(fiber_name=fiber_name, wavelength=wavelength, order="out-to-in", materials=materials)
     for layer in config["layers"].values():
         radius = layer.get("radius", 0)
-        fiber.add_layer(name=layer["name"], radius=quantity(radius if radius > 0 else math.inf, "meter"),
-                        index=quantity(layer["index"], "dimensionless"))
+        fiber.add_layer(name=layer["name"], radius=ureg.Quantity(radius if radius > 0 else math.inf, "meter"),
+                        index=ureg.Quantity(layer["index"], "dimensionless"))
     if add_air_layer:
-        fiber.add_layer(name="air", radius=quantity(math.inf, "meter"), index=quantity(1., "dimensionless"))
+        fiber.add_layer(name="air", radius=ureg.Quantity(math.inf, "meter"), index=ureg.Quantity(1., "dimensionless"))
     fiber.initialize_layers()
     return fiber
 
@@ -555,9 +542,8 @@ def get_fiber_from_delta_and_V0(*, delta, V0, wavelength: Length, cladding_index
         Fiber with the core index and radius determined by the inputs.
     """
     fiber = Fiber(wavelength=wavelength)
-    fiber._geometry.initialize_contrast(
-        delta=float(delta), v=float(V0), cladding_index=scalar(cladding_index, "dimensionless", "cladding_index")
-    )
+    index = in_units(value=cladding_index, unit="dimensionless", name="cladding_index", shape=(), positive=True)
+    fiber._geometry.initialize_contrast(delta=float(delta), v=float(V0), cladding_index=index.magnitude)
     return fiber
 
 

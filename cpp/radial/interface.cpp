@@ -1,4 +1,4 @@
-#include "operator.h"
+#include "radial.h"
 #include <pybind11/numpy.h>
 #include <pybind11/pybind11.h>
 #include <limits>

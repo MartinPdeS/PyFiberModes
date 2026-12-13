@@ -10,7 +10,13 @@ even though those modules are outside the stable public API.
 Unreleased
 ----------
 
-No additional changes.
+Use ``Field.plot()`` on a field instance. The standalone
+``PyFiberModes.plotting`` module has been removed. If you imported
+internal unit helpers directly, use ``TypedUnit.validate_quantity``
+for validation and ``quantity.to(unit).magnitude`` for conversion.
+
+Coordinate imports are unchanged. When working from source, rebuild the
+native extensions to load the compiled ``PyFiberModes.coordinates`` module.
 
 1.1.0
 -----

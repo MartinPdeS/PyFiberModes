@@ -4,7 +4,7 @@ import numpy as np
 from PyFiberModes import _solver
 from PyFiberModes.exceptions import UnsupportedGeometryError
 from PyFiberModes.solver.results import SolverResult
-from PyFiberModes.units import Length, magnitude, scalar, quantity
+from PyFiberModes.units import Length, in_units, ureg
 
 
 def solve_resonance(
@@ -48,15 +48,15 @@ def solve_resonance(
         Local root and normalized matching residual. The initial guess selects
         the branch. Thick evanescent shells can make transfer matrices singular.
     """
-    boundaries = np.asarray(magnitude(radii, "meter", "radii"), float)
-    transverse = np.asarray(magnitude(indices, "dimensionless", "indices"), complex)
-    axial = (
-        transverse
-        if axial_indices is None
-        else np.asarray(magnitude(axial_indices, "dimensionless", "axial_indices"), complex)
-    )
-    seed = complex(magnitude(guess, "dimensionless", "guess"))
-    wave = scalar(wavelength, "meter", "wavelength")
+    boundaries = np.asarray(in_units(value=radii, unit="meter", name="radii", positive=True).magnitude, float)
+    shape = (boundaries.size + 1,)
+    transverse = np.asarray(in_units(value=indices, unit="dimensionless", name="indices", shape=shape).magnitude, complex)
+    axial = transverse
+    if axial_indices is not None:
+        axial_values = in_units(value=axial_indices, unit="dimensionless", name="axial_indices", shape=shape)
+        axial = np.asarray(axial_values.magnitude, complex)
+    seed = complex(in_units(value=guess, unit="dimensionless", name="guess", shape=()).magnitude)
+    wave = in_units(value=wavelength, unit="meter", name="wavelength", shape=(), positive=True).magnitude
     if (
         family not in ("LP", "TE", "TM")
         or (family != "LP" and order != 0)
@@ -68,14 +68,9 @@ def solve_resonance(
     if (
         boundaries.ndim != 1
         or not boundaries.size
-        or transverse.shape != (boundaries.size + 1,)
-        or axial.shape != transverse.shape
         or not np.all(np.diff(boundaries) > 0)
-        or not np.all(boundaries > 0)
-        or wave <= 0
         or tolerance <= 0
-        or not np.isfinite([wave, tolerance, seed]).all()
-        or not all(np.isfinite(array).all() for array in (boundaries, transverse, axial))
+        or not np.isfinite(tolerance)
         or np.any(transverse.real <= 0)
         or np.any(axial.real <= 0)
     ):
@@ -85,7 +80,7 @@ def solve_resonance(
         family=family, order=order, decaying=exterior == "decaying", tolerance=tolerance,
     )
     return SolverResult(
-        value=quantity(value, "dimensionless") if valid else None,
+        value=ureg.Quantity(value, "dimensionless") if valid else None,
         converged=valid, residual=residual, iterations=iterations,
         message="converged" if valid else "complex matching failed to converge",
         metadata={"evaluations": evaluations},
@@ -115,13 +110,15 @@ def estimate_bend(*, fiber, bend_radius: Length, limit: Length, guess, samples=8
         only. Compare several widths, grids and absorbers against a straight
         control before interpreting loss. Box modes can be selected.
     """
+    radius = in_units(value=bend_radius, unit="meter", name="bend_radius", shape=(), positive=True)
+    window = in_units(value=limit, unit="meter", name="limit", shape=(), positive=True)
+    seed = in_units(value=guess, unit="dimensionless", name="guess", shape=())
     value, residual, iterations, axis, field, attenuation = _solver.bend(
-        fiber._snapshot(), scalar(bend_radius, "meter", "bend_radius"),
-        scalar(limit, "meter", "limit"), scalar(guess, "dimensionless", "guess"), samples, absorption,
+        fiber._snapshot(), radius.magnitude, window.magnitude, seed.magnitude, samples, absorption,
     )
     return SolverResult(
-        value=quantity(value, "dimensionless"), converged=True, residual=residual, iterations=iterations,
-        metadata={"attenuation": quantity(attenuation, "1/meter"), "field": field, "axis": quantity(axis, "meter")},
+        value=ureg.Quantity(value, "dimensionless"), converged=True, residual=residual, iterations=iterations,
+        metadata={"attenuation": ureg.Quantity(attenuation, "1/meter"), "field": field, "axis": ureg.Quantity(axis, "meter")},
     )
 
 
@@ -147,7 +144,7 @@ def radiation_field(*, fiber, effective_index, radius: Length, order=0):
     """
     if fiber.n_layer != 2:
         raise UnsupportedGeometryError("radiation states require two layers")
-    index = scalar(effective_index, "dimensionless", "effective_index")
-    positions = np.asarray(magnitude(radius, "meter", "radius"), dtype=float)
+    index = in_units(value=effective_index, unit="dimensionless", name="effective_index", shape=()).magnitude
+    positions = np.asarray(in_units(value=radius, unit="meter", name="radius").magnitude, dtype=float)
     field, reflected = _solver.radiation(fiber._snapshot(), index, order, positions.ravel())
-    return quantity(field.reshape(positions.shape), "dimensionless"), quantity(reflected, "dimensionless")
+    return ureg.Quantity(field.reshape(positions.shape), "dimensionless"), ureg.Quantity(reflected, "dimensionless")

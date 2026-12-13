@@ -5,7 +5,7 @@ from typing import Any, TypeAlias
 
 import numpy as np
 import yaml
-from PyFiberModes.units import Length, positive_length, scalar
+from PyFiberModes.units import Length, in_units
 from PyFiberModes.materials import DEFAULT_MATERIALS, MaterialRegistry
 
 LayerData: TypeAlias = dict[str, Any]
@@ -74,9 +74,10 @@ def calculate_layer_index(
     float
         Computed refractive index for the layer.
     """
-    positive_length(value=wavelength, name="wavelength")
+    in_units(value=wavelength, unit="meter", name="wavelength", shape=(), positive=True)
     if 'material' in layer:
-        return scalar(materials.refractive_index(name=str(layer['material']), wavelength=wavelength), "dimensionless", "refractive_index")
+        index = materials.refractive_index(name=str(layer["material"]), wavelength=wavelength)
+        return index.m_as("dimensionless")
     elif 'NA' in layer and outer_layer:
         return np.sqrt(layer['NA']**2 + outer_layer['index']**2)
     index = layer.get('index')
@@ -106,7 +107,7 @@ def process_layers(
     dict
         Processed layers with computed indices.
     """
-    positive_length(value=wavelength, name="wavelength")
+    in_units(value=wavelength, unit="meter", name="wavelength", shape=(), positive=True)
     processed_layers = {}
     outer_layer = None
 
@@ -183,7 +184,7 @@ def load_fiber_as_dict(
     dict
         Dictionary with processed fiber layers.
     """
-    positive_length(value=wavelength, name="wavelength")
+    in_units(value=wavelength, unit="meter", name="wavelength", shape=(), positive=True)
     file_path = get_fiber_file_path(fiber_name=fiber_name)
 
     if not file_path.exists():

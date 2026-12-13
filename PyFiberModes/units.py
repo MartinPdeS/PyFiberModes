@@ -1,82 +1,52 @@
-"""Shared TypedUnit registry and conversions at the numerical SI boundary."""
+"""TypedUnit registry, SI conversions and modal output units."""
 
-import numpy as np
-from pint import Quantity
+from pint import DimensionalityError
 from TypedUnit import (
-    Angle,
-    Area,
-    Dimensionless,
-    Frequency,
-    Length,
-    RefractiveIndex,
-    Time,
-    Velocity,
-    ureg,
+    Angle, Area, Dimensionless, Frequency, Length, Quantity, RefractiveIndex,
+    Time, Velocity, ureg, validate_quantity,
 )
-
-# SI speed of light (m/s, exact) and CODATA 2022 vacuum constants
-# (F/m and H/m). Keep the field and solver normalizations identical.
-c = 299792458.0
-epsilon_0 = 8.8541878188e-12
-mu_0 = 1.25663706127e-6
+from PyFiberModes.exceptions import ValidationError
 
 __all__ = [
-    "ureg",
-    "Quantity",
-    "Angle",
-    "Area",
-    "Dimensionless",
-    "Frequency",
-    "Length",
-    "RefractiveIndex",
-    "Time",
-    "Velocity",
+    "Angle", "Area", "Dimensionless", "Frequency", "Length", "Quantity",
+    "RefractiveIndex", "Time", "Velocity", "ureg",
 ]
 
-
-def magnitude(value, unit, name):
-    """Require a Pint quantity and return its magnitude in the requested unit.
-
-    Dimensional checks use TypedUnit's shared registry. Bare numerical values
-    are deliberately rejected, including zero and infinity.
-    """
-    if not isinstance(value, Quantity):
-        raise TypeError(f"{name} must be a pint Quantity with units compatible with {unit}")
-    return value.to(unit).magnitude
+# The native solvers use SI magnitudes for the vacuum constants.
+c = ureg.Quantity(1, "speed_of_light").m_as("m/s")
+epsilon_0 = ureg.Quantity(1, "vacuum_permittivity").m_as("F/m")
+mu_0 = ureg.Quantity(1, "vacuum_permeability").m_as("H/m")
 
 
-def quantity(value, unit):
-    """Create a quantity in the same registry used by PyMieSim."""
-    return ureg.Quantity(value, unit)
-
-
-def scalar(value, unit, name):
-    """Convert a scalar quantity, rejecting array-valued scalar parameters."""
-    result = magnitude(value, unit, name)
-    if np.ndim(result):
-        raise ValueError(f"{name} must be scalar")
-    return float(result)
-
-
-def positive_length(*, value: Length, name: str) -> float:
-    """Validate a scalar length and return its positive finite value in meters.
+def in_units(*, value: Quantity, unit: str, name: str, **constraints) -> Quantity:
+    """Validate with TypedUnit and convert to the requested numerical units.
 
     Parameters
     ----------
-    value : Length
-        Physical length with explicit units.
+    value : Quantity
+        Input quantity, preserved without mutation.
+    unit : str or Unit
+        Target unit for the calculation.
     name : str
         Parameter name used in validation errors.
+    **constraints
+        Shape, sign and finiteness checks passed to TypedUnit.
 
     Returns
     -------
-    float
-        Length in meters.
+    Quantity
+        Converted quantity with the original shape.
     """
-    meters = scalar(value, "meter", name)
-    if not np.isfinite(meters) or meters <= 0:
-        raise ValueError(f"{name} must be positive and finite")
-    return meters
+    try:
+        validate_quantity(value, unit=unit, name=name, **constraints)
+    except ValueError as error:
+        # Preserve the documented exceptions for bare and incompatible inputs.
+        if not isinstance(value, Quantity):
+            raise TypeError(str(error)) from error
+        if isinstance(error.__cause__, DimensionalityError):
+            raise error.__cause__ from None
+        raise ValidationError(str(error)) from error
+    return value.to(unit)
 
 
 MODAL_UNITS = {

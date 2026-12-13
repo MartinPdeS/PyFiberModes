@@ -5,6 +5,7 @@
 #include "optimization.h"
 #include "spectrum.h"
 #include "fields.h"
+#include "coordinates.h"
 #include <iostream>
 
 int main() {
@@ -75,5 +76,12 @@ int main() {
     std::array<double,25> axis{};
     const auto result=resonance::bend(owner->fiber,.01,20e-6,seed,25,.02,axis.data());
     if (!(result.residual<1e-12) || result.field.size()!=625) return 14;
+    std::array<double, 9> x_axis{}, y_axis{}, z_axis{};
+    coordinates::square_grid(1, 2, -3, 3, x_axis.data(), y_axis.data(), z_axis.data());
+    if (x_axis[0] != 1 || x_axis[3] != 2 || y_axis[1] != -3 || z_axis[8] != 0) return 15;
+    if (coordinates::spacing(x_axis) != 1 || coordinates::mean(y_axis) != -3) return 16;
+    const auto [rho, phi] = coordinates::polar(-3, 4);
+    const auto [rx, ry] = coordinates::rectangular(rho, phi);
+    if (rho != 5 || std::abs(rx+3) > 1e-14 || std::abs(ry-4) > 1e-14) return 17;
     return 0;
 }

@@ -5,7 +5,7 @@ from typing import Sequence
 import numpy as np
 from PyFiberModes import _solver
 from PyFiberModes.field import Field
-from PyFiberModes.units import Length, magnitude, quantity, scalar
+from PyFiberModes.units import Length, in_units, ureg
 
 
 def _sampled_vectors(*, fields):
@@ -47,7 +47,7 @@ def overlap(*, field_a, field_b, normalized: bool = True) -> complex:
     """
     if isinstance(field_a, Field) and isinstance(field_b, Field):
         value = field_a._grid().overlap(field_b._grid(), normalized)
-        return quantity(value, "dimensionless" if normalized else "volt ** 2")
+        return ureg.Quantity(value, "dimensionless" if normalized else "volt ** 2")
     vectors = _sampled_vectors(fields=(field_a, field_b))
     value = _solver.products(left=vectors[:1], right=vectors[1:], normalized=normalized)[0, 0]
     if normalized:
@@ -84,7 +84,7 @@ def coupling_matrix(*, fields: Sequence, perturbation=None) -> np.ndarray:
         weights = np.broadcast_to(weight, shape)
     if native_fields:
         values = _solver.gram(fields=[field._grid() for field in fields], weights=weights, coupling=True)
-        return quantity(values, unit)
+        return ureg.Quantity(values, unit)
     vectors = _sampled_vectors(fields=fields)
     products = _solver.products(left=vectors, right=vectors, weights=weights, normalized=True)
     upper = np.triu(products, 1)
@@ -108,7 +108,7 @@ class PropagationResult:
 
     def __post_init__(self):
         """Require physical longitudinal positions on the output grid."""
-        magnitude(self.z, "meter", "z")
+        in_units(value=self.z, unit="meter", name="z")
 
     @property
     def power_drift(self):
@@ -155,24 +155,21 @@ class CoupledModeSystem:
             Square inverse-length matrix, or a function mapping a length
             quantity to such a matrix. Mode order must match ``betas``.
         """
-        constants = np.asarray(magnitude(betas, "1 / meter", "betas"))
-        if constants.ndim != 1 or not constants.size or not np.all(np.isfinite(constants)):
+        constants = np.asarray(in_units(value=betas, unit="1 / meter", name="betas").magnitude)
+        if constants.ndim != 1 or not constants.size:
             raise ValueError("betas must be a non-empty vector of finite propagation constants")
         if np.any(np.imag(constants)):
             raise ValueError("betas must be real")
-        self.betas = quantity(np.asarray(constants.real, dtype=float), "1 / meter")
-        self.coupling = coupling if callable(coupling) else quantity(
+        self.betas = ureg.Quantity(np.asarray(constants.real, dtype=float), "1 / meter")
+        self.coupling = coupling if callable(coupling) else ureg.Quantity(
             self._coupling_matrix(value=coupling), "1 / meter"
         )
 
     def _coupling_matrix(self, *, value):
         """Return a finite square coupling matrix in inverse meters."""
-        matrix = np.asarray(magnitude(value, "1 / meter", "coupling"), dtype=complex)
-        if matrix.shape != (self.betas.size, self.betas.size):
-            raise ValueError("coupling must have shape (n_modes, n_modes)")
-        if not np.all(np.isfinite(matrix)):
-            raise ValueError("coupling must contain only finite values")
-        return matrix
+        shape = (self.betas.size, self.betas.size)
+        matrix = in_units(value=value, unit="1 / meter", name="coupling", shape=shape)
+        return np.asarray(matrix.magnitude, dtype=complex)
 
     def propagate(self, *, initial, z: Length, **solve_options) -> PropagationResult:
         """Propagate initial modal amplitudes over longitudinal positions.
@@ -200,11 +197,11 @@ class CoupledModeSystem:
         RuntimeError
             If numerical integration fails.
         """
-        positions = np.asarray(magnitude(z, "meter", "z"))
+        positions = np.asarray(in_units(value=z, unit="meter", name="z").magnitude)
         if np.any(np.imag(positions)):
             raise ValueError("z positions must be real")
         z = np.asarray(positions.real, dtype=float)
-        if z.ndim != 1 or z.size < 2 or not np.all(np.isfinite(z)):
+        if z.ndim != 1 or z.size < 2:
             raise ValueError("z must be a vector of at least two finite positions")
         if not (np.all(z[1:] > z[:-1]) or np.all(z[1:] < z[:-1])):
             raise ValueError("z positions must be strictly monotonic")
@@ -216,14 +213,16 @@ class CoupledModeSystem:
             raise ValueError("initial amplitudes must be finite")
         for name in ("first_step", "max_step"):
             if name in solve_options and not (name == "first_step" and solve_options[name] is None):
-                step = scalar(solve_options[name], "meter", name)
-                if not step > 0 or (name == "first_step" and not np.isfinite(step)):
+                step = in_units(
+                    value=solve_options[name], unit="meter", name=name, shape=(), positive=True, finite=name != "max_step"
+                ).magnitude
+                if np.isnan(step):
                     raise ValueError(f"{name} must be a positive length")
                 solve_options[name] = step
 
         def coupling_at(position):
             """Sample a user coupling matrix at a position in meters."""
-            local = self.coupling(quantity(position, "meter"))
+            local = self.coupling(ureg.Quantity(position, "meter"))
             return self._coupling_matrix(value=local).ravel()
 
         native_options = {"method", "rtol", "atol", "first_step", "max_step"}
@@ -238,7 +237,7 @@ class CoupledModeSystem:
                 constant=[] if varying else self.coupling.magnitude.ravel(),
                 varying=coupling_at if varying else None, **solve_options,
             )
-            return PropagationResult(z=quantity(z, "meter"), amplitudes=quantity(amplitudes, "dimensionless"))
+            return PropagationResult(z=ureg.Quantity(z, "meter"), amplitudes=ureg.Quantity(amplitudes, "dimensionless"))
 
         try:
             from scipy.integrate import solve_ivp
@@ -253,7 +252,7 @@ class CoupledModeSystem:
 
         def derivative(position, amplitudes):
             """Integrate only relative phases in the moving reference frame."""
-            local = (self._coupling_matrix(value=self.coupling(quantity(position, "meter")))
+            local = (self._coupling_matrix(value=self.coupling(ureg.Quantity(position, "meter")))
                      if callable(self.coupling) else self.coupling.magnitude)
             return -1j * (diagonal + local) @ amplitudes
 
@@ -269,7 +268,7 @@ class CoupledModeSystem:
         if not solution.success:
             raise RuntimeError(solution.message)
         return PropagationResult(
-            z=quantity(solution.t, "meter"), amplitudes=quantity(np.exp(-1j * carrier * (solution.t - z[0])[:, None]) * solution.y.T, "dimensionless")
+            z=ureg.Quantity(solution.t, "meter"), amplitudes=ureg.Quantity(np.exp(-1j * carrier * (solution.t - z[0])[:, None]) * solution.y.T, "dimensionless")
         )
 
 
@@ -290,7 +289,7 @@ def propagate_sections(*, systems, boundaries: Length, initial):
     PropagationResult
         Amplitudes at each interface, retaining absolute phase.
     """
-    positions = np.asarray(magnitude(boundaries, "meter", "boundaries"))
+    positions = np.asarray(in_units(value=boundaries, unit="meter", name="boundaries").magnitude)
     if (positions.ndim != 1 or not len(systems) or positions.size != len(systems)+1
             or not (np.all(np.diff(positions)>0) or np.all(np.diff(positions)<0))):
         raise ValueError("supply one monotonic interval per system")
@@ -298,4 +297,4 @@ def propagate_sections(*, systems, boundaries: Length, initial):
     for index, system in enumerate(systems):
         result = system.propagate(initial=amplitudes[-1], z=boundaries[index:index+2])
         amplitudes.append(result.amplitudes.magnitude[-1])
-    return PropagationResult(z=boundaries, amplitudes=quantity(np.stack(amplitudes), "dimensionless"))
+    return PropagationResult(z=boundaries, amplitudes=ureg.Quantity(np.stack(amplitudes), "dimensionless"))

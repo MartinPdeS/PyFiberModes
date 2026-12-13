@@ -4,7 +4,7 @@ from itertools import product
 from dataclasses import dataclass
 import numpy as np
 from PyFiberModes.fiber import Fiber
-from PyFiberModes.units import Length, RefractiveIndex, magnitude, positive_length, quantity
+from PyFiberModes.units import Length, RefractiveIndex, in_units
 
 
 @dataclass(kw_only=True)
@@ -28,8 +28,11 @@ class ProxyLayer:
     def __post_init__(self):
         """Normalize scalar layer parameters into one-dimensional arrays."""
         self.name = [self.name]
-        self.radius = quantity(np.atleast_1d(magnitude(self.radius, "meter", "radius")), "meter")
-        self.index = quantity(np.atleast_1d(magnitude(self.index, "dimensionless", "index")), "dimensionless")
+        radius = in_units(value=self.radius, unit="meter", name="radius", positive=True, finite=False)
+        if np.isnan(radius.magnitude).any():
+            raise ValueError("radius cannot be NaN")
+        self.radius = np.atleast_1d(radius)
+        self.index = np.atleast_1d(in_units(value=self.index, unit="dimensionless", name="index", positive=True))
 
     def get_generator(self):
         """
@@ -79,7 +82,7 @@ class FiberFactory:
     @wavelength.setter
     def wavelength(self, value: Length):
         """Validate new wavelengths before replacing the current value."""
-        self._wavelength = quantity(positive_length(value=value, name="wavelength"), "meter")
+        self._wavelength = in_units(value=value, unit="meter", name="wavelength", shape=(), positive=True)
 
     def add_layer(self, *, index: RefractiveIndex, name: str, radius: Length):
         """
