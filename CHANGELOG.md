@@ -6,6 +6,8 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- The README and documentation now share the same light and dark SVG logos.
+
 ## [1.1.4] - 2026-12-14
 
 - Introduced a new PyFiberModes logo, dark theme variant and favicon.
