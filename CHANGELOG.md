@@ -6,6 +6,8 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-12-14
+
 - Introduced a new PyFiberModes logo, dark theme variant and favicon.
 - Added worked examples for Gaussian launch alignment and core radius
   tolerances, with illustrated navigation across 35 gallery examples.
@@ -241,7 +243,8 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Established the current tagged baseline for subsequent documented releases.
 
-[Unreleased]: https://github.com/MartinPdeS/PyFiberModes/compare/v1.1.3...HEAD
+[Unreleased]: https://github.com/MartinPdeS/PyFiberModes/compare/v1.1.4...HEAD
+[1.1.4]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.1.4
 [1.1.3]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.1.3
 [1.1.2]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.1.2
 [1.1.1]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.1.1
