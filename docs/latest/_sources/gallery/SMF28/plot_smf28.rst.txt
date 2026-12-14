@@ -18,62 +18,38 @@
 .. _sphx_glr_gallery_SMF28_plot_smf28.py:
 
 
-Modal dispersion VS core index
-==============================
+Audit the catalog model at three wavelengths
+============================================
 
-.. GENERATED FROM PYTHON SOURCE LINES 5-8
+What does the name SMF28 specify in this package? Check the core radius,
+numerical aperture and normalized frequency before using the profile in a
+link calculation. Count the guided LP labels at three wavelengths.
 
-.. code-block:: Python
-
-    from PyFiberModes.units import ureg
-
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 9-11
-
-Imports
-~~~~~~~
-
-.. GENERATED FROM PYTHON SOURCE LINES 11-14
+.. GENERATED FROM PYTHON SOURCE LINES 9-30
 
 .. code-block:: Python
 
-    from PyFiberModes import HE11, HE22, LP01, LP11, LP02, LP21, LP12, TE01, LP31, LP22, LP41
-    from PyFiberModes.fiber import load_fiber
 
+    import matplotlib.pyplot as plt
+    import numpy as np
+    from TypedUnit import ureg
+    from PyFiberModes import LP01, LP11, load_fiber
 
+    wavelengths = np.array([850, 1310, 1550]) * ureg.nm
+    frequencies = []
+    labels = []
+    for wavelength in wavelengths:
+        fiber = load_fiber(fiber_name="SMF28", wavelength=wavelength)
+        radius = fiber.first_layer.radius_out
+        aperture = fiber.get_NA()
+        frequency = (2 * np.pi * radius * aperture / wavelength).m_as("")
+        frequencies.append(frequency)
+        modes = fiber.find_modes(max_nu=3, max_m=2)
+        assert LP01 in modes
+        labels.append(", ".join(str(mode) for mode in modes))
+        print(f"{wavelength.magnitude} nm    a = {radius.m_as('um'):.2f} µm    "
+              f"NA = {aperture.magnitude:.3f}    V = {frequency:.3f}")
 
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 15-18
-
-Generating the fiber structures
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Here we create the different fiber design that we want to explore
-
-.. GENERATED FROM PYTHON SOURCE LINES 18-28
-
-.. code-block:: Python
-
-    smf28 = load_fiber(fiber_name='SMF28', wavelength=1310e-9 * ureg.meter)
-
-
-    smf28.print_data(
-        data_type_list=['mode_cutoff_wavelength', 'effective_index', 'dispersion'], 
-        mode_list=[HE11, LP01, TE01, LP11, LP02, LP21, LP12, HE22, LP31, LP22, LP41]
-    )
-
-
-    # -
 
 
 
@@ -82,50 +58,59 @@ Here we create the different fiber design that we want to explore
 
  .. code-block:: none
 
-    mode_cutoff_wavelength @ wavelength: 1.31e-06 meter
-    HE11: inf meter
-    LP01: inf meter
-    TE01: 1.4997130892840237e-06 meter
-    LP11: 1.4997130892840237e-06 meter
-    LP02: 9.412382876877647e-07 meter
-    LP21: 9.412382876877647e-07 meter
-    LP12: 6.533509661032751e-07 meter
-    HE22: 6.531503532628056e-07 meter
-    LP31: 7.022612167231346e-07 meter
-    LP22: 5.140765179109232e-07 meter
-    LP41: 5.652753684236718e-07 meter
-    effective_index @ wavelength: 1.31e-06 meter
-    HE11: 1.4509073523458274 dimensionless
-    LP01: 1.4509131222977205 dimensionless
-    TE01: 1.447470263696458 dimensionless
-    LP11: 1.447470263696458 dimensionless
-    LP02: nan dimensionless
-    LP21: nan dimensionless
-    LP12: nan dimensionless
-    HE22: nan dimensionless
-    LP31: nan dimensionless
-    LP22: nan dimensionless
-    LP41: nan dimensionless
-    dispersion @ wavelength: 1.31e-06 meter
-    HE11: -1.0325182535496997 picosecond / kilometer / nanometer
-    LP01: -1.0233209055592996 picosecond / kilometer / nanometer
-    TE01: -35.955829441867095 picosecond / kilometer / nanometer
-    LP11: -35.955829441867095 picosecond / kilometer / nanometer
-    LP02: nan picosecond / kilometer / nanometer
-    LP21: nan picosecond / kilometer / nanometer
-    LP12: nan picosecond / kilometer / nanometer
-    HE22: nan picosecond / kilometer / nanometer
-    LP31: nan picosecond / kilometer / nanometer
-    LP22: nan picosecond / kilometer / nanometer
-    LP41: nan picosecond / kilometer / nanometer
+    850 nm    a = 4.10 µm    NA = 0.140    V = 4.243
+    1310 nm    a = 4.10 µm    NA = 0.140    V = 2.753
+    1550 nm    a = 4.10 µm    NA = 0.140    V = 2.327
 
 
 
+
+.. GENERATED FROM PYTHON SOURCE LINES 31-34
+
+Compare each bar with the LP11 cutoff. In this scalar step-index
+model the fundamental LP01 survives below that threshold. LP labels
+group degenerate orientations and polarizations together.
+
+.. GENERATED FROM PYTHON SOURCE LINES 34-48
+
+.. code-block:: Python
+
+    threshold = fiber.get_mode_cutoff_v0(mode=LP11).magnitude
+    figure, axis = plt.subplots(figsize=(8.5, 3.8), layout="constrained")
+    rows = np.arange(len(wavelengths))
+    axis.barh(rows, frequencies, height=0.56, color=["#173968", "#166d94", "#008477"])
+    axis.axvline(threshold, ls="--", color="#df702d", lw=2, label=f"LP11 cutoff   V = {threshold:.3f}")
+    for row, frequency, names in zip(rows, frequencies, labels, strict=True):
+        axis.text(0.1, row, names, va="center", color="white", weight="bold")
+        axis.text(frequency + 0.15, row, f"{frequency:.2f}", va="center")
+    axis.set_yticks(rows, [f"{value} nm" for value in wavelengths.magnitude])
+    axis.set(xlabel="Normalized frequency V", xlim=(0, 5), ylim=(-0.6, 3))
+    axis.legend(frameon=False, loc="upper right")
+    axis.spines[["top", "right", "left"]].set_visible(False)
+    plt.show()
+
+
+
+
+.. image-sg:: /gallery/SMF28/images/sphx_glr_plot_smf28_001.png
+   :alt: plot smf28
+   :srcset: /gallery/SMF28/images/sphx_glr_plot_smf28_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 49-52
+
+The catalog represents a simplified circular profile. Its LP11 cutoff
+follows from these inputs. Check the actual index profile and specified
+cable cutoff before applying the prediction to a commercial link.
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.008 seconds)
+   **Total running time of the script:** (0 minutes 0.089 seconds)
 
 
 .. _sphx_glr_download_gallery_SMF28_plot_smf28.py:

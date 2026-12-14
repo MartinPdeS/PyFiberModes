@@ -5,8 +5,9 @@
 Fields and power
 ================
 
-Visualize vector components and derive power, confinement, and overlap from a
-shared field solution.
+Read the signed LP mode atlas, compare weak vector components, then
+rotate the polarization on a common scale. Use the resulting grids to
+estimate confinement and the sensitivity of a launch to misalignment.
 
 
 .. raw:: html
@@ -22,7 +23,7 @@ shared field solution.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Measure how the sampled electric-field energy accumulates away from the fiber axis.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare the physical core radius with the radius needed to collect 95% of the sampled squared electric field. Repeat at two window sizes with the same spatial step to check the influence of truncation.">
 
 .. only:: html
 
@@ -33,7 +34,24 @@ shared field solution.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Confinement by radius</div>
+      <div class="sphx-glr-thumbnail-title">How large a window contains 95% of the field?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A focused laser illuminates a fiber facet at 1310 nm. Choose a beam waist that maximizes LP01 coupling, then estimate the lateral displacement that costs 1 dB. Track the LP11 component as the spot moves off axis.">
+
+.. only:: html
+
+  .. image:: /gallery/fields/images/thumb/sphx_glr_plot_launch_alignment_thumb.png
+    :alt:
+
+  :doc:`/gallery/fields/plot_launch_alignment`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How accurately must a Gaussian beam be aligned?</div>
     </div>
 
 
@@ -56,7 +74,7 @@ shared field solution.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Rotate the fundamental vector mode without recomputing its shared radial solution.">
+    <div class="sphx-glr-thumbcontainer" tooltip="What would an x-polarized analyzer see as the transverse HE11 field rotates? Use the same amplitude scale for all three orientations. Rescaling each panel individually would make a weak residual look as bright as the original field.">
 
 .. only:: html
 
@@ -67,13 +85,13 @@ shared field solution.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Polarization rotation</div>
+      <div class="sphx-glr-thumbnail-title">Rotate the polarization and keep one color scale</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Evaluate several components together so they share one radial solver pass.">
+    <div class="sphx-glr-thumbcontainer" tooltip="How large is the longitudinal electric field compared with the main transverse component? Compute three components together, quantify their peak ratios and reveal their different spatial symmetries.">
 
 .. only:: html
 
@@ -84,7 +102,7 @@ shared field solution.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Vector field components</div>
+      <div class="sphx-glr-thumbnail-title">Resolve weak components of HE11</div>
     </div>
 
 
@@ -99,6 +117,7 @@ shared field solution.
    :hidden:
 
    /gallery/fields/plot_confinement_by_radius
+   /gallery/fields/plot_launch_alignment
    /gallery/fields/plot_mode_atlas
    /gallery/fields/plot_polarization_rotation
    /gallery/fields/plot_vector_components

@@ -5,7 +5,9 @@
 Analysis and design
 ===================
 
-Discover guided modes, run structured sweeps, and study coupled-mode dynamics.
+Use a sweep to locate a cutoff or a dispersion zero. Fit a core radius
+from an observed index, then check whether the allowed radius range
+keeps the entire source band single mode.
 
 
 .. raw:: html
@@ -106,6 +108,23 @@ Discover guided modes, run structured sweeps, and study coupled-mode dynamics.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="A design uses a nominal 4.10 µm core radius with a ±0.12 µm tolerance. The source tunes from 1530 to 1565 nm. Does every permitted core guide only LP01 across the entire band? Use the bundled SMF28 profile as a fixed-NA model, then choose a safer nominal radius.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_plot_radius_tolerance_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/plot_radius_tolerance`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Will a radius tolerance keep the whole band single mode?</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Sweep a mode without mutating the original fiber state.">
 
 .. only:: html
@@ -136,5 +155,6 @@ Discover guided modes, run structured sweeps, and study coupled-mode dynamics.
    /gallery/analysis/plot_guided_mode_discovery
    /gallery/analysis/plot_mode_cutoff
    /gallery/analysis/plot_radius_fit
+   /gallery/analysis/plot_radius_tolerance
    /gallery/analysis/plot_structured_wavelength_sweep
 

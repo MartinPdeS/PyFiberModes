@@ -18,54 +18,100 @@
 .. _sphx_glr_gallery_fields_plot_confinement_by_radius.py:
 
 
-Confinement by radius
-=====================
+How large a window contains 95% of the field?
+=============================================
 
-Measure how the sampled electric-field energy accumulates away from the fiber
-axis.
+Compare the physical core radius with the radius needed to collect 95%
+of the sampled squared electric field. Repeat at two window sizes with
+the same spatial step to check the influence of truncation.
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-21
+.. GENERATED FROM PYTHON SOURCE LINES 9-23
 
 .. code-block:: Python
 
-    from PyFiberModes.units import ureg
 
     import matplotlib.pyplot as plt
     import numpy as np
+    from TypedUnit import ureg
+    from PyFiberModes import HE11, load_fiber
 
-    from PyFiberModes import HE11
-    from PyFiberModes.fiber import load_fiber
-
-    fiber = load_fiber(fiber_name="SMF28", wavelength=1550e-9 * ureg.meter)
-    field = fiber.get_mode_field(mode=HE11, limit=15e-6 * ureg.meter, n_point=151)
-    radii = np.linspace(0.5e-6, 14e-6, 80) * ureg.meter
-    confinement = [field.get_confinement_factor(radius=radius) for radius in radii]
-
-
-
-
+    fiber = load_fiber(fiber_name="SMF28", wavelength=1550 * ureg.nm)
+    core = fiber.first_layer.radius_out.to("um")
+    # Half-step radii keep samples off the integration boundary on both grids.
+    radii = (np.arange(120) + 0.5) * 0.1 * ureg.um
+    target = 0.95
+    curves = {}
+    estimates = []
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-31
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 24-27
+
+The denominator is the sum of :math:`|E|^2` over the entire square. A narrow
+window can make the fraction look too large. Restrict the numerator
+to circles fully contained in both windows.
+
+.. GENERATED FROM PYTHON SOURCE LINES 27-36
 
 .. code-block:: Python
 
-    figure, axis = plt.subplots()
-    axis.plot(radii.to("micrometer").magnitude, confinement)
-    axis.set(
-        xlabel="Integration radius [µm]",
-        ylabel="Electric-energy fraction",
-        ylim=(0, 1.02),
-    )
-    axis.grid(alpha=0.25)
+    for half_width in (12, 20):
+        field = fiber.get_mode_field(mode=HE11, limit=half_width * ureg.um, n_point=20 * half_width + 1)
+        fraction = np.array([field.get_confinement_factor(radius=r).magnitude for r in radii])
+        assert np.all(np.diff(fraction) >= 0) and fraction[0] < target < fraction[-1]
+        curves[half_width] = fraction
+        estimates.append(np.interp(target, fraction, radii.magnitude))
+        print(f"Half-width {half_width} µm    95% radius {estimates[-1]:.2f} µm")
+    print(f"Fraction inside the core = {field.get_confinement_factor(radius=core).magnitude:.2%}")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Half-width 12 µm    95% radius 5.75 µm
+    Half-width 20 µm    95% radius 5.75 µm
+    Fraction inside the core = 81.12%
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 37-39
+
+The first panel shows the cumulative fraction. The second isolates
+the change caused by extending the window, in parts per million.
+
+.. GENERATED FROM PYTHON SOURCE LINES 39-53
+
+.. code-block:: Python
+
+    figure, (curve, difference) = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
+    curve.plot(radii.magnitude, 100 * curves[20], color="#173968", lw=2.5)
+    curve.axvline(core.magnitude, color="#007b80", ls="--", label="Core radius")
+    curve.axhline(95, color="#8494a6", ls=":")
+    curve.scatter(estimates[-1], 95, color="#c45113", zorder=3, label="95% radius")
+    curve.set(ylabel="Enclosed squared field (%)", title="20 µm half-width")
+    curve.legend(frameon=False, loc="lower right")
+    difference.plot(radii.magnitude, 1e6 * (curves[12] - curves[20]), color="#007b80", lw=2.5)
+    difference.set(ylabel="Fraction difference (ppm)", title="12 µm minus 20 µm half-width")
+    for axis in (curve, difference):
+        axis.set(xlabel="Integration radius (µm)", xlim=(0, 12))
+        axis.spines[["top", "right"]].set_visible(False)
     plt.show()
 
 
 
+
 .. image-sg:: /gallery/fields/images/sphx_glr_plot_confinement_by_radius_001.png
-   :alt: plot confinement by radius
+   :alt: 20 µm half-width, 12 µm minus 20 µm half-width
    :srcset: /gallery/fields/images/sphx_glr_plot_confinement_by_radius_001.png
    :class: sphx-glr-single-img
 
@@ -73,10 +119,16 @@ axis.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 54-57
+
+Changing the grid spacing tests a different error. Repeat at twice
+the resolution. For an optical power fraction, integrate the
+:doc:`longitudinal Poynting flux <../basic/plot_mode_field_1>` instead.
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.082 seconds)
+   **Total running time of the script:** (0 minutes 0.383 seconds)
 
 
 .. _sphx_glr_download_gallery_fields_plot_confinement_by_radius.py:

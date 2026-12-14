@@ -18,132 +18,124 @@
 .. _sphx_glr_gallery_basic_plot_mode_field_2.py:
 
 
-Mode fields
-===========
+Locate radial nodes without a 2D mesh
+=====================================
 
-.. GENERATED FROM PYTHON SOURCE LINES 5-8
+LP01, LP02 and LP03 have the same angular symmetry. Distinguish them by
+counting sign changes along one radius. Use an enlarged core so that all
+three modes are guided at the same wavelength.
 
-.. code-block:: Python
-
-    from PyFiberModes.units import ureg
-
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 9-11
-
-Imports
-~~~~~~~
-
-.. GENERATED FROM PYTHON SOURCE LINES 11-17
+.. GENERATED FROM PYTHON SOURCE LINES 9-21
 
 .. code-block:: Python
 
-    import numpy
 
-    from PyFiberModes import LP01, LP02, LP03
-    from PyFiberModes.fiber import load_fiber
     import matplotlib.pyplot as plt
+    import numpy as np
+    from TypedUnit import ureg
+    from PyFiberModes import LP01, LP02, LP03, load_fiber
+
+    reference = load_fiber(fiber_name="SMF28", wavelength=1550 * ureg.nm)
+    fiber = reference.scale(factor=3.5)
+    core = fiber.first_layer.radius_out.to("um")
+    radius = np.linspace(0, 1.65, 801) * core
+    print(f"Scaled core radius = {core.magnitude:.2f} µm")
 
 
 
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 18-21
-
-Generating the fiber structures
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Here we create the different fiber design that we want to explore
-
-.. GENERATED FROM PYTHON SOURCE LINES 21-24
-
-.. code-block:: Python
-
-    fiber = load_fiber(fiber_name='SMF28', wavelength=1550e-9 * ureg.meter)
-    fiber = fiber.scale(factor=3.5)
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 25-26
-
-Preparing the figure
-
-.. GENERATED FROM PYTHON SOURCE LINES 26-29
-
-.. code-block:: Python
-
-    radius_list = numpy.linspace(0, 2 * fiber.radius, 200)
-
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 30-52
-
-.. code-block:: Python
-
-    figure, ax = plt.subplots(1, 1)
-
-    ax.set(
-        title='Field radial distribution',
-        xlabel='Radius',
-        ylabel='Amplitude'
-    )
-
-    for mode in [LP01, LP02, LP03]:
-        amplitudes = []
-        for radius in radius_list:
-            e_field, _ = fiber.get_radial_field(mode=mode, radius=radius)
-            amplitudes.append(e_field.rho.to("volt / meter").magnitude)
-
-        amplitudes = numpy.asarray(amplitudes)
-        amplitudes /= numpy.sign(amplitudes[0])
-        plt.plot(radius_list, amplitudes, label=str(mode))
-
-
-    plt.show()
-
-    # -
-
-
-
-.. image-sg:: /gallery/basic/images/sphx_glr_plot_mode_field_2_001.png
-   :alt: Field radial distribution
-   :srcset: /gallery/basic/images/sphx_glr_plot_mode_field_2_001.png
-   :class: sphx-glr-single-img
 
 
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
 
-    /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/matplotlib/cbook.py:1408: UnitStrippedWarning: The unit of the quantity is stripped when downcasting to ndarray.
-      return np.asanyarray(x, float)
+    Scaled core radius = 14.35 µm
 
 
 
+
+.. GENERATED FROM PYTHON SOURCE LINES 22-26
+
+One vectorized call per mode returns electric and magnetic components
+along the radius. Orient each scalar profile to start at +1. Locate
+sign changes and interpolate between adjacent samples to estimate each
+zero. The first radial order has no interior node.
+
+.. GENERATED FROM PYTHON SOURCE LINES 26-37
+
+.. code-block:: Python
+
+    profiles = {}
+    for order, mode in enumerate((LP01, LP02, LP03), start=1):
+        electric, _ = fiber.get_radial_fields(mode=mode, radius=radius)
+        values = (electric.rho / electric.rho[0]).magnitude
+        left = np.flatnonzero(np.diff(np.signbit(values)))
+        fraction = values[left] / (values[left] - values[left + 1])
+        nodes = radius[left] + fraction * (radius[left + 1] - radius[left])
+        assert len(nodes) == order - 1 and np.all(nodes < core)
+        profiles[mode] = values, nodes
+        print(f"{mode}   nodes (µm) = {nodes.magnitude.round(3)}")
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    LP01   nodes (µm) = []
+    LP02   nodes (µm) = [7.075]
+    LP03   nodes (µm) = [ 4.61  10.582]
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 38-40
+
+The field continues through the core boundary. A radial node is a
+zero of the field and need not coincide with a change of material.
+
+.. GENERATED FROM PYTHON SOURCE LINES 40-54
+
+.. code-block:: Python
+
+    figure, axes = plt.subplots(3, 1, figsize=(8.5, 6), sharex=True, sharey=True, layout="constrained")
+    for axis, mode, color in zip(axes, profiles, ("#153968", "#007f82", "#c45113"), strict=True):
+        values, nodes = profiles[mode]
+        axis.axvspan(core.magnitude, radius[-1].magnitude, color="#eaf0f6")
+        axis.axhline(0, color="#8998a9", lw=0.9)
+        axis.plot(radius.magnitude, values, color=color, lw=2.3)
+        axis.scatter(nodes.magnitude, np.zeros(len(nodes)), facecolor="white", edgecolor=color, lw=2, zorder=3)
+        axis.set(ylabel=str(mode), xlim=(0, radius[-1].magnitude), ylim=(-0.55, 1.1))
+        axis.spines[["top", "right"]].set_visible(False)
+    axes[0].text(core.magnitude + 0.5, 0.7, "Cladding", color="#435770")
+    axes[-1].set_xlabel("Distance from the fiber axis (µm)")
+    figure.suptitle("Signed electric amplitude relative to the center", weight="bold")
+    plt.show()
+
+
+
+
+.. image-sg:: /gallery/basic/images/sphx_glr_plot_mode_field_2_001.png
+   :alt: Signed electric amplitude relative to the center
+   :srcset: /gallery/basic/images/sphx_glr_plot_mode_field_2_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 55-58
+
+Try repeating the calculation at a smaller scale. Check which modes
+are guided before dividing by their central amplitude. A missing
+solution below cutoff should never be counted as a field of zeros.
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.200 seconds)
+   **Total running time of the script:** (0 minutes 0.180 seconds)
 
 
 .. _sphx_glr_download_gallery_basic_plot_mode_field_2.py:

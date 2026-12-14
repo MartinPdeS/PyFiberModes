@@ -67,6 +67,25 @@ the fitted fiber. A smaller numerical residual does not improve the
 precision of the measurement. Repeat the fit at the limits of your
 measurement uncertainty to estimate the corresponding radius range.
 
+How much manufacturing margin remains?
+---------------------------------------
+
+A nominal radius can pass a cutoff check while the largest permitted
+core supports a second mode. For example, take the bundled numerical
+aperture of 0.14 and require single-mode operation over 1530–1565 nm.
+
+.. figure:: _static/figures/radius_tolerance.png
+   :alt: The 4.10 micrometer tolerance box crosses into the LP11 region. The 4.04 micrometer box stays below cutoff.
+
+   **The shortest wavelength sets the limit at fixed NA.** Each box
+   spans the operating band and a ±0.12 µm radius tolerance. The dot
+   marks the largest core at the shortest wavelength.
+
+The :doc:`tolerance calculation <gallery/analysis/plot_radius_tolerance>`
+gives a radius margin of −37 nm for the original design and +23 nm after
+reducing the nominal radius to 4.04 µm. Both estimates assume exact NA.
+Use the largest allowed NA when testing a production tolerance.
+
 Further checks
 --------------
 

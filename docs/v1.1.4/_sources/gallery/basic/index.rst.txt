@@ -1,0 +1,215 @@
+:orphan:
+
+.. _examples_gallery_basic:
+
+Fiber fundamentals
+==================
+
+Start with the dark center of LP11. Compare signed fields and intensity,
+count radial nodes, then normalize HE11 to a specified optical power.
+The remaining examples explore how index contrast, radius and the outer
+glass boundary change propagation.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="For a step-index fiber, V sets the available transverse scale and U describes oscillation in the core. Follow four vector modes as the radius grows. The construction follows the U–V diagram in Fig. 3.13 of Jacques Bures, with a reduced set of labels for clarity.">
+
+.. only:: html
+
+  .. image:: /gallery/basic/images/thumb/sphx_glr_plot_U_vs_V_thumb.png
+    :alt:
+
+  :doc:`/gallery/basic/plot_U_vs_V`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Read a vector-mode diagram in U and V</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare a core in infinite cladding with the same core inside a finite glass jacket surrounded by air. Scale both cross sections down at fixed wavelength. The absolute indices initially look identical, so also plot the difference on a logarithmic scale.">
+
+.. only:: html
+
+  .. image:: /gallery/basic/images/thumb/sphx_glr_plot_comparison_solvers_thumb.png
+    :alt:
+
+  :doc:`/gallery/basic/plot_comparison_solvers`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">When does the outer glass boundary matter?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Can a change in index contrast reverse the sign of HE12 dispersion? Keep both material indices constant with wavelength in each design. This isolates the waveguide contribution to chromatic dispersion.">
+
+.. only:: html
+
+  .. image:: /gallery/basic/images/thumb/sphx_glr_plot_dispersion_thumb.png
+    :alt:
+
+  :doc:`/gallery/basic/plot_dispersion`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Tune waveguide dispersion with core index</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How strongly does a mode respond when only the core index changes? Build a family with fixed radius, wavelength and cladding. Compare each effective index against the two material indices.">
+
+.. only:: html
+
+  .. image:: /gallery/basic/images/thumb/sphx_glr_plot_effective_index_thumb.png
+    :alt:
+
+  :doc:`/gallery/basic/plot_effective_index`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Separate the guided branches of a fiber family</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Launch a short pulse into LP01 and LP11 at 1310 nm. After 100 m of the bundled SMF28 model, would a detector resolve two arrivals? Estimate the relative group delay and draw an idealized pulse trace.">
+
+.. only:: html
+
+  .. image:: /gallery/basic/images/thumb/sphx_glr_plot_fiber_LP_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/basic/plot_fiber_LP_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Will two pulses arrive together?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Can HE11 and HE12 travel together even when their phase indices differ? Scan the core index at 1550 nm. Locate the change in arrival order and interpolate a candidate design. Both materials have fixed indices.">
+
+.. only:: html
+
+  .. image:: /gallery/basic/images/thumb/sphx_glr_plot_group_index_thumb.png
+    :alt:
+
+  :doc:`/gallery/basic/plot_group_index`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Find two vector modes with equal group delay</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="At 1310 nm the bundled SMF28 model supports both LP01 and LP11. A camera sees two bright regions for LP11. Do they oscillate together? Compare a signed field map with the squared amplitude, then take a line through both lobes to see what the camera misses.">
+
+.. only:: html
+
+  .. image:: /gallery/basic/images/thumb/sphx_glr_plot_mode_field_thumb.png
+    :alt:
+
+  :doc:`/gallery/basic/plot_mode_field`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Why a two-lobed mode has a dark center</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How much of a milliwatt crosses the core? An eigenmode has an arbitrary amplitude. Set its forward power, reconstruct the longitudinal Poynting flux from the complex fields, and integrate over the core and cladding.">
+
+.. only:: html
+
+  .. image:: /gallery/basic/images/thumb/sphx_glr_plot_mode_field_1_thumb.png
+    :alt:
+
+  :doc:`/gallery/basic/plot_mode_field_1`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Normalize a vector mode to 1 mW</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="LP01, LP02 and LP03 have the same angular symmetry. Distinguish them by counting sign changes along one radius. Use an enlarged core so that all three modes are guided at the same wavelength.">
+
+.. only:: html
+
+  .. image:: /gallery/basic/images/thumb/sphx_glr_plot_mode_field_2_thumb.png
+    :alt:
+
+  :doc:`/gallery/basic/plot_mode_field_2`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Locate radial nodes without a 2D mesh</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Start with a 20 µm core radius and reduce it to 2 µm at 1550 nm. Which of four selected scalar branches disappear first? Compare the last guided samples with a cutoff radius calculated from V.">
+
+.. only:: html
+
+  .. image:: /gallery/basic/images/thumb/sphx_glr_plot_neff_tapered_fiber_thumb.png
+    :alt:
+
+  :doc:`/gallery/basic/plot_neff_tapered_fiber`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Follow a shrinking core through cutoff</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/basic/plot_U_vs_V
+   /gallery/basic/plot_comparison_solvers
+   /gallery/basic/plot_dispersion
+   /gallery/basic/plot_effective_index
+   /gallery/basic/plot_fiber_LP_modes
+   /gallery/basic/plot_group_index
+   /gallery/basic/plot_mode_field
+   /gallery/basic/plot_mode_field_1
+   /gallery/basic/plot_mode_field_2
+   /gallery/basic/plot_neff_tapered_fiber
+

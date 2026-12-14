@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Figure 3.13 of Jacques Bures &#8212; PyFiberModes 1.1.3 documentation</title>
+    <title>Read a vector-mode diagram in U and V &#8212; PyFiberModes 1.1.4 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=0ac1cb89"></script>
+    <script src="../../_static/documentation_options.js?v=e2e28a39"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.4';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -62,12 +62,12 @@
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Comparing two and three layers" href="plot_comparison_solvers.html" />
-    <link rel="prev" title="Examples: API" href="index.html" />
+    <link rel="next" title="When does the outer glass boundary matter?" href="plot_comparison_solvers.html" />
+    <link rel="prev" title="Fiber fundamentals" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1.3" />
+  <meta name="docsearch:version" content="1.1.4" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -162,8 +162,8 @@
       
     
     
-    <img src="../../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.1.3 documentation - Home"/>
-    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.3 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.1.4 documentation - Home"/>
+    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.4 documentation - Home"/>
   
   
 </a></div>
@@ -325,10 +325,6 @@
     </div>
   
 
-  
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
   
 </div>
 
@@ -501,27 +497,27 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="../../examples.html">Example galleries</a>
+    <a href="../../examples.html">Worked examples</a>
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Examples: API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Figure 3.13 of Jacques Bures</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_comparison_solvers.html">Comparing two and three layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_dispersion.html">Dispersion VS core index</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_effective_index.html">Effective index VS core index</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_fiber_LP_modes.html">Group index vs core index</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_group_index.html">Group index vs core index</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_mode_field.html">Mode fields</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_mode_field_1.html">Mode fields</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_mode_field_2.html">Mode fields</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_neff_tapered_fiber.html">Effective index for tapered multi-mode fiber</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Fiber fundamentals</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Read a vector-mode diagram in U and V</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_comparison_solvers.html">When does the outer glass boundary matter?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_dispersion.html">Tune waveguide dispersion with core index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_effective_index.html">Separate the guided branches of a fiber family</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_fiber_LP_modes.html">Will two pulses arrive together?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_group_index.html">Find two vector modes with equal group delay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_mode_field.html">Why a two-lobed mode has a dark center</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_mode_field_1.html">Normalize a vector mode to 1 mW</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_mode_field_2.html">Locate radial nodes without a 2D mesh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_neff_tapered_fiber.html">Follow a shrinking core through cutoff</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../SMF28/index.html">Examples single layer fiber</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../SMF28/plot_smf28.html">Modal dispersion VS core index</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../SMF28/plot_smf28_dispersion_vs_wavelength.html">Modal dispersion VS core index</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../SMF28/plot_smf28_group_index_vs_wavelength.html">Modal dispersion VS core index</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../SMF28/index.html">A telecom link with SMF28</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../SMF28/plot_smf28.html">Audit the catalog model at three wavelengths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SMF28/plot_smf28_dispersion_vs_wavelength.html">Turn chromatic dispersion into a timing budget</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SMF28/plot_smf28_group_index_vs_wavelength.html">From phase index to travel time</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../specialty_fibers/index.html">Specialty-fiber examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -531,10 +527,11 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../fields/index.html">Fields and power</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../fields/plot_confinement_by_radius.html">Confinement by radius</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fields/plot_confinement_by_radius.html">How large a window contains 95% of the field?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fields/plot_launch_alignment.html">How accurately must a Gaussian beam be aligned?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../fields/plot_mode_atlas.html">Read the nodes of four LP modes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../fields/plot_polarization_rotation.html">Polarization rotation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../fields/plot_vector_components.html">Vector field components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fields/plot_polarization_rotation.html">Rotate the polarization and keep one color scale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fields/plot_vector_components.html">Resolve weak components of HE11</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../analysis/index.html">Analysis and design</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -543,6 +540,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_guided_mode_discovery.html">Guided-mode discovery</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_mode_cutoff.html">When does the fiber become single mode?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analysis/plot_radius_tolerance.html">Will a radius tolerance keep the whole band single mode?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_structured_wavelength_sweep.html">Structured wavelength sweep</a></li>
 </ul>
 </details></li>
@@ -600,12 +598,12 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../../examples.html" class="nav-link">Example galleries</a></li>
+    <li class="breadcrumb-item"><a href="../../examples.html" class="nav-link">Worked examples</a></li>
     
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Examples: API</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Fiber fundamentals</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Figure 3.13 of Jacques Bures</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Read a vector-mode diagram in U and V</span></li>
   </ul>
 </nav>
 </div>
@@ -629,48 +627,52 @@
 <p><a class="reference internal" href="#sphx-glr-download-gallery-basic-plot-u-vs-v-py"><span class="std std-ref">Go to the end</span></a>
 to download the full example code.</p>
 </div>
-<section class="sphx-glr-example-title" id="figure-3-13-of-jacques-bures">
-<span id="sphx-glr-gallery-basic-plot-u-vs-v-py"></span><h1>Figure 3.13 of Jacques Bures<a class="headerlink" href="#figure-3-13-of-jacques-bures" title="Link to this heading">#</a></h1>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="nn">.</span><span class="nn">units</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span><span class="w">
-</span></pre></div></div>
-<section id="imports">
-<h2>Imports<a class="headerlink" href="#imports" title="Link to this heading">#</a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w">
-</span><span class="w">
+<section class="sphx-glr-example-title" id="read-a-vector-mode-diagram-in-u-and-v">
+<span id="sphx-glr-gallery-basic-plot-u-vs-v-py"></span><h1>Read a vector-mode diagram in U and V<a class="headerlink" href="#read-a-vector-mode-diagram-in-u-and-v" title="Link to this heading">#</a></h1>
+<p>For a step-index fiber, V sets the available transverse scale and U
+describes oscillation in the core. Follow four vector modes as the
+radius grows. The construction follows the U–V diagram in Fig. 3.13
+of Jacques Bures, with a reduced set of labels for clarity.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">HE11</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">HE21</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">TE01</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">TM01</span></a><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="nn">.</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.Fiber"><span class="nn">fiber</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-PyFiberModes-fiber sphx-glr-backref-type-py-function reference internal" href="../../code/fibers.html#PyFiberModes.fiber.get_fiber_from_delta_and_V0" title="PyFiberModes.fiber.get_fiber_from_delta_and_V0"><span class="n">get_fiber_from_delta_and_V0</span></a><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">HE11</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">TE01</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">TM01</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">HE21</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">EH11</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">HE31</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">HE12</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">HE22</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">HE32</span></a><span class="w">
-</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="w">
+</span><span class="n">frequencies</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">181</span><span class="p">)</span><span class="w">
+</span><span class="n">modes</span> <span class="o">=</span> <span class="p">(</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">HE11</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">TE01</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">TM01</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">HE21</span></a><span class="p">)</span><span class="w">
+</span><span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">modes</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="w">
-</span>    <span class="n">title</span><span class="o">=</span><span class="s1">'</span><span class="s1">Mode fields for vectorial mode if x-direction</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>    <span class="n">xlabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">V number</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>    <span class="n">ylabel</span><span class="o">=</span><span class="s1">'</span><span class="s1">U number</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="n">V0_list</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">150</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="k">for</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">mode</span></a> <span class="ow">in</span> <span class="p">[</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">HE11</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">TE01</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">TM01</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">HE21</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">EH11</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">HE31</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">HE12</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">HE22</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">HE32</span></a><span class="p">]</span><span class="p">:</span><span class="w">
-</span>    <span class="n">data_list</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
-</span>    <span class="k">for</span> <span class="n">V0</span> <span class="ow">in</span> <span class="n">V0_list</span><span class="p">:</span><span class="w">
-</span>        <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.Fiber"><span class="n">fiber</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFiberModes-fiber sphx-glr-backref-type-py-function reference internal" href="../../code/fibers.html#PyFiberModes.fiber.get_fiber_from_delta_and_V0" title="PyFiberModes.fiber.get_fiber_from_delta_and_V0"><span class="n">get_fiber_from_delta_and_V0</span></a><span class="p">(</span><span class="w">
-</span>            <span class="n">delta</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span><span class="w">
-</span>            <span class="n">V0</span><span class="o">=</span><span class="n">V0</span><span class="p">,</span><span class="w">
-</span>            <span class="n">cladding_index</span><span class="o">=</span><span class="mf">1.444</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">dimensionless</span><span class="p">,</span><span class="w">
-</span>            <span class="n">wavelength</span><span class="o">=</span><span class="mf">1310e-9</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span><span class="w">
-</span>        <span class="p">)</span><span class="w">
-</span><span class="w">
-</span>        <span class="n">data</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-method reference internal" href="../../code/fibers.html#PyFiberModes.fiber.Fiber.get_U_parameter" title="PyFiberModes.Fiber.get_U_parameter"><span class="n">fiber</span><span class="o">.</span><span class="n">get_U_parameter</span></a><span class="p">(</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">mode</span></a><span class="o">=</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">mode</span></a><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="w">
-</span>        <span class="n">data_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span>    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">V0_list</span><span class="p">,</span> <span class="n">data_list</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">mode</span></a><span class="p">)</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">V0_list</span><span class="p">,</span> <span class="n">V0_list</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'</span><span class="s1">U = V</span><span class="s1">'</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="n">_</span> <span class="o">=</span> <span class="n">figure</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+<p>Fix the relative index contrast and wavelength. A large contrast
+makes the vector branches easier to distinguish. Build each fiber
+once, then solve all four modes. Skip points at or below cutoff.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="n">frequency</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.Fiber"><span class="n">fiber</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFiberModes-fiber sphx-glr-backref-type-py-function reference internal" href="../../code/fibers.html#PyFiberModes.fiber.get_fiber_from_delta_and_V0" title="PyFiberModes.fiber.get_fiber_from_delta_and_V0"><span class="n">get_fiber_from_delta_and_V0</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">delta</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">V0</span><span class="o">=</span><span class="n">frequency</span><span class="p">,</span> <span class="n">cladding_index</span><span class="o">=</span><span class="mf">1.444</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">dimensionless</span><span class="p">,</span><span class="w">
+</span>        <span class="n">wavelength</span><span class="o">=</span><span class="mi">1310</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">column</span><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">mode</span></a> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">modes</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="k">if</span> <span class="n">frequency</span> <span class="o">&gt;</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-method reference internal" href="../../code/fibers.html#PyFiberModes.fiber.Fiber.get_mode_cutoff_v0" title="PyFiberModes.Fiber.get_mode_cutoff_v0"><span class="n">fiber</span><span class="o">.</span><span class="n">get_mode_cutoff_v0</span></a><span class="p">(</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">mode</span></a><span class="o">=</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">mode</span></a><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="p">:</span><span class="w">
+</span>            <span class="n">values</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-method reference internal" href="../../code/fibers.html#PyFiberModes.fiber.Fiber.get_U_parameter" title="PyFiberModes.Fiber.get_U_parameter"><span class="n">fiber</span><span class="o">.</span><span class="n">get_U_parameter</span></a><span class="p">(</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">mode</span></a><span class="o">=</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">mode</span></a><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_U_vs_V_001.png" srcset="../../_images/sphx_glr_plot_U_vs_V_001.png" alt="Mode fields for vectorial mode if x-direction" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.434 seconds)</p>
+<p>The dimensionless cladding decay parameter satisfies W² = V² − U².
+A guided mode lies below the diagonal. At cutoff the decay vanishes.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">decay_squared</span> <span class="o">=</span> <span class="n">frequencies</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span> <span class="o">-</span> <span class="n">values</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="w">
+</span><span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmin</span><span class="p">(</span><span class="n">decay_squared</span><span class="p">)</span> <span class="o">&gt;</span><span class="o">=</span> <span class="o">-</span><span class="mf">1e-10</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span><span class="p">,</span> <span class="n">axis</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">)</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axis</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">--</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">#8595a3</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">U = V</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="p">(</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">mode</span></a><span class="p">,</span> <span class="n">color</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">modes</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">#173968</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">#008477</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">#d36520</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">#8655b4</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">axis</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">values</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">mode</span></a><span class="p">)</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.3</span><span class="p">)</span><span class="w">
+</span><span class="n">axis</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Normalized frequency V</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Core parameter U</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">axis</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">ncols</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="n">axis</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">top</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">right</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_plot_U_vs_V_001.png" srcset="../../_images/sphx_glr_plot_U_vs_V_001.png" alt="plot U vs V" class = "sphx-glr-single-img"/><p>Repeat with a smaller contrast such as 0.003. Observe how the three
+higher-order curves approach one another in the weak-guidance limit.</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.246 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-basic-plot-u-vs-v-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/2b30828269f8aecf9222e131135bb29f/plot_U_vs_V.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_U_vs_V.ipynb</span></code></a></p>
@@ -682,7 +684,6 @@ to download the full example code.</p>
 <p><a class="reference download internal" download="" href="../../_downloads/2c6e2af498b49a0b3ec25ef432a54f0b/plot_U_vs_V.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">plot_U_vs_V.zip</span></code></a></p>
 </div>
 </div>
-</section>
 </section>
 
 
@@ -696,24 +697,6 @@ to download the full example code.</p>
             </div>
             
             
-              
-                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
-
-
-  <div class="sidebar-secondary-item">
-<div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> On this page
-  </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#imports">Imports</a></li>
-</ul>
-  </nav></div>
-
-</div></div>
               
             
           </div>

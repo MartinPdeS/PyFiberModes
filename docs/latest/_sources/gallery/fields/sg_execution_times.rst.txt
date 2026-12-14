@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:00.782** total execution time for 4 files **from gallery/fields**:
+**00:01.764** total execution time for 5 files **from gallery/fields**:
 
 .. container::
 
@@ -32,15 +32,18 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_gallery_fields_plot_vector_components.py` (``plot_vector_components.py``)
-     - 00:00.279
-     - 0.0
-   * - :ref:`sphx_glr_gallery_fields_plot_mode_atlas.py` (``plot_mode_atlas.py``)
-     - 00:00.222
-     - 0.0
-   * - :ref:`sphx_glr_gallery_fields_plot_polarization_rotation.py` (``plot_polarization_rotation.py``)
-     - 00:00.198
+   * - :ref:`sphx_glr_gallery_fields_plot_launch_alignment.py` (``plot_launch_alignment.py``)
+     - 00:00.498
      - 0.0
    * - :ref:`sphx_glr_gallery_fields_plot_confinement_by_radius.py` (``plot_confinement_by_radius.py``)
-     - 00:00.082
+     - 00:00.383
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fields_plot_vector_components.py` (``plot_vector_components.py``)
+     - 00:00.342
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fields_plot_polarization_rotation.py` (``plot_polarization_rotation.py``)
+     - 00:00.339
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fields_plot_mode_atlas.py` (``plot_mode_atlas.py``)
+     - 00:00.202
      - 0.0

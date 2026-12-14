@@ -124,7 +124,7 @@ depends on the actual index profile and measurement conditions.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.389 seconds)
+   **Total running time of the script:** (0 minutes 0.396 seconds)
 
 
 .. _sphx_glr_download_gallery_analysis_plot_mode_cutoff.py:

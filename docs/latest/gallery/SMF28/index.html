@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Examples single layer fiber &#8212; PyFiberModes 1.1.3 documentation</title>
+    <title>A telecom link with SMF28 &#8212; PyFiberModes 1.1.4 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=0ac1cb89"></script>
+    <script src="../../_static/documentation_options.js?v=e2e28a39"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.4';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -62,12 +62,12 @@
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Modal dispersion VS core index" href="plot_smf28.html" />
-    <link rel="prev" title="Effective index for tapered multi-mode fiber" href="../basic/plot_neff_tapered_fiber.html" />
+    <link rel="next" title="Audit the catalog model at three wavelengths" href="plot_smf28.html" />
+    <link rel="prev" title="Follow a shrinking core through cutoff" href="../basic/plot_neff_tapered_fiber.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1.3" />
+  <meta name="docsearch:version" content="1.1.4" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -162,8 +162,8 @@
       
     
     
-    <img src="../../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.1.3 documentation - Home"/>
-    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.3 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="PyFiberModes 1.1.4 documentation - Home"/>
+    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.4 documentation - Home"/>
   
   
 </a></div>
@@ -497,27 +497,27 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="../../examples.html">Example galleries</a>
+    <a href="../../examples.html">Worked examples</a>
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../basic/index.html">Examples: API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../basic/plot_U_vs_V.html">Figure 3.13 of Jacques Bures</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../basic/plot_comparison_solvers.html">Comparing two and three layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../basic/plot_dispersion.html">Dispersion VS core index</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../basic/plot_effective_index.html">Effective index VS core index</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../basic/plot_fiber_LP_modes.html">Group index vs core index</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../basic/plot_group_index.html">Group index vs core index</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../basic/plot_mode_field.html">Mode fields</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../basic/plot_mode_field_1.html">Mode fields</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../basic/plot_mode_field_2.html">Mode fields</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../basic/plot_neff_tapered_fiber.html">Effective index for tapered multi-mode fiber</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../basic/index.html">Fiber fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../basic/plot_U_vs_V.html">Read a vector-mode diagram in U and V</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic/plot_comparison_solvers.html">When does the outer glass boundary matter?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic/plot_dispersion.html">Tune waveguide dispersion with core index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic/plot_effective_index.html">Separate the guided branches of a fiber family</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic/plot_fiber_LP_modes.html">Will two pulses arrive together?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic/plot_group_index.html">Find two vector modes with equal group delay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic/plot_mode_field.html">Why a two-lobed mode has a dark center</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic/plot_mode_field_1.html">Normalize a vector mode to 1 mW</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic/plot_mode_field_2.html">Locate radial nodes without a 2D mesh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../basic/plot_neff_tapered_fiber.html">Follow a shrinking core through cutoff</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Examples single layer fiber</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="plot_smf28.html">Modal dispersion VS core index</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_smf28_dispersion_vs_wavelength.html">Modal dispersion VS core index</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_smf28_group_index_vs_wavelength.html">Modal dispersion VS core index</a></li>
+<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">A telecom link with SMF28</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="plot_smf28.html">Audit the catalog model at three wavelengths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_smf28_dispersion_vs_wavelength.html">Turn chromatic dispersion into a timing budget</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_smf28_group_index_vs_wavelength.html">From phase index to travel time</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../specialty_fibers/index.html">Specialty-fiber examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -527,10 +527,11 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../fields/index.html">Fields and power</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../fields/plot_confinement_by_radius.html">Confinement by radius</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fields/plot_confinement_by_radius.html">How large a window contains 95% of the field?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fields/plot_launch_alignment.html">How accurately must a Gaussian beam be aligned?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../fields/plot_mode_atlas.html">Read the nodes of four LP modes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../fields/plot_polarization_rotation.html">Polarization rotation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../fields/plot_vector_components.html">Vector field components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fields/plot_polarization_rotation.html">Rotate the polarization and keep one color scale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fields/plot_vector_components.html">Resolve weak components of HE11</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../analysis/index.html">Analysis and design</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -539,6 +540,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_guided_mode_discovery.html">Guided-mode discovery</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_mode_cutoff.html">When does the fiber become single mode?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analysis/plot_radius_tolerance.html">Will a radius tolerance keep the whole band single mode?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_structured_wavelength_sweep.html">Structured wavelength sweep</a></li>
 </ul>
 </details></li>
@@ -596,9 +598,9 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../../examples.html" class="nav-link">Example galleries</a></li>
+    <li class="breadcrumb-item"><a href="../../examples.html" class="nav-link">Worked examples</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Examples single layer fiber</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">A telecom link with SMF28</span></li>
   </ul>
 </nav>
 </div>
@@ -617,18 +619,20 @@
                   
   
   
-  <section id="examples-single-layer-fiber">
-<span id="examples-gallery-smf28"></span><h1>Examples single layer fiber<a class="headerlink" href="#examples-single-layer-fiber" title="Link to this heading">#</a></h1>
-<p>A gallery of examples and that showcase how PyFiberModes can be used. Some examples demonstrate the use of the API in general and some demonstrate specific applications in tutorial form.</p>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Modal dispersion VS core index"><img alt="" src="../../_images/sphx_glr_plot_smf28_thumb.png" />
-<p><a class="reference internal" href="plot_smf28.html"><span class="doc">Modal dispersion VS core index</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Modal dispersion VS core index</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Modal dispersion VS core index"><img alt="" src="../../_images/sphx_glr_plot_smf28_dispersion_vs_wavelength_thumb.png" />
-<p><a class="reference internal" href="plot_smf28_dispersion_vs_wavelength.html"><span class="doc">Modal dispersion VS core index</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Modal dispersion VS core index</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Modal dispersion VS core index"><img alt="" src="../../_images/sphx_glr_plot_smf28_group_index_vs_wavelength_thumb.png" />
-<p><a class="reference internal" href="plot_smf28_group_index_vs_wavelength.html"><span class="doc">Modal dispersion VS core index</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Modal dispersion VS core index</div>
+  <section id="a-telecom-link-with-smf28">
+<span id="examples-gallery-smf28"></span><h1>A telecom link with SMF28<a class="headerlink" href="#a-telecom-link-with-smf28" title="Link to this heading">#</a></h1>
+<p>Start with the three-wavelength catalog audit. Follow LP01 over 10 km,
+then use the slope of its travel time to estimate the delay between
+nearby wavelengths. All three examples use the bundled idealized profile.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="What does the name SMF28 specify in this package? Check the core radius, numerical aperture and normalized frequency before using the profile in a link calculation. Count the guided LP labels at three wavelengths."><img alt="" src="../../_images/sphx_glr_plot_smf28_thumb.png" />
+<p><a class="reference internal" href="plot_smf28.html"><span class="doc">Audit the catalog model at three wavelengths</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Audit the catalog model at three wavelengths</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Two spectral components are separated by 0.8 nm. Estimate their arrival time difference after a 10 km link and check it against the slope of the group delay. Follow LP01 alone to isolate chromatic dispersion."><img alt="" src="../../_images/sphx_glr_plot_smf28_dispersion_vs_wavelength_thumb.png" />
+<p><a class="reference internal" href="plot_smf28_dispersion_vs_wavelength.html"><span class="doc">Turn chromatic dispersion into a timing budget</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Turn chromatic dispersion into a timing budget</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="How long does an LP01 pulse take to travel 10 km? The propagation constant describes phase. Its frequency derivative sets the group delay. Calculate both indices and check the derivative using neighboring wavelength samples."><img alt="" src="../../_images/sphx_glr_plot_smf28_group_index_vs_wavelength_thumb.png" />
+<p><a class="reference internal" href="plot_smf28_group_index_vs_wavelength.html"><span class="doc">From phase index to travel time</span></a></p>
+  <div class="sphx-glr-thumbnail-title">From phase index to travel time</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 </section>

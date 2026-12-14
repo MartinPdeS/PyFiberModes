@@ -1,56 +1,56 @@
 """
-Comparing two and three layers
-==============================
+When does the outer glass boundary matter?
+==========================================
+
+Compare a core in infinite cladding with the same core inside a finite
+glass jacket surrounded by air. Scale both cross sections down at fixed
+wavelength. The absolute indices initially look identical, so also plot
+the difference on a logarithmic scale.
 """
-from PyFiberModes.units import ureg
 
-
-# %%
-# Imports
-# ~~~~~~~
-import numpy
-
-from PyFiberModes.fiber import load_fiber
-from PyFiberModes import LP01
 import matplotlib.pyplot as plt
+import numpy as np
+from TypedUnit import ureg
+from PyFiberModes import LP01, load_fiber
 
-fiber_2L = load_fiber(
-    fiber_name='SMF28',
-    wavelength=1550e-9 * ureg.meter,
-    add_air_layer=False
-)
-
-fiber_3L = load_fiber(
-    fiber_name='SMF28',
-    wavelength=1550e-9 * ureg.meter,
-    add_air_layer=True
-)
-
-
-data_2L = []
-data_3L = []
-
-itr_list = numpy.linspace(1.0, 0.3, 50)
-
-for j, itr in enumerate(itr_list):
-    _fiber_2L = fiber_2L.scale(factor=itr)
-    _fiber_3L = fiber_3L.scale(factor=itr)
-
-    neff_2L = _fiber_2L.get_effective_index(mode=LP01)
-    neff_3L = _fiber_3L.get_effective_index(mode=LP01)
-
-    data_2L.append(neff_2L)
-    data_3L.append(neff_3L)
-
+wavelength = 1550 * ureg.nm
+infinite = load_fiber(fiber_name="SMF28", wavelength=wavelength, add_air_layer=False)
+finite = load_fiber(fiber_name="SMF28", wavelength=wavelength, add_air_layer=True)
+scales = np.linspace(0.30, 1, 101)
+radii = scales * infinite.first_layer.radius_out.m_as("um")
 
 # %%
-figure, ax = plt.subplots(1, 1, figsize=(10, 6))
+# Scaling multiplies every finite boundary by the same factor. The air
+# interface therefore approaches the axis along with the core boundary.
+# Each value is a local eigenmode of a uniform fiber.
+indices = []
+for fiber in (infinite, finite):
+    values = [fiber.scale(factor=scale).get_effective_index(mode=LP01).magnitude for scale in scales]
+    indices.append(np.array(values))
+difference = abs(indices[0] - indices[1])
+assert np.isfinite(difference).all() and difference[0] > difference[-1]
+for point in (0, -1):
+    print(f"Core radius {radii[point]:.2f} µm   absolute index difference {difference[point]:.2e}")
 
-ax.set_xlabel('Inverse taper ratio [ITR]')
-ax.set_ylabel('LP01 effective index')
-ax.plot(itr_list, data_2L, label='2 layer', linewidth=3)
-ax.plot(itr_list, data_3L, label='3 layer', marker='o', markersize=5)
-
+# %%
+# Set an illustrative error budget of one millionth in absolute
+# effective index. Compare that budget with the separation of the curves.
+budget = 1e-6
+figure, (profiles, residual) = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
+profiles.plot(radii, indices[0], lw=3, color="#163968", label="Infinite cladding")
+profiles.plot(radii, indices[1], "--", lw=2, color="#da6929", label="Glass in air")
+profiles.set(ylabel="LP01 effective index", title="Two exterior models")
+profiles.legend(frameon=False)
+residual.semilogy(radii, difference, lw=2.2, color="#007b80")
+residual.axhline(budget, ls="--", color="#be5114", label="Index budget")
+residual.set(ylabel="Absolute index difference", title="Effect of the air boundary")
+residual.legend(frameon=False)
+for axis in (profiles, residual):
+    axis.set_xlabel("Core radius (µm)")
+    axis.spines[["top", "right"]].set_visible(False)
 plt.show()
 
-# -
+# %%
+# When confinement weakens, the field reaches the glass-air interface.
+# Differences close to the root tolerance can also reflect numerical
+# error. Neither calculation predicts transmission through a taper.

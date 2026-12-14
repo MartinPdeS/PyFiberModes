@@ -2,10 +2,13 @@
 
 .. _examples_gallery_smf28:
 
-Examples single layer fiber
-===========================
+A telecom link with SMF28
+=========================
 
-A gallery of examples and that showcase how PyFiberModes can be used. Some examples demonstrate the use of the API in general and some demonstrate specific applications in tutorial form.
+Start with the three-wavelength catalog audit. Follow LP01 over 10 km,
+then use the slope of its travel time to estimate the delay between
+nearby wavelengths. All three examples use the bundled idealized profile.
+
 
 .. raw:: html
 
@@ -20,7 +23,7 @@ A gallery of examples and that showcase how PyFiberModes can be used. Some examp
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Modal dispersion VS core index">
+    <div class="sphx-glr-thumbcontainer" tooltip="What does the name SMF28 specify in this package? Check the core radius, numerical aperture and normalized frequency before using the profile in a link calculation. Count the guided LP labels at three wavelengths.">
 
 .. only:: html
 
@@ -31,13 +34,13 @@ A gallery of examples and that showcase how PyFiberModes can be used. Some examp
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Modal dispersion VS core index</div>
+      <div class="sphx-glr-thumbnail-title">Audit the catalog model at three wavelengths</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Modal dispersion VS core index">
+    <div class="sphx-glr-thumbcontainer" tooltip="Two spectral components are separated by 0.8 nm. Estimate their arrival time difference after a 10 km link and check it against the slope of the group delay. Follow LP01 alone to isolate chromatic dispersion.">
 
 .. only:: html
 
@@ -48,13 +51,13 @@ A gallery of examples and that showcase how PyFiberModes can be used. Some examp
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Modal dispersion VS core index</div>
+      <div class="sphx-glr-thumbnail-title">Turn chromatic dispersion into a timing budget</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Modal dispersion VS core index">
+    <div class="sphx-glr-thumbcontainer" tooltip="How long does an LP01 pulse take to travel 10 km? The propagation constant describes phase. Its frequency derivative sets the group delay. Calculate both indices and check the derivative using neighboring wavelength samples.">
 
 .. only:: html
 
@@ -65,7 +68,7 @@ A gallery of examples and that showcase how PyFiberModes can be used. Some examp
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Modal dispersion VS core index</div>
+      <div class="sphx-glr-thumbnail-title">From phase index to travel time</div>
     </div>
 
 

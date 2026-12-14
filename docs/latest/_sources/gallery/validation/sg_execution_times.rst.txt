@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:00.491** total execution time for 4 files **from gallery/validation**:
+**00:00.500** total execution time for 4 files **from gallery/validation**:
 
 .. container::
 
@@ -33,14 +33,14 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_validation_plot_solver_report.py` (``plot_solver_report.py``)
-     - 00:00.269
+     - 00:00.276
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_effective_index_bounds.py` (``plot_effective_index_bounds.py``)
      - 00:00.086
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_normalized_effective_index.py` (``plot_normalized_effective_index.py``)
-     - 00:00.070
+     - 00:00.071
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_field_area_convergence.py` (``plot_field_area_convergence.py``)
-     - 00:00.066
+     - 00:00.067
      - 0.0
