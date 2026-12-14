@@ -13,13 +13,13 @@
 | PyFiberModes/models.py         |       24 |        3 |        8 |        3 |     81.25% |31, 35, 64 |
 | PyFiberModes/optimization.py   |      154 |       18 |       54 |       15 |     84.13% |151, 154, 164, 168, 179, 202, 272, 293, 308, 317-318, 369, 372, 377, 398-399, 424, 429 |
 | PyFiberModes/profiles.py       |       33 |        3 |        6 |        3 |     84.62% |36, 70, 72 |
-| PyFiberModes/propagation.py    |      125 |        8 |       48 |        7 |     91.33% |23, 55-56, 76, 220, 246, 269, 295 |
+| PyFiberModes/propagation.py    |      175 |        9 |       64 |        8 |     92.89% |33, 65-66, 86, 238, 336, 362, 385, 411 |
 | PyFiberModes/resonances.py     |       36 |        4 |       10 |        4 |     82.61% |65, 67, 77, 146 |
 | PyFiberModes/sensitivity.py    |       25 |        2 |        6 |        2 |     87.10% |    43, 85 |
 | PyFiberModes/solver/results.py |       27 |        4 |        8 |        1 |     80.00% | 42, 51-53 |
 | PyFiberModes/source.py         |       24 |        2 |        0 |        0 |     91.67% |    81, 92 |
 | PyFiberModes/studio.py         |      205 |       63 |       82 |        7 |     68.64% |54, 120, 125-134, 137, 225, 236, 242-309, 313 |
-| **TOTAL**                      | **1620** |  **186** |  **470** |   **83** | **85.89%** |           |
+| **TOTAL**                      | **1670** |  **187** |  **486** |   **84** | **86.22%** |           |
 
 5 files skipped due to complete coverage.
 
