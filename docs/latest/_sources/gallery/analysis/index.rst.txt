@@ -140,6 +140,23 @@ keeps the entire source band single mode.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two inputs carry equal power. Can changing only their relative phase route all the light to one output? Use a lossless, phase-matched pair at half the complete transfer length. The two paths to each output then have equal magnitude, so interference determines the split.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_plot_transfer_matrix_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/plot_transfer_matrix`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Control the output of a coupler with launch phase</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -157,4 +174,5 @@ keeps the entire source band single mode.
    /gallery/analysis/plot_radius_fit
    /gallery/analysis/plot_radius_tolerance
    /gallery/analysis/plot_structured_wavelength_sweep
+   /gallery/analysis/plot_transfer_matrix
 

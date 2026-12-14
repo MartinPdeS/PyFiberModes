@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Troubleshooting &#8212; PyFiberModes 1.1.5 documentation</title>
+    <title>Troubleshooting &#8212; PyFiberModes 1.2.0 documentation</title>
   
   
   
@@ -45,16 +45,17 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=4ba2fe5f"></script>
+    <script src="_static/documentation_options.js?v=872021ae"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'troubleshooting';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1.5" />
+  <meta name="docsearch:version" content="1.2.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -163,8 +164,8 @@
       
     
     
-    <img src="_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes 1.1.5 documentation - Home"/>
-    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.5 documentation - Home"/>
+    <img src="_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes"/>
+    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes"/>
   
   
 </a></div>
@@ -580,29 +581,71 @@
   
   <section id="troubleshooting">
 <h1>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">#</a></h1>
-<section id="no-effective-index-solution">
-<h2>No effective-index solution<a class="headerlink" href="#no-effective-index-solution" title="Link to this heading">#</a></h2>
-<p>The requested mode may be below cutoff or outside the solver bracket. Confirm
-the wavelength, layer ordering, radii, indices, and mode numbering. Search a
-small candidate set with <code class="docutils literal notranslate"><span class="pre">fiber.find_modes</span></code> before requesting high orders.</p>
+<section id="a-mode-disappears-or-a-sweep-returns-nan">
+<h2>A mode disappears or a sweep returns NaN<a class="headerlink" href="#a-mode-disappears-or-a-sweep-returns-nan" title="Link to this heading">#</a></h2>
+<p>Check one wavelength on either side of the gap. A structured solve
+keeps physical cutoff distinct from a numerical failure.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">LP11</span><span class="p">,</span> <span class="n">load_fiber</span>
+
+<span class="k">for</span> <span class="n">wavelength</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1310</span><span class="p">,</span> <span class="mi">1550</span><span class="p">):</span>
+    <span class="n">fiber</span> <span class="o">=</span> <span class="n">load_fiber</span><span class="p">(</span><span class="n">fiber_name</span><span class="o">=</span><span class="s2">"SMF28"</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="n">wavelength</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="p">)</span>
+    <span class="n">solution</span> <span class="o">=</span> <span class="n">fiber</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="n">LP11</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">wavelength</span><span class="p">,</span> <span class="n">solution</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">solution</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1310 converged 1.447470263696458 dimensionless
+1550 below_cutoff None
+</pre></div>
+</div>
+<p>The bundled model puts LP11 cutoff near 1499.7 nm. Preserve the gap at
+1550 nm. Interpolating through it would create a fictitious guided mode.</p>
+<ul class="simple">
+<li><p>For <strong>below_cutoff</strong>, compare with the <a class="reference internal" href="gallery/analysis/plot_mode_cutoff.html"><span class="doc">cutoff curve</span></a>.</p></li>
+<li><p>For <strong>metric_failed</strong>, check the effective index first. A derivative can
+require samples beyond cutoff even when the central root exists.</p></li>
+<li><p>For other failures, inspect <code class="docutils literal notranslate"><span class="pre">solution.message</span></code>, the layer order and the
+root bracket. Compare a simple case with the <a class="reference internal" href="gallery/validation/plot_solver_report.html"><span class="doc">radial solver</span></a>.</p></li>
+</ul>
 </section>
-<section id="fields-appear-clipped">
-<h2>Fields appear clipped<a class="headerlink" href="#fields-appear-clipped" title="Link to this heading">#</a></h2>
-<p>Increase <code class="docutils literal notranslate"><span class="pre">limit</span></code> until the outer field decays well before the grid boundary,
-then increase <code class="docutils literal notranslate"><span class="pre">n_point</span></code> until integrated quantities converge.</p>
+<section id="the-field-looks-clipped-or-the-area-keeps-changing">
+<h2>The field looks clipped or the area keeps changing<a class="headerlink" href="#the-field-looks-clipped-or-the-area-keeps-changing" title="Link to this heading">#</a></h2>
+<p>For half-width <span class="math notranslate nohighlight">\(L\)</span> and <span class="math notranslate nohighlight">\(N\)</span> points, the spacing is
+<span class="math notranslate nohighlight">\(2L/(N-1)\)</span>. Double the window and change the point count from
+101 to 201 to hold the spacing fixed. Next keep the window fixed and use
+401 points. A change in the first test suggests a truncated tail. A change
+in the second suggests insufficient resolution. See the
+<a class="reference internal" href="gallery/validation/plot_field_area_convergence.html"><span class="doc">area convergence example</span></a>.</p>
 </section>
-<section id="dispersion-is-noisy-near-cutoff">
-<h2>Dispersion is noisy near cutoff<a class="headerlink" href="#dispersion-is-noisy-near-cutoff" title="Link to this heading">#</a></h2>
-<p>Dispersion uses numerical wavelength derivatives. Repeat the calculation with
-several wavelength spacings and do not interpret points where a mode ceases to
-be guided.</p>
+<section id="the-sign-of-dispersion-looks-wrong">
+<h2>The sign of dispersion looks wrong<a class="headerlink" href="#the-sign-of-dispersion-looks-wrong" title="Link to this heading">#</a></h2>
+<p>At 1550 nm the SMF28 model gives about <strong>−3.37 ps/(nm km)</strong> with frozen
+indices and <strong>+18.71 ps/(nm km)</strong> with wavelength-dependent materials.
+Check whether you supplied a fiber object or a catalog name to
+<a class="reference internal" href="code/experiments.html#PyFiberModes.experiment.Experiment" title="PyFiberModes.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">Experiment</span></code></a>. See the
+<a class="reference internal" href="gallery/analysis/plot_dispersion_budget.html"><span class="doc">dispersion budget</span></a> for a
+calculation of both quantities on the same grid.</p>
 </section>
-<section id="documentation-examples-fail-locally">
-<h2>Documentation examples fail locally<a class="headerlink" href="#documentation-examples-fail-locally" title="Link to this heading">#</a></h2>
-<p>Install the documentation extra, select a non-interactive Matplotlib backend,
-and rebuild from the repository root:</p>
+<section id="powers-agree-but-the-output-phase-differs">
+<h2>Powers agree but the output phase differs<a class="headerlink" href="#powers-agree-but-the-output-phase-differs" title="Link to this heading">#</a></h2>
+<p>The propagation convention is <span class="math notranslate nohighlight">\(\exp(-i\beta z)\)</span>. Subtracting a
+common propagation constant changes the global phase. Compare at the same
+distance from launch and in the same modal basis. Use
+<a class="reference internal" href="gallery/analysis/plot_transfer_matrix.html"><span class="doc">two coherent inputs</span></a> to
+check the sign of the relative phase.</p>
+</section>
+<section id="a-plot-or-export-fails-to-import-a-dependency">
+<h2>A plot or export fails to import a dependency<a class="headerlink" href="#a-plot-or-export-fails-to-import-a-dependency" title="Link to this heading">#</a></h2>
+<p>Field maps need Matplotlib. Labeled experiment plots and NetCDF export
+also use the experiment extra. Install them in the interpreter running
+the notebook or script.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"PyFiberModes[plotting,experiment]"</span>
+</pre></div>
+</div>
+<p>To rebuild the documentation from the repository root, install the
+documentation extra and run Sphinx with a non-interactive backend.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[documentation]"</span>
-<span class="nv">MPLBACKEND</span><span class="o">=</span>Agg<span class="w"> </span>make<span class="w"> </span>-C<span class="w"> </span>docs<span class="w"> </span>html
+<span class="nv">MPLBACKEND</span><span class="o">=</span>Agg<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>sphinx<span class="w"> </span>-W<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>docs/source<span class="w"> </span>docs/build/html
 </pre></div>
 </div>
 </section>
@@ -633,10 +676,11 @@ and rebuild from the repository root:</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#no-effective-index-solution">No effective-index solution</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fields-appear-clipped">Fields appear clipped</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dispersion-is-noisy-near-cutoff">Dispersion is noisy near cutoff</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation-examples-fail-locally">Documentation examples fail locally</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-mode-disappears-or-a-sweep-returns-nan">A mode disappears or a sweep returns NaN</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-field-looks-clipped-or-the-area-keeps-changing">The field looks clipped or the area keeps changing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-sign-of-dispersion-looks-wrong">The sign of dispersion looks wrong</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#powers-agree-but-the-output-phase-differs">Powers agree but the output phase differs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-plot-or-export-fails-to-import-a-dependency">A plot or export fails to import a dependency</a></li>
 </ul>
   </nav></div>
 

@@ -17,8 +17,10 @@ The supported import boundary and compatibility guarantees are defined in the
    code/fields
    code/analysis
    code/fundamentals
+   code/experiments
+   code/profiles
 
-.. grid:: 2
+.. grid:: 1 1 2 2
    :gutter: 2
 
    .. grid-item-card:: Fibers and layers
@@ -44,3 +46,15 @@ The supported import boundary and compatibility guarantees are defined in the
       :link-type: doc
 
       Mode identifiers and lower-level analytical helpers.
+
+   .. grid-item-card:: Experiments and sensitivity
+      :link: code/experiments
+      :link-type: doc
+
+      Track branches, export labeled data and separate dispersion contributions.
+
+   .. grid-item-card:: Materials, profiles and open boundaries
+      :link: code/profiles
+      :link-type: doc
+
+      Define graded cores, evaluate material indices and estimate bend loss.

@@ -118,3 +118,11 @@ For varying coupling, pass a function that takes a length quantity and returns
 a finite square matrix with inverse-length units at each position. Supply at
 least two strictly ordered positions. Decreasing positions propagate backward
 from the initial amplitudes at the first sample.
+
+For several coherent inputs, use :meth:`~PyFiberModes.propagation.CoupledModeSystem.propagate_many`.
+The launch axis sits between position and mode. For example,
+``result.powers[-1, :, 0]`` gives the first output mode's power for every
+launch at the final position. Follow the
+:doc:`phase scan <../gallery/analysis/plot_transfer_matrix>` to compare
+those powers with an analytical prediction, or see :doc:`../performance`
+for a compact transfer matrix example.

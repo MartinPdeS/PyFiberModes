@@ -108,6 +108,7 @@ Alternative solvers
 
 .. code-block:: python
 
+   from TypedUnit import ureg
    from PyFiberModes import GradedIndex, LP01, solve_profile
 
    profile = GradedIndex(radius=25 * ureg.um, core_index=1.48 * ureg.dimensionless,
@@ -166,7 +167,8 @@ Fields, propagation and design
 
 .. code-block:: python
 
-   from PyFiberModes import load_fiber
+   from TypedUnit import ureg
+   from PyFiberModes import HE11, LP01, load_fiber
    from PyFiberModes.sensitivity import dispersion_components
 
    fiber = load_fiber(fiber_name="SMF28", wavelength=1550 * ureg.nm)

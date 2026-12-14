@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Sweeps, design, and propagation &#8212; PyFiberModes 1.1.5 documentation</title>
+    <title>Sweeps, design, and propagation &#8212; PyFiberModes 1.2.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=4ba2fe5f"></script>
+    <script src="../_static/documentation_options.js?v=872021ae"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1.5" />
+  <meta name="docsearch:version" content="1.2.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -164,8 +164,8 @@
       
     
     
-    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes 1.1.5 documentation - Home"/>
-    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.5 documentation - Home"/>
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes"/>
   
   
 </a></div>
@@ -505,7 +505,7 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="../guide.html">Guide</a>
+    <a href="../guide.html">Choose a calculation</a>
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
@@ -561,7 +561,7 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../guide.html" class="nav-link">Guide</a></li>
+    <li class="breadcrumb-item"><a href="../guide.html" class="nav-link">Choose a calculation</a></li>
     
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
@@ -693,6 +693,13 @@ For varying coupling, pass a function that takes a length quantity and returns
 a finite square matrix with inverse-length units at each position. Supply at
 least two strictly ordered positions. Decreasing positions propagate backward
 from the initial amplitudes at the first sample.</p>
+<p>For several coherent inputs, use <a class="reference internal" href="../code/analysis.html#PyFiberModes.propagation.CoupledModeSystem.propagate_many" title="PyFiberModes.propagation.CoupledModeSystem.propagate_many"><code class="xref py py-meth docutils literal notranslate"><span class="pre">propagate_many()</span></code></a>.
+The launch axis sits between position and mode. For example,
+<code class="docutils literal notranslate"><span class="pre">result.powers[-1,</span> <span class="pre">:,</span> <span class="pre">0]</span></code> gives the first output mode’s power for every
+launch at the final position. Follow the
+<a class="reference internal" href="../gallery/analysis/plot_transfer_matrix.html"><span class="doc">phase scan</span></a> to compare
+those powers with an analytical prediction, or see <a class="reference internal" href="../performance.html"><span class="doc">Performance</span></a>
+for a compact transfer matrix example.</p>
 </section>
 </section>
 

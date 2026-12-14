@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Turn chromatic dispersion into a timing budget &#8212; PyFiberModes 1.1.5 documentation</title>
+    <title>Turn chromatic dispersion into a timing budget &#8212; PyFiberModes 1.2.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=4ba2fe5f"></script>
+    <script src="../../_static/documentation_options.js?v=872021ae"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1.5" />
+  <meta name="docsearch:version" content="1.2.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -164,8 +164,8 @@
       
     
     
-    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes 1.1.5 documentation - Home"/>
-    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.5 documentation - Home"/>
+    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes"/>
+    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes"/>
   
   
 </a></div>
@@ -550,6 +550,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_radius_tolerance.html">Will a radius tolerance keep the whole band single mode?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_structured_wavelength_sweep.html">Structured wavelength sweep</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analysis/plot_transfer_matrix.html">Control the output of a coupler with launch phase</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../validation/index.html">Validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -644,15 +645,15 @@ the group delay. Follow LP01 alone to isolate chromatic dispersion.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Experiment</span><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">LP01</span></a><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class reference internal" href="../../code/experiments.html#PyFiberModes.experiment.Experiment" title="PyFiberModes.Experiment"><span class="n">Experiment</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">LP01</span></a><span class="w">
 </span><span class="w">
 </span><span class="n">length</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">km</span><span class="w">
 </span><span class="n">spacing</span> <span class="o">=</span> <span class="mf">0.8</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="w">
 </span><span class="n">wavelength</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1200</span><span class="p">,</span> <span class="mi">1651</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="w">
-</span><span class="n">scan</span> <span class="o">=</span> <span class="n">Experiment</span><span class="p">(</span><span class="n">fiber</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">SMF28</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="n">wavelength</span><span class="p">,</span> <span class="n">modes</span><span class="o">=</span><span class="p">[</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">LP01</span></a><span class="p">]</span><span class="p">)</span><span class="w">
-</span><span class="n">result</span> <span class="o">=</span> <span class="n">scan</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span><span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">group_index</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">dispersion</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span><span class="n">group</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">group_index</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="w">
-</span><span class="n">dispersion</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">dispersion</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">ps / nm / km</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/experiments.html#PyFiberModes.experiment.Experiment" title="PyFiberModes.Experiment"><span class="n">scan</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class reference internal" href="../../code/experiments.html#PyFiberModes.experiment.Experiment" title="PyFiberModes.Experiment"><span class="n">Experiment</span></a><span class="p">(</span><span class="n">fiber</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">SMF28</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="n">wavelength</span><span class="p">,</span> <span class="n">modes</span><span class="o">=</span><span class="p">[</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">LP01</span></a><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/experiments.html#PyFiberModes.experiment.ExperimentResult" title="PyFiberModes.ExperimentResult"><span class="n">result</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-method reference internal" href="../../code/experiments.html#PyFiberModes.experiment.Experiment.compute" title="PyFiberModes.Experiment.compute"><span class="n">scan</span><span class="o">.</span><span class="n">compute</span></a><span class="p">(</span><span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">group_index</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">dispersion</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">group</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/experiments.html#PyFiberModes.experiment.ExperimentResult" title="PyFiberModes.ExperimentResult"><span class="n">result</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">group_index</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="n">dispersion</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/experiments.html#PyFiberModes.experiment.ExperimentResult" title="PyFiberModes.ExperimentResult"><span class="n">result</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">dispersion</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">ps / nm / km</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <section id="cross-check-the-slope">
 <h2>Cross-check the slope<a class="headerlink" href="#cross-check-the-slope" title="Link to this heading">#</a></h2>
@@ -703,7 +704,7 @@ wavelengths. A broadband pulse near zero dispersion also samples the
 slope of D. Its full waveform depends on spectral phase and shape.
 <a class="reference internal" href="../analysis/plot_dispersion_budget.html"><span class="doc">Separate the material and waveguide contributions</span></a>
 to investigate the sign change.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.342 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.389 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-smf28-plot-smf28-dispersion-vs-wavelength-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/082c2c76a7e9bcc6ed9f998b3b19869a/plot_smf28_dispersion_vs_wavelength.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_smf28_dispersion_vs_wavelength.ipynb</span></code></a></p>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Computation times &#8212; PyFiberModes 1.1.5 documentation</title>
+    <title>Computation times &#8212; PyFiberModes 1.2.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=4ba2fe5f"></script>
+    <script src="_static/documentation_options.js?v=872021ae"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1.5" />
+  <meta name="docsearch:version" content="1.2.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -161,8 +161,8 @@
       
     
     
-    <img src="_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes 1.1.5 documentation - Home"/>
-    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.5 documentation - Home"/>
+    <img src="_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes"/>
+    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes"/>
   
   
 </a></div>
@@ -555,6 +555,7 @@
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_radius_tolerance.html">Will a radius tolerance keep the whole band single mode?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_structured_wavelength_sweep.html">Structured wavelength sweep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_transfer_matrix.html">Control the output of a coupler with launch phase</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/validation/index.html">Validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -574,9 +575,14 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="code.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="code/fibers.html">Fibers and layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code/fields.html">Fields and coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="code/fields.html">Fields and coordinates</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="_modules/PyFiberModes/coordinates.html">Coordinate grid source</a></li>
+</ul>
+</details></li>
 <li class="toctree-l2"><a class="reference internal" href="code/analysis.html">Analysis, design, and propagation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code/fundamentals.html">Modes and fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code/experiments.html">Experiments and sensitivity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code/profiles.html">Materials, profiles and open boundaries</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="resources.html">Resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -652,7 +658,7 @@
   
   <section id="computation-times">
 <span id="sphx-glr-sg-execution-times"></span><h1>Computation times<a class="headerlink" href="#computation-times" title="Link to this heading">#</a></h1>
-<p><strong>00:14.702</strong> total execution time for 35 files <strong>from all galleries</strong>:</p>
+<p><strong>00:15.031</strong> total execution time for 36 files <strong>from all galleries</strong>:</p>
 <div class="docutils container">
 <style scoped>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
@@ -674,143 +680,147 @@ $(document).ready( function () {
 </thead>
 <tbody>
 <tr class="row-even"><td><p><a class="reference internal" href="gallery/basic/plot_comparison_solvers.html#sphx-glr-gallery-basic-plot-comparison-solvers-py"><span class="std std-ref">When does the outer glass boundary matter?</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/basic/plot_comparison_solvers.py</span></code>)</p></td>
-<td><p>00:02.742</p></td>
+<td><p>00:02.724</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="gallery/SMF28/plot_smf28_group_index_vs_wavelength.html#sphx-glr-gallery-smf28-plot-smf28-group-index-vs-wavelength-py"><span class="std std-ref">From phase index to travel time</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/SMF28/plot_smf28_group_index_vs_wavelength.py</span></code>)</p></td>
-<td><p>00:02.378</p></td>
+<td><p>00:02.390</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="gallery/SMF28/plot_smf28_dispersion_vs_wavelength.html#sphx-glr-gallery-smf28-plot-smf28-dispersion-vs-wavelength-py"><span class="std std-ref">Turn chromatic dispersion into a timing budget</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/SMF28/plot_smf28_dispersion_vs_wavelength.py</span></code>)</p></td>
-<td><p>00:02.342</p></td>
+<td><p>00:02.389</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="gallery/analysis/plot_dispersion_budget.html#sphx-glr-gallery-analysis-plot-dispersion-budget-py"><span class="std std-ref">Find the zero-dispersion wavelength</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/analysis/plot_dispersion_budget.py</span></code>)</p></td>
-<td><p>00:01.015</p></td>
+<td><p>00:01.031</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/fields/plot_launch_alignment.html#sphx-glr-gallery-fields-plot-launch-alignment-py"><span class="std std-ref">How accurately must a Gaussian beam be aligned?</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/fields/plot_launch_alignment.py</span></code>)</p></td>
-<td><p>00:00.499</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/basic/plot_mode_field.html#sphx-glr-gallery-basic-plot-mode-field-py"><span class="std std-ref">Why a two-lobed mode has a dark center</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/basic/plot_mode_field.py</span></code>)</p></td>
+<td><p>00:00.522</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/basic/plot_mode_field.html#sphx-glr-gallery-basic-plot-mode-field-py"><span class="std std-ref">Why a two-lobed mode has a dark center</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/basic/plot_mode_field.py</span></code>)</p></td>
-<td><p>00:00.499</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/fields/plot_launch_alignment.html#sphx-glr-gallery-fields-plot-launch-alignment-py"><span class="std std-ref">How accurately must a Gaussian beam be aligned?</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/fields/plot_launch_alignment.py</span></code>)</p></td>
+<td><p>00:00.497</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/analysis/plot_mode_cutoff.html#sphx-glr-gallery-analysis-plot-mode-cutoff-py"><span class="std std-ref">When does the fiber become single mode?</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/analysis/plot_mode_cutoff.py</span></code>)</p></td>
-<td><p>00:00.418</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/analysis/plot_radius_tolerance.html#sphx-glr-gallery-analysis-plot-radius-tolerance-py"><span class="std std-ref">Will a radius tolerance keep the whole band single mode?</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/analysis/plot_radius_tolerance.py</span></code>)</p></td>
+<td><p>00:00.407</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/analysis/plot_radius_tolerance.html#sphx-glr-gallery-analysis-plot-radius-tolerance-py"><span class="std std-ref">Will a radius tolerance keep the whole band single mode?</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/analysis/plot_radius_tolerance.py</span></code>)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/analysis/plot_mode_cutoff.html#sphx-glr-gallery-analysis-plot-mode-cutoff-py"><span class="std std-ref">When does the fiber become single mode?</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/analysis/plot_mode_cutoff.py</span></code>)</p></td>
 <td><p>00:00.405</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="gallery/fields/plot_confinement_by_radius.html#sphx-glr-gallery-fields-plot-confinement-by-radius-py"><span class="std std-ref">How large a window contains 95% of the field?</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/fields/plot_confinement_by_radius.py</span></code>)</p></td>
-<td><p>00:00.381</p></td>
+<td><p>00:00.384</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/fields/plot_polarization_rotation.html#sphx-glr-gallery-fields-plot-polarization-rotation-py"><span class="std std-ref">Rotate the polarization and keep one color scale</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/fields/plot_polarization_rotation.py</span></code>)</p></td>
-<td><p>00:00.347</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/fields/plot_vector_components.html#sphx-glr-gallery-fields-plot-vector-components-py"><span class="std std-ref">Resolve weak components of HE11</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/fields/plot_vector_components.py</span></code>)</p></td>
+<td><p>00:00.340</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/fields/plot_vector_components.html#sphx-glr-gallery-fields-plot-vector-components-py"><span class="std std-ref">Resolve weak components of HE11</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/fields/plot_vector_components.py</span></code>)</p></td>
-<td><p>00:00.342</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/fields/plot_polarization_rotation.html#sphx-glr-gallery-fields-plot-polarization-rotation-py"><span class="std std-ref">Rotate the polarization and keep one color scale</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/fields/plot_polarization_rotation.py</span></code>)</p></td>
+<td><p>00:00.335</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="gallery/basic/plot_mode_field_1.html#sphx-glr-gallery-basic-plot-mode-field-1-py"><span class="std std-ref">Normalize a vector mode to 1 mW</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/basic/plot_mode_field_1.py</span></code>)</p></td>
-<td><p>00:00.293</p></td>
+<td><p>00:00.295</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="gallery/basic/plot_dispersion.html#sphx-glr-gallery-basic-plot-dispersion-py"><span class="std std-ref">Tune waveguide dispersion with core index</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/basic/plot_dispersion.py</span></code>)</p></td>
-<td><p>00:00.285</p></td>
+<td><p>00:00.289</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/basic/plot_group_index.html#sphx-glr-gallery-basic-plot-group-index-py"><span class="std std-ref">Find two vector modes with equal group delay</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/basic/plot_group_index.py</span></code>)</p></td>
-<td><p>00:00.274</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/validation/plot_solver_report.html#sphx-glr-gallery-validation-plot-solver-report-py"><span class="std std-ref">Independent solver and dispersion checks</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/validation/plot_solver_report.py</span></code>)</p></td>
+<td><p>00:00.277</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/validation/plot_solver_report.html#sphx-glr-gallery-validation-plot-solver-report-py"><span class="std std-ref">Independent solver and dispersion checks</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/validation/plot_solver_report.py</span></code>)</p></td>
-<td><p>00:00.273</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/basic/plot_group_index.html#sphx-glr-gallery-basic-plot-group-index-py"><span class="std std-ref">Find two vector modes with equal group delay</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/basic/plot_group_index.py</span></code>)</p></td>
+<td><p>00:00.277</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/basic/plot_U_vs_V.html#sphx-glr-gallery-basic-plot-u-vs-v-py"><span class="std std-ref">Read a vector-mode diagram in U and V</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/basic/plot_U_vs_V.py</span></code>)</p></td>
-<td><p>00:00.241</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/analysis/plot_transfer_matrix.html#sphx-glr-gallery-analysis-plot-transfer-matrix-py"><span class="std std-ref">Control the output of a coupler with launch phase</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/analysis/plot_transfer_matrix.py</span></code>)</p></td>
+<td><p>00:00.254</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/fields/plot_mode_atlas.html#sphx-glr-gallery-fields-plot-mode-atlas-py"><span class="std std-ref">Read the nodes of four LP modes</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/fields/plot_mode_atlas.py</span></code>)</p></td>
-<td><p>00:00.202</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/basic/plot_U_vs_V.html#sphx-glr-gallery-basic-plot-u-vs-v-py"><span class="std std-ref">Read a vector-mode diagram in U and V</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/basic/plot_U_vs_V.py</span></code>)</p></td>
+<td><p>00:00.243</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/basic/plot_mode_field_2.html#sphx-glr-gallery-basic-plot-mode-field-2-py"><span class="std std-ref">Locate radial nodes without a 2D mesh</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/basic/plot_mode_field_2.py</span></code>)</p></td>
-<td><p>00:00.181</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/fields/plot_mode_atlas.html#sphx-glr-gallery-fields-plot-mode-atlas-py"><span class="std std-ref">Read the nodes of four LP modes</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/fields/plot_mode_atlas.py</span></code>)</p></td>
+<td><p>00:00.201</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/basic/plot_effective_index.html#sphx-glr-gallery-basic-plot-effective-index-py"><span class="std std-ref">Separate the guided branches of a fiber family</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/basic/plot_effective_index.py</span></code>)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/basic/plot_mode_field_2.html#sphx-glr-gallery-basic-plot-mode-field-2-py"><span class="std std-ref">Locate radial nodes without a 2D mesh</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/basic/plot_mode_field_2.py</span></code>)</p></td>
+<td><p>00:00.180</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/basic/plot_effective_index.html#sphx-glr-gallery-basic-plot-effective-index-py"><span class="std std-ref">Separate the guided branches of a fiber family</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/basic/plot_effective_index.py</span></code>)</p></td>
 <td><p>00:00.172</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/specialty_fibers/plot_specialty_mode_indices.html#sphx-glr-gallery-specialty-fibers-plot-specialty-mode-indices-py"><span class="std std-ref">Specialty-fiber mode indices</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/specialty_fibers/plot_specialty_mode_indices.py</span></code>)</p></td>
-<td><p>00:00.151</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/specialty_fibers/plot_specialty_mode_indices.html#sphx-glr-gallery-specialty-fibers-plot-specialty-mode-indices-py"><span class="std std-ref">Specialty-fiber mode indices</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/specialty_fibers/plot_specialty_mode_indices.py</span></code>)</p></td>
+<td><p>00:00.150</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/basic/plot_neff_tapered_fiber.html#sphx-glr-gallery-basic-plot-neff-tapered-fiber-py"><span class="std std-ref">Follow a shrinking core through cutoff</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/basic/plot_neff_tapered_fiber.py</span></code>)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/basic/plot_neff_tapered_fiber.html#sphx-glr-gallery-basic-plot-neff-tapered-fiber-py"><span class="std std-ref">Follow a shrinking core through cutoff</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/basic/plot_neff_tapered_fiber.py</span></code>)</p></td>
 <td><p>00:00.127</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/basic/plot_fiber_LP_modes.html#sphx-glr-gallery-basic-plot-fiber-lp-modes-py"><span class="std std-ref">Will two pulses arrive together?</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/basic/plot_fiber_LP_modes.py</span></code>)</p></td>
-<td><p>00:00.120</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/basic/plot_fiber_LP_modes.html#sphx-glr-gallery-basic-plot-fiber-lp-modes-py"><span class="std std-ref">Will two pulses arrive together?</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/basic/plot_fiber_LP_modes.py</span></code>)</p></td>
+<td><p>00:00.119</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/analysis/plot_radius_fit.html#sphx-glr-gallery-analysis-plot-radius-fit-py"><span class="std std-ref">Infer a core radius from an effective index</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/analysis/plot_radius_fit.py</span></code>)</p></td>
-<td><p>00:00.112</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/analysis/plot_radius_fit.html#sphx-glr-gallery-analysis-plot-radius-fit-py"><span class="std std-ref">Infer a core radius from an effective index</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/analysis/plot_radius_fit.py</span></code>)</p></td>
+<td><p>00:00.116</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/analysis/plot_coupled_mode_exchange.html#sphx-glr-gallery-analysis-plot-coupled-mode-exchange-py"><span class="std std-ref">Check power exchange between two modes</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/analysis/plot_coupled_mode_exchange.py</span></code>)</p></td>
-<td><p>00:00.104</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/analysis/plot_coupled_mode_exchange.html#sphx-glr-gallery-analysis-plot-coupled-mode-exchange-py"><span class="std std-ref">Check power exchange between two modes</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/analysis/plot_coupled_mode_exchange.py</span></code>)</p></td>
+<td><p>00:00.113</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/SMF28/plot_smf28.html#sphx-glr-gallery-smf28-plot-smf28-py"><span class="std std-ref">Audit the catalog model at three wavelengths</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/SMF28/plot_smf28.py</span></code>)</p></td>
-<td><p>00:00.088</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/SMF28/plot_smf28.html#sphx-glr-gallery-smf28-plot-smf28-py"><span class="std std-ref">Audit the catalog model at three wavelengths</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/SMF28/plot_smf28.py</span></code>)</p></td>
+<td><p>00:00.089</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/analysis/plot_structured_wavelength_sweep.html#sphx-glr-gallery-analysis-plot-structured-wavelength-sweep-py"><span class="std std-ref">Structured wavelength sweep</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/analysis/plot_structured_wavelength_sweep.py</span></code>)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/analysis/plot_structured_wavelength_sweep.html#sphx-glr-gallery-analysis-plot-structured-wavelength-sweep-py"><span class="std std-ref">Structured wavelength sweep</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/analysis/plot_structured_wavelength_sweep.py</span></code>)</p></td>
+<td><p>00:00.086</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/validation/plot_effective_index_bounds.html#sphx-glr-gallery-validation-plot-effective-index-bounds-py"><span class="std std-ref">Effective-index bounds</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/validation/plot_effective_index_bounds.py</span></code>)</p></td>
 <td><p>00:00.085</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/validation/plot_effective_index_bounds.html#sphx-glr-gallery-validation-plot-effective-index-bounds-py"><span class="std std-ref">Effective-index bounds</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/validation/plot_effective_index_bounds.py</span></code>)</p></td>
-<td><p>00:00.085</p></td>
-<td><p>0.0</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/specialty_fibers/plot_specialty_fiber_catalog.html#sphx-glr-gallery-specialty-fibers-plot-specialty-fiber-catalog-py"><span class="std std-ref">Specialty-fiber catalog</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/specialty_fibers/plot_specialty_fiber_catalog.py</span></code>)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/specialty_fibers/plot_specialty_fiber_catalog.html#sphx-glr-gallery-specialty-fibers-plot-specialty-fiber-catalog-py"><span class="std std-ref">Specialty-fiber catalog</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/specialty_fibers/plot_specialty_fiber_catalog.py</span></code>)</p></td>
 <td><p>00:00.082</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/specialty_fibers/plot_refractive_index_profile.html#sphx-glr-gallery-specialty-fibers-plot-refractive-index-profile-py"><span class="std std-ref">Refractive-index profile</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/specialty_fibers/plot_refractive_index_profile.py</span></code>)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/specialty_fibers/plot_refractive_index_profile.html#sphx-glr-gallery-specialty-fibers-plot-refractive-index-profile-py"><span class="std std-ref">Refractive-index profile</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/specialty_fibers/plot_refractive_index_profile.py</span></code>)</p></td>
 <td><p>00:00.081</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/benchmarks/plot_field_grid_scaling.html#sphx-glr-gallery-benchmarks-plot-field-grid-scaling-py"><span class="std std-ref">Field-grid scaling</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/benchmarks/plot_field_grid_scaling.py</span></code>)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/validation/plot_normalized_effective_index.html#sphx-glr-gallery-validation-plot-normalized-effective-index-py"><span class="std std-ref">Normalized effective index</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/validation/plot_normalized_effective_index.py</span></code>)</p></td>
 <td><p>00:00.074</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/validation/plot_normalized_effective_index.html#sphx-glr-gallery-validation-plot-normalized-effective-index-py"><span class="std std-ref">Normalized effective index</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/validation/plot_normalized_effective_index.py</span></code>)</p></td>
-<td><p>00:00.071</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/benchmarks/plot_field_grid_scaling.html#sphx-glr-gallery-benchmarks-plot-field-grid-scaling-py"><span class="std std-ref">Field-grid scaling</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/benchmarks/plot_field_grid_scaling.py</span></code>)</p></td>
+<td><p>00:00.069</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/validation/plot_field_area_convergence.html#sphx-glr-gallery-validation-plot-field-area-convergence-py"><span class="std std-ref">Effective-area convergence</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/validation/plot_field_area_convergence.py</span></code>)</p></td>
-<td><p>00:00.067</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/validation/plot_field_area_convergence.html#sphx-glr-gallery-validation-plot-field-area-convergence-py"><span class="std std-ref">Effective-area convergence</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/validation/plot_field_area_convergence.py</span></code>)</p></td>
+<td><p>00:00.066</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/benchmarks/plot_component_batching_speedup.html#sphx-glr-gallery-benchmarks-plot-component-batching-speedup-py"><span class="std std-ref">Component batching</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/benchmarks/plot_component_batching_speedup.py</span></code>)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/benchmarks/plot_component_batching_speedup.html#sphx-glr-gallery-benchmarks-plot-component-batching-speedup-py"><span class="std std-ref">Component batching</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/benchmarks/plot_component_batching_speedup.py</span></code>)</p></td>
 <td><p>00:00.062</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/analysis/plot_guided_mode_discovery.html#sphx-glr-gallery-analysis-plot-guided-mode-discovery-py"><span class="std std-ref">Guided-mode discovery</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/analysis/plot_guided_mode_discovery.py</span></code>)</p></td>
-<td><p>00:00.052</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/analysis/plot_guided_mode_discovery.html#sphx-glr-gallery-analysis-plot-guided-mode-discovery-py"><span class="std std-ref">Guided-mode discovery</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/analysis/plot_guided_mode_discovery.py</span></code>)</p></td>
+<td><p>00:00.053</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/benchmarks/plot_modal_cache_speedup.html#sphx-glr-gallery-benchmarks-plot-modal-cache-speedup-py"><span class="std std-ref">Modal-cache speedup</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/benchmarks/plot_modal_cache_speedup.py</span></code>)</p></td>
-<td><p>00:00.052</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/benchmarks/plot_modal_cache_speedup.html#sphx-glr-gallery-benchmarks-plot-modal-cache-speedup-py"><span class="std std-ref">Modal-cache speedup</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/benchmarks/plot_modal_cache_speedup.py</span></code>)</p></td>
+<td><p>00:00.047</p></td>
 <td><p>0.0</p></td>
 </tr>
 </tbody>

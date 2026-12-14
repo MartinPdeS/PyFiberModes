@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Experiments and numerical validation &#8212; PyFiberModes 1.1.5 documentation</title>
+    <title>Experiments and numerical validation &#8212; PyFiberModes 1.2.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=4ba2fe5f"></script>
+    <script src="_static/documentation_options.js?v=872021ae"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1.5" />
+  <meta name="docsearch:version" content="1.2.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -163,8 +163,8 @@
       
     
     
-    <img src="_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes 1.1.5 documentation - Home"/>
-    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.5 documentation - Home"/>
+    <img src="_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes"/>
+    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes"/>
   
   
 </a></div>
@@ -568,6 +568,7 @@
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_radius_tolerance.html">Will a radius tolerance keep the whole band single mode?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_structured_wavelength_sweep.html">Structured wavelength sweep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_transfer_matrix.html">Control the output of a coupler with launch phase</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/validation/index.html">Validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -587,9 +588,14 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="code.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="code/fibers.html">Fibers and layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code/fields.html">Fields and coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="code/fields.html">Fields and coordinates</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="_modules/PyFiberModes/coordinates.html">Coordinate grid source</a></li>
+</ul>
+</details></li>
 <li class="toctree-l2"><a class="reference internal" href="code/analysis.html">Analysis, design, and propagation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code/fundamentals.html">Modes and fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code/experiments.html">Experiments and sensitivity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code/profiles.html">Materials, profiles and open boundaries</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="resources.html">Resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -758,7 +764,8 @@ cutoff metrics and field-dependent scans retain Python orchestration.</p>
 </section>
 <section id="alternative-solvers">
 <h2>Alternative solvers<a class="headerlink" href="#alternative-solvers" title="Link to this heading">#</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">GradedIndex</span><span class="p">,</span> <span class="n">LP01</span><span class="p">,</span> <span class="n">solve_profile</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">GradedIndex</span><span class="p">,</span> <span class="n">LP01</span><span class="p">,</span> <span class="n">solve_profile</span>
 
 <span class="n">profile</span> <span class="o">=</span> <span class="n">GradedIndex</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mi">25</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">um</span><span class="p">,</span> <span class="n">core_index</span><span class="o">=</span><span class="mf">1.48</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">dimensionless</span><span class="p">,</span>
                       <span class="n">cladding_index</span><span class="o">=</span><span class="mf">1.44</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">dimensionless</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
@@ -810,7 +817,8 @@ raises an error. Start with a coarse mesh and check several seeds.</p>
 </section>
 <section id="fields-propagation-and-design">
 <h2>Fields, propagation and design<a class="headerlink" href="#fields-propagation-and-design" title="Link to this heading">#</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_fiber</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">HE11</span><span class="p">,</span> <span class="n">LP01</span><span class="p">,</span> <span class="n">load_fiber</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes.sensitivity</span><span class="w"> </span><span class="kn">import</span> <span class="n">dispersion_components</span>
 
 <span class="n">fiber</span> <span class="o">=</span> <span class="n">load_fiber</span><span class="p">(</span><span class="n">fiber_name</span><span class="o">=</span><span class="s2">"SMF28"</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mi">1550</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="p">)</span>

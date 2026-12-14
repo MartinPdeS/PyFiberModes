@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Experiments and numerical validation &#8212; PyFiberModes 1.2.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/default.css?v=c70d8352" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=8ab1ff7f" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=872021ae"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'experiments';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.2.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="icon" href="_static/favicon.png"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Worked examples" href="examples.html" />
+    <link rel="prev" title="Theory and conventions" href="theory.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.2.0" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  
+    
+    <body data-default-mode="auto"
+          data-mpd-layout="docs"
+          >
+  
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+    
+    <div class="mpd-masthead d-print-none">
+      <div class="mpd-masthead-inner bd-page-width">
+        <span class="mpd-byline">
+          <span class="mpd-mark" aria-hidden="true"></span>
+          <span>Martin Poinsinet de Sivry-Houle</span>
+        </span>
+        
+          <a class="mpd-projects-link" href="https://github.com/MartinPdeS?tab=repositories">
+            Projects <span aria-hidden="true">↗</span>
+          </a>
+        
+      </div>
+    </div>
+  
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes"/>
+    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Experiments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="resources.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/PyFiberModes" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFiberModes/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/PyFiberModes" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+  
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Experiments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="resources.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/PyFiberModes" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFiberModes/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/PyFiberModes" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+
+  
+
+
+
+  
+
+<nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <p class="bd-links__title">
+    
+    <a href="index.html">Documentation</a>
+    
+  </p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Start</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="guide.html">Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="user_guide/index.html">User guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/units.html">Units and conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/fibers.html">Defining fibers and materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/modes.html">Modes and modal properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/fields.html">Fields, power, and overlap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/sweeps.html">Sweeps, design, and propagation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/reproducibility.html">Validation and reproducibility</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html">From a fiber model to a design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory.html">Theory and conventions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Experiments</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/basic/index.html">Fiber fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_U_vs_V.html">Read a vector-mode diagram in U and V</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_comparison_solvers.html">When does the outer glass boundary matter?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_dispersion.html">Tune waveguide dispersion with core index</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_effective_index.html">Separate the guided branches of a fiber family</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_fiber_LP_modes.html">Will two pulses arrive together?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_group_index.html">Find two vector modes with equal group delay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_mode_field.html">Why a two-lobed mode has a dark center</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_mode_field_1.html">Normalize a vector mode to 1 mW</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_mode_field_2.html">Locate radial nodes without a 2D mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_neff_tapered_fiber.html">Follow a shrinking core through cutoff</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/SMF28/index.html">A telecom link with SMF28</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/SMF28/plot_smf28.html">Audit the catalog model at three wavelengths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/SMF28/plot_smf28_dispersion_vs_wavelength.html">Turn chromatic dispersion into a timing budget</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/SMF28/plot_smf28_group_index_vs_wavelength.html">From phase index to travel time</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/specialty_fibers/index.html">Specialty-fiber examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/specialty_fibers/plot_refractive_index_profile.html">Refractive-index profile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/specialty_fibers/plot_specialty_fiber_catalog.html">Specialty-fiber catalog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/specialty_fibers/plot_specialty_mode_indices.html">Specialty-fiber mode indices</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/fields/index.html">Fields and power</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fields/plot_confinement_by_radius.html">How large a window contains 95% of the field?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fields/plot_launch_alignment.html">How accurately must a Gaussian beam be aligned?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fields/plot_mode_atlas.html">Read the nodes of four LP modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fields/plot_polarization_rotation.html">Rotate the polarization and keep one color scale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fields/plot_vector_components.html">Resolve weak components of HE11</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/analysis/index.html">Analysis and design</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_coupled_mode_exchange.html">Check power exchange between two modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_dispersion_budget.html">Find the zero-dispersion wavelength</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_guided_mode_discovery.html">Guided-mode discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_mode_cutoff.html">When does the fiber become single mode?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_radius_tolerance.html">Will a radius tolerance keep the whole band single mode?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_structured_wavelength_sweep.html">Structured wavelength sweep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_transfer_matrix.html">Control the output of a coupler with launch phase</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/validation/index.html">Validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_effective_index_bounds.html">Effective-index bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_field_area_convergence.html">Effective-area convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_normalized_effective_index.html">Normalized effective index</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_solver_report.html">Independent solver and dispersion checks</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/benchmarks/index.html">Benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/benchmarks/plot_component_batching_speedup.html">Component batching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/benchmarks/plot_field_grid_scaling.html">Field-grid scaling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/benchmarks/plot_modal_cache_speedup.html">Modal-cache speedup</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="code.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="code/fibers.html">Fibers and layers</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="code/fields.html">Fields and coordinates</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="_modules/PyFiberModes/coordinates.html">Coordinate grid source</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="code/analysis.html">Analysis, design, and propagation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code/fundamentals.html">Modes and fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code/experiments.html">Experiments and sensitivity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code/profiles.html">Materials, profiles and open boundaries</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="resources.html">Resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_policy.html">Public API and compatibility policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="public_api_contract.html">Public API contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration_guide.html">Migration guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+  
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Experiments and numerical validation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  
+  
+  
+  <section id="experiments-and-numerical-validation">
+<h1>Experiments and numerical validation<a class="headerlink" href="#experiments-and-numerical-validation" title="Link to this heading">#</a></h1>
+<p>Install the plotting and experiment extras to use the desktop application,
+labeled exports and plots. Building from source needs CMake 3.20 or newer
+with C++20 and Fortran compilers (for example, gfortran). The build backend provides pybind11. TypedUnit supplies
+the shared quantity registry.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"PyFiberModes[experiment,plotting]"</span>
+pyfibermodes-studio
+</pre></div>
+</div>
+<p>Studio uses Tk and Matplotlib. Enter a wavelength in nm. Select a catalog entry or supply custom
+layers as a JSON list, for example <code class="docutils literal notranslate"><span class="pre">[[4.1,</span> <span class="pre">1.451],</span> <span class="pre">[null,</span> <span class="pre">1.444]]</span></code>.
+Radii are in micrometers and the exterior extends indefinitely. A string
+such as <code class="docutils literal notranslate"><span class="pre">&quot;main/SiO2/Malitson&quot;</span></code> selects a material from a local PyOptik
+snapshot when PyOptik is installed. The propagation view assumes two
+identical guides. Specify the coupling in inverse meters and the propagation
+length in mm. Optimization needs a target effective index. Save the
+settings and a runnable Python script with <strong>Save JSON and Python</strong>.</p>
+<section id="tracking-branches">
+<h2>Tracking branches<a class="headerlink" href="#tracking-branches" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Experiment</span><span class="p">,</span> <span class="n">HE11</span><span class="p">,</span> <span class="n">HE12</span>
+
+<span class="n">scan</span> <span class="o">=</span> <span class="n">Experiment</span><span class="p">(</span>
+    <span class="n">fiber</span><span class="o">=</span><span class="s2">"SMF28"</span><span class="p">,</span>
+    <span class="n">wavelength</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">1550</span><span class="p">,</span> <span class="mi">51</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="p">,</span>
+    <span class="n">radius_scale</span><span class="o">=</span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span>
+    <span class="n">modes</span><span class="o">=</span><span class="p">[</span><span class="n">HE11</span><span class="p">,</span> <span class="n">HE12</span><span class="p">],</span>
+    <span class="n">tracking</span><span class="o">=</span><span class="s2">"overlap"</span><span class="p">,</span>
+    <span class="n">limit</span><span class="o">=</span><span class="mi">30</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">um</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">scan</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span><span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s2">"effective_index"</span><span class="p">,</span> <span class="s2">"effective_area"</span><span class="p">),</span> <span class="n">workers</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">overlap</span><span class="p">)</span>
+<span class="n">result</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="s2">"effective_index"</span><span class="p">)</span>
+<span class="n">result</span><span class="o">.</span><span class="n">to_netcdf</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s2">"modes.nc"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Arrays follow radius scale, wavelength and branch order. Catalog names
+re-evaluate material indices at every wavelength. Supplying an existing
+Fiber holds layer indices fixed. Use <code class="docutils literal notranslate"><span class="pre">axis=&quot;radius_scale&quot;</span></code> for independent
+tapers at each wavelength. Overlap tracking assigns independent scan lines to worker threads.</p>
+<p>The default follows mode labels. Use <code class="docutils literal notranslate"><span class="pre">tracking=&quot;index&quot;</span></code> to sort by descending
+effective index. Overlap tracking compares normalized electric samples on a
+common Cartesian grid and uses a global one-to-one assignment. Include all
+candidate modes of interest. Check convergence in both window and grid size.
+A small overlap or unavailable solution makes the assignment ambiguous.
+Degenerate groups are aligned as subspaces. A single phase is undefined for
+such a group. The returned metrics refer to the assigned eigenmodes, with
+phase corrections recorded in radians. A change of assignment can indicate
+a crossing. Call result.transitions() to flag changes and local gap minima. Inspect the spectra before interpreting it as an avoided crossing.</p>
+<p><code class="docutils literal notranslate"><span class="pre">error_estimate</span></code> is a numerical root-location tolerance where available.
+It excludes model errors, discretization error and uncertainty in mode identity.
+Residuals use the backend’s characteristic equation. Missing diagnostics are
+NaN. Ordinary single-axis sweeps also expose a status matrix.</p>
+</section>
+<section id="native-wavelength-sweeps">
+<h2>Native wavelength sweeps<a class="headerlink" href="#native-wavelength-sweeps" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">HE11</span><span class="p">,</span> <span class="n">LP01</span><span class="p">,</span> <span class="n">TE01</span><span class="p">,</span> <span class="n">load_fiber</span>
+
+<span class="n">fiber</span> <span class="o">=</span> <span class="n">load_fiber</span><span class="p">(</span><span class="n">fiber_name</span><span class="o">=</span><span class="s2">"SMF28"</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mi">850</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="p">)</span>
+<span class="n">sweep</span> <span class="o">=</span> <span class="n">fiber</span><span class="o">.</span><span class="n">sweep</span><span class="p">(</span>
+    <span class="n">parameters</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">128</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="p">,</span>
+    <span class="n">modes</span><span class="o">=</span><span class="p">[</span><span class="n">LP01</span><span class="p">,</span> <span class="n">HE11</span><span class="p">,</span> <span class="n">TE01</span><span class="p">],</span>
+    <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="s2">"effective_index"</span><span class="p">,</span> <span class="s2">"group_index"</span><span class="p">,</span> <span class="s2">"dispersion"</span><span class="p">],</span>
+    <span class="n">workers</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sweep</span><span class="p">[</span><span class="s2">"dispersion"</span><span class="p">],</span> <span class="n">sweep</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The native grid evaluates effective index, normalized beta, propagation
+constant, velocities, group index, group velocity dispersion, dispersion
+and S parameter. Wavelength sweeps keep the input fiber’s indices fixed.
+The default is one worker. Larger worker counts distribute independent
+points and modes across C++ threads, capped by hardware concurrency and
+the number of tasks. Each thread writes separate output slots. Inputs
+are copied before releasing the GIL and NumPy owns the result arrays.
+Use one worker when distributing many sweeps across external processes.</p>
+<p>The scalar methods and ordinary sweeps use fourth-order central differences
+of the propagation constant with a fractional angular frequency step of
+0.001. The first two derivatives share five samples. The third uses seven.
+Near cutoff, a missing stencil sample can leave the central index available
+while the derivative is NaN and the status is <code class="docutils literal notranslate"><span class="pre">metric_failed</span></code>.</p>
+<p>For material dispersion, use <code class="docutils literal notranslate"><span class="pre">Experiment</span></code> with a catalog name. Python
+evaluates the material model at seven wavelength samples per point.
+The native grid reuses them across modes and radius scales. It compares
+the resulting dispersion with the frozen-index calculation. The fine and
+coarse fractional wavelength steps are 0.0025 and 0.005. The S parameter
+retains the frozen-index angular frequency convention. Custom setters,
+cutoff metrics and field-dependent scans retain Python orchestration.</p>
+</section>
+<section id="alternative-solvers">
+<h2>Alternative solvers<a class="headerlink" href="#alternative-solvers" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">GradedIndex</span><span class="p">,</span> <span class="n">LP01</span><span class="p">,</span> <span class="n">solve_profile</span>
+
+<span class="n">profile</span> <span class="o">=</span> <span class="n">GradedIndex</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mi">25</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">um</span><span class="p">,</span> <span class="n">core_index</span><span class="o">=</span><span class="mf">1.48</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">dimensionless</span><span class="p">,</span>
+                      <span class="n">cladding_index</span><span class="o">=</span><span class="mf">1.44</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">dimensionless</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">solution</span> <span class="o">=</span> <span class="n">solve_profile</span><span class="p">(</span><span class="n">profile</span><span class="o">=</span><span class="n">profile</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">um</span><span class="p">,</span>
+                         <span class="n">mode</span><span class="o">=</span><span class="n">LP01</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">50</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">um</span><span class="p">,</span> <span class="n">samples</span><span class="o">=</span><span class="mi">1200</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">solution</span><span class="o">.</span><span class="n">unwrap</span><span class="p">(),</span> <span class="n">solution</span><span class="o">.</span><span class="n">residual</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Arbitrary profile callables take a radius vector and return a dimensionless
+index vector. The scalar weak-guidance approximation requires a uniform
+exterior. Check both cell spacing and outer radius. The C++ extension builds
+the symmetric radial operator. Input
+arrays are copied to contiguous float64 storage, including strided views.
+NumPy owns the outputs. The solvers use the same bundled AMOS Fortran
+routines as PyMieSim through ISO C and pybind11. They evaluate J, Y, I, K,
+outgoing Hankel functions and their first derivatives for integer orders.
+A native bracketed search finds the positive zeros of J for modal cutoffs.
+The C++ solver brackets guided modes and applies Brent’s method to real
+characteristic equations. For concentric layers it propagates decaying
+solutions inward and reuses the matched coefficients across a radial grid.
+A finite cladding surrounded by air can guide modes below the cladding
+index. This distinction matters for thin tapers. For radial LP modes, C++
+uses Sturm counts and bisection to isolate the requested eigenvalue.
+It reconstructs the field from both ends of the mesh and checks the
+residual before converting back to cylindrical coordinates.</p>
+<p>Native sweeps use fixed blocks of up to eight samples. Each block starts
+with an independent solve. For two layers, previous roots guide the next
+bracket search. The solver searches the full mode interval if the prediction
+fails. Block boundaries are independent of the worker count.</p>
+<p>For constant coupled-mode systems, C++ evaluates the matrix exponential
+by scaling and squaring. For variable coupling it integrates with adaptive
+Dormand–Prince steps and calls the supplied coupling function at each
+stage. Both paths remove the common propagation phase and restore it at
+the output positions. Advanced integration options such as events use SciPy.</p>
+<p>The experimental resonance solver in <code class="docutils literal notranslate"><span class="pre">PyFiberModes.resonances</span></code> refines
+one complex root from an initial guess using damped Newton steps in C++. It supports outgoing LP resonances
+and axisymmetric TE and TM modes with axial uniaxial indices. With the
+exp(i beta z - i omega t) convention positive imaginary index means loss.
+Check the residual and repeat with different seeds. This method does not
+enumerate the radiation continuum. Use radiation_field to sample a scalar
+two-layer state normalized to unit incoming Hankel amplitude. The bend estimator uses a scalar
+equivalent index and absorbing box. Its eigenpair residual cannot certify
+physical attenuation. Compare a straight guide and vary mesh, aperture and
+absorber before drawing conclusions.</p>
+<p>The native solver factors a shifted, complex symmetric band matrix and
+uses inverse iteration near the supplied index. For N samples per axis,
+factor storage grows as N cubed. A singular shift or failure to converge
+raises an error. Start with a coarse mesh and check several seeds.</p>
+</section>
+<section id="fields-propagation-and-design">
+<h2>Fields, propagation and design<a class="headerlink" href="#fields-propagation-and-design" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">HE11</span><span class="p">,</span> <span class="n">LP01</span><span class="p">,</span> <span class="n">load_fiber</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes.sensitivity</span><span class="w"> </span><span class="kn">import</span> <span class="n">dispersion_components</span>
+
+<span class="n">fiber</span> <span class="o">=</span> <span class="n">load_fiber</span><span class="p">(</span><span class="n">fiber_name</span><span class="o">=</span><span class="s2">"SMF28"</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mi">1550</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="p">)</span>
+<span class="n">field</span> <span class="o">=</span> <span class="n">fiber</span><span class="o">.</span><span class="n">get_mode_field</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="n">HE11</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">20</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">um</span><span class="p">,</span> <span class="n">n_point</span><span class="o">=</span><span class="mi">161</span><span class="p">)</span>
+<span class="n">field</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="n">power</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">mW</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="n">region</span><span class="o">=</span><span class="s2">"core"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">nonlinear_coefficient</span><span class="p">(</span><span class="n">nonlinear_index</span><span class="o">=</span><span class="mf">2.6e-20</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">m</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">W</span><span class="p">))</span>
+<span class="n">field</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="s2">"Ex"</span><span class="p">,</span> <span class="s2">"Ey"</span><span class="p">,</span> <span class="s2">"Ez"</span><span class="p">,</span> <span class="s2">"Hx"</span><span class="p">,</span> <span class="s2">"Hy"</span><span class="p">,</span> <span class="s2">"Hz"</span><span class="p">],</span> <span class="n">show_interfaces</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dispersion_components</span><span class="p">(</span><span class="n">fiber</span><span class="o">=</span><span class="s2">"SMF28"</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="n">fiber</span><span class="o">.</span><span class="n">wavelength</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">LP01</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Normalization scales both fields on the sampled window. Geometry updates
+reset the amplitude. Electric overlap and Stokes observables use the solver’s
+sampled components. The real amplitude convention does not reconstruct
+arbitrary relative longitudinal phases. Energy density assumes nondispersive
+media. Use <code class="docutils literal notranslate"><span class="pre">dispersion_components</span></code> to compare wavelength-dependent materials
+with a frozen-index guide. The material remainder includes interactions with
+confinement. A catalog Experiment uses a shared wavelength stencil for dispersion,
+material_dispersion, waveguide_dispersion, group_index, group_velocity and
+group_velocity_dispersion. The original Fiber methods and the historical
+S_parameter metric hold indices fixed.</p>
+<p><code class="docutils literal notranslate"><span class="pre">propagate_sections</span></code> in <code class="docutils literal notranslate"><span class="pre">PyFiberModes.propagation</span></code> retains complex phase
+across intervals in a common modal basis. Its evolution convention is
+exp(-i beta z) with real propagation constants. Supply any changes of basis
+separately. <code class="docutils literal notranslate"><span class="pre">power_drift</span></code> measures the signed total power change since launch.
+Use <code class="docutils literal notranslate"><span class="pre">ModalTarget</span></code> and <code class="docutils literal notranslate"><span class="pre">fit_modes</span></code> in <code class="docutils literal notranslate"><span class="pre">PyFiberModes.optimization</span></code> for
+weighted inverse design, and <code class="docutils literal notranslate"><span class="pre">perturb_fiber</span></code> in <code class="docutils literal notranslate"><span class="pre">PyFiberModes.sensitivity</span></code>
+for linear thermal and axial strain perturbations.</p>
+</section>
+<section id="native-optimization">
+<h2>Native optimization<a class="headerlink" href="#native-optimization" title="Link to this heading">#</a></h2>
+<p>For one bounded variable with a single minimum, use Brent minimization.
+The following example estimates a core radius from an effective index.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">LP01</span><span class="p">,</span> <span class="n">load_fiber</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes.optimization</span><span class="w"> </span><span class="kn">import</span> <span class="n">DesignParameter</span><span class="p">,</span> <span class="n">ModalTarget</span><span class="p">,</span> <span class="n">fit_modes</span>
+
+<span class="n">fiber</span> <span class="o">=</span> <span class="n">load_fiber</span><span class="p">(</span><span class="n">fiber_name</span><span class="o">=</span><span class="s2">"SMF28"</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mi">1550</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="p">)</span>
+<span class="n">radius</span> <span class="o">=</span> <span class="n">DesignParameter</span><span class="o">.</span><span class="n">layer_radius</span><span class="p">(</span><span class="n">layer</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">um</span><span class="p">,</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">um</span><span class="p">))</span>
+<span class="n">target</span> <span class="o">=</span> <span class="n">ModalTarget</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="n">LP01</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s2">"effective_index"</span><span class="p">,</span>
+                     <span class="n">value</span><span class="o">=</span><span class="mf">1.4475</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">dimensionless</span><span class="p">,</span>
+                     <span class="n">tolerance</span><span class="o">=</span><span class="mf">1e-6</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">dimensionless</span><span class="p">)</span>
+<span class="n">fit</span> <span class="o">=</span> <span class="n">fit_modes</span><span class="p">(</span><span class="n">fiber</span><span class="o">=</span><span class="n">fiber</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="p">[</span><span class="n">radius</span><span class="p">],</span> <span class="n">targets</span><span class="o">=</span><span class="p">[</span><span class="n">target</span><span class="p">],</span>
+                <span class="n">method</span><span class="o">=</span><span class="s2">"bounded"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">"xatol"</span><span class="p">:</span> <span class="mf">1e-6</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">success</span><span class="p">,</span> <span class="n">fit</span><span class="o">.</span><span class="n">parameters</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The native search scales each free variable to the unit interval. The local
+methods interpret <code class="docutils literal notranslate"><span class="pre">xatol</span></code> in the unit of each variable’s lower bound.
+<code class="docutils literal notranslate"><span class="pre">Nelder-Mead</span></code> starts at the midpoint. The default <code class="docutils literal notranslate"><span class="pre">differential_evolution</span></code>
+uses best1bin and optionally refines the best point with Nelder-Mead.
+Set <code class="docutils literal notranslate"><span class="pre">options={&quot;seed&quot;:</span> <span class="pre">42}</span></code> for repeatable runs on the same build.
+Evaluation counts and trajectories can differ from SciPy. For standard layer
+radii and indices, C++ evaluates supported modal targets directly and
+Python verifies the final design. Custom setters, constraints, custom
+objectives use Python for candidate evaluation. Other methods such as
+<code class="docutils literal notranslate"><span class="pre">L-BFGS-B</span></code> and extended SciPy options continue to use SciPy.</p>
+</section>
+</section>
+
+
+  
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tracking-branches">Tracking branches</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#native-wavelength-sweeps">Native wavelength sweeps</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alternative-solvers">Alternative solvers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fields-propagation-and-design">Fields, propagation and design</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#native-optimization">Native optimization</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Martin Poinsinet de Sivry-Houle.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

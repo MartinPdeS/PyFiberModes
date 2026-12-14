@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>PyFiberModes &#8212; PyFiberModes 1.1.5 documentation</title>
+    <title>PyFiberModes &#8212; PyFiberModes 1.2.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=4ba2fe5f"></script>
+    <script src="_static/documentation_options.js?v=872021ae"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1.5" />
+  <meta name="docsearch:version" content="1.2.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -162,8 +162,8 @@
       
     
     
-    <img src="_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes 1.1.5 documentation - Home"/>
-    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.5 documentation - Home"/>
+    <img src="_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes"/>
+    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes"/>
   
   
 </a></div>
@@ -326,10 +326,6 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
-  
 </div>
 
     </header>
@@ -345,7 +341,7 @@
         
       
       <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
   
@@ -487,119 +483,6 @@
     
   </div>
   
-    <div class="sidebar-primary-items__start sidebar-primary__section">
-        <div class="sidebar-primary-item">
-
-
-
-
-  
-
-<nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
-  <p class="bd-links__title">
-    
-    <a href="#">Documentation</a>
-    
-  </p>
-  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Start</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="guide.html">Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="user_guide/index.html">User guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="user_guide/units.html">Units and conventions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="user_guide/fibers.html">Defining fibers and materials</a></li>
-<li class="toctree-l3"><a class="reference internal" href="user_guide/modes.html">Modes and modal properties</a></li>
-<li class="toctree-l3"><a class="reference internal" href="user_guide/fields.html">Fields, power, and overlap</a></li>
-<li class="toctree-l3"><a class="reference internal" href="user_guide/sweeps.html">Sweeps, design, and propagation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="user_guide/reproducibility.html">Validation and reproducibility</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2"><a class="reference internal" href="workflows.html">From a fiber model to a design</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory.html">Theory and conventions</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1"><a class="reference internal" href="experiments.html">Experiments</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/basic/index.html">Fiber fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_U_vs_V.html">Read a vector-mode diagram in U and V</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_comparison_solvers.html">When does the outer glass boundary matter?</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_dispersion.html">Tune waveguide dispersion with core index</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_effective_index.html">Separate the guided branches of a fiber family</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_fiber_LP_modes.html">Will two pulses arrive together?</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_group_index.html">Find two vector modes with equal group delay</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_mode_field.html">Why a two-lobed mode has a dark center</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_mode_field_1.html">Normalize a vector mode to 1 mW</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_mode_field_2.html">Locate radial nodes without a 2D mesh</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/basic/plot_neff_tapered_fiber.html">Follow a shrinking core through cutoff</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/SMF28/index.html">A telecom link with SMF28</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/SMF28/plot_smf28.html">Audit the catalog model at three wavelengths</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/SMF28/plot_smf28_dispersion_vs_wavelength.html">Turn chromatic dispersion into a timing budget</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/SMF28/plot_smf28_group_index_vs_wavelength.html">From phase index to travel time</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/specialty_fibers/index.html">Specialty-fiber examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/specialty_fibers/plot_refractive_index_profile.html">Refractive-index profile</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/specialty_fibers/plot_specialty_fiber_catalog.html">Specialty-fiber catalog</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/specialty_fibers/plot_specialty_mode_indices.html">Specialty-fiber mode indices</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/fields/index.html">Fields and power</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/fields/plot_confinement_by_radius.html">How large a window contains 95% of the field?</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/fields/plot_launch_alignment.html">How accurately must a Gaussian beam be aligned?</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/fields/plot_mode_atlas.html">Read the nodes of four LP modes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/fields/plot_polarization_rotation.html">Rotate the polarization and keep one color scale</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/fields/plot_vector_components.html">Resolve weak components of HE11</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/analysis/index.html">Analysis and design</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_coupled_mode_exchange.html">Check power exchange between two modes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_dispersion_budget.html">Find the zero-dispersion wavelength</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_guided_mode_discovery.html">Guided-mode discovery</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_mode_cutoff.html">When does the fiber become single mode?</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_radius_tolerance.html">Will a radius tolerance keep the whole band single mode?</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_structured_wavelength_sweep.html">Structured wavelength sweep</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/validation/index.html">Validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_effective_index_bounds.html">Effective-index bounds</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_field_area_convergence.html">Effective-area convergence</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_normalized_effective_index.html">Normalized effective index</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_solver_report.html">Independent solver and dispersion checks</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/benchmarks/index.html">Benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/benchmarks/plot_component_batching_speedup.html">Component batching</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/benchmarks/plot_field_grid_scaling.html">Field-grid scaling</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/benchmarks/plot_modal_cache_speedup.html">Modal-cache speedup</a></li>
-</ul>
-</details></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="code.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="code/fibers.html">Fibers and layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code/fields.html">Fields and coordinates</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code/analysis.html">Analysis, design, and propagation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code/fundamentals.html">Modes and fundamentals</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="resources.html">Resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="architecture.html">Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api_policy.html">Public API and compatibility policy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="public_api_contract.html">Public API contract</a></li>
-<li class="toctree-l2"><a class="reference internal" href="migration_guide.html">Migration guide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="performance.html">Performance</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
-<li class="toctree-l2"><a class="reference internal" href="references.html">References</a></li>
-</ul>
-</details></li>
-</ul>
-</div>
-  
-</nav></div>
-    </div>
-  
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
       <div class="sidebar-primary-item">
@@ -629,67 +512,76 @@
                 <article class="bd-article">
                   
   
-    
-    
-    <div class="mpd-homepage-logo">
+  
+
+
+
+<section class="mpd-hero">
+  <div class="mpd-intro">
+    <div class="mpd-kicker">Python documentation<span>1.2.0</span></div>
+    <h1>PyFiberModes</h1>
+    <p>Solve guided modes in optical fibers. Map their fields, find cutoff wavelengths and predict how pulses travel through the fiber.</p>
+    <div class="mpd-actions">
       
-        <img class="only-light" src="_static/logo-light.svg" alt="PyFiberModes">
-        <img class="only-dark" src="_static/logo-dark.svg" alt="PyFiberModes">
+      <a href="getting_started.html">Get started <span aria-hidden="true">→</span></a>
+      
+      <a href="examples.html">Explore examples</a>
       
     </div>
+    
+    <div class="mpd-command"><code>pip install PyFiberModes</code></div>
+    
+  </div>
+  <img class="mpd-art" src="_static/guided-mode.svg" alt="LP21 in the SMF28 model at 850 nm. Four lobes of the horizontal electric field alternate in sign around the fiber axis.">
+</section>
+
+
+<section class="mpd-explorer" style="--mpd-card:238px;--mpd-row:calc(952px + 3 * var(--mpd-gap))">
+  
+  <div class="mpd-section-title">
+    <h2>Featured examples</h2>
+    <a href="examples.html">All examples <span aria-hidden="true">→</span></a>
+  </div>
   
   
+  
+  <div class="mpd-cards">
+    
+    <a class="mpd-card" href="gallery/fields/plot_mode_atlas.html" data-section="Fields and power" data-difficulty="Beginner" data-tags="gallery/fields/plot_mode_atlas nodes LP21 phase">
+      <img src="_images/sphx_glr_plot_mode_atlas_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Fields and power</small><strong>Read four LP field patterns</strong><span>Beginner</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/analysis/plot_mode_cutoff.html" data-section="Analysis and design" data-difficulty="Beginner" data-tags="gallery/analysis/plot_mode_cutoff cutoff LP11 V number">
+      <img src="_images/sphx_glr_plot_mode_cutoff_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Analysis and design</small><strong>Find the single-mode band</strong><span>Beginner</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/fields/plot_launch_alignment.html" data-section="Fields and power" data-difficulty="Intermediate" data-tags="gallery/fields/plot_launch_alignment overlap coupling loss">
+      <img src="_images/sphx_glr_plot_launch_alignment_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Fields and power</small><strong>Align a Gaussian beam</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/analysis/plot_dispersion_budget.html" data-section="Analysis and design" data-difficulty="Intermediate" data-tags="gallery/analysis/plot_dispersion_budget material waveguide group velocity">
+      <img src="_images/sphx_glr_plot_dispersion_budget_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Analysis and design</small><strong>Find zero dispersion</strong><span>Intermediate</span></div>
+    </a>
+    
+  </div>
+  
+  
+  
+</section>
+
   
   <section id="pyfibermodes">
 <h1>PyFiberModes<a class="headerlink" href="#pyfibermodes" title="Link to this heading">#</a></h1>
-<p>Calculate the modes of a circular optical fiber, see how their fields fill
-the core, and follow what happens as you change wavelength or geometry.
-Use a catalog fiber or supply your own concentric layers with physical units.</p>
-<figure class="align-default" id="id1">
-<a class="reference external image-reference" href="gallery/fields/plot_mode_atlas.html"><img alt="LP01 has a central spot, LP11 has two lobes, LP21 has four, and LP02 has a central spot surrounded by a ring." src="_images/mode_atlas.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text"><strong>One fiber, four field patterns.</strong> At 850 nm the bundled SMF28 model
-supports these four LP labels. Each panel shows the signed electric field
-relative to its own peak. <a class="reference internal" href="gallery/fields/plot_mode_atlas.html"><span class="doc">Reproduce the maps</span></a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
-</figcaption>
-</figure>
-<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
-<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-3 sd-row-cols-lg-3 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-First calculation</div>
-<p class="sd-card-text">Install PyFiberModes, find a guided root and check your field area.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="getting_started.html"><span class="doc">Getting started</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Worked examples</div>
-<p class="sd-card-text">Set an alignment budget, separate pulse arrivals or test a core tolerance.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="examples.html"><span class="doc">Worked examples</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-API reference</div>
-<p class="sd-card-text">Look up classes, named arguments, units and return values.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="code.html"><span class="doc">API reference</span></a></div>
-</div>
-</div>
-</div>
-<section id="where-do-the-other-modes-go">
-<h2>Where do the other modes go?<a class="headerlink" href="#where-do-the-other-modes-go" title="Link to this heading">#</a></h2>
-<p>Increase the wavelength to 1550 nm and repeat the calculation. Only
-LP01 remains guided. The same code works with nanometers, micrometers
-or any other length unit in the TypedUnit registry.</p>
+<section id="how-many-modes-can-one-fiber-guide">
+<h2>How many modes can one fiber guide?<a class="headerlink" href="#how-many-modes-can-one-fiber-guide" title="Link to this heading">#</a></h2>
+<p>At 850 nm the bundled SMF28 model supports four LP labels. At 1550 nm only
+the fundamental remains. The change comes from the ratio of core radius to
+wavelength. <a class="reference internal" href="gallery/analysis/plot_mode_cutoff.html"><span class="doc">Follow the cutoff calculation</span></a>
+or run this comparison to find the last higher-order mode.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">LP11</span><span class="p">,</span> <span class="n">load_fiber</span>
 
@@ -708,9 +600,9 @@ or any other length unit in the TypedUnit registry.</p>
 LP11 cutoff = 1499.7 nm
 </pre></div>
 </div>
-<p>Follow <a class="reference internal" href="gallery/analysis/plot_mode_cutoff.html"><span class="doc">the cutoff calculation</span></a>
-to see the branches end. The <a class="reference internal" href="workflows.html"><span class="doc">workflow guide</span></a> shows how
-to use the same fiber for pulse dispersion and inverse design.</p>
+<p>The LP11 cutoff belongs to this step-index model. For a measured fiber,
+check its actual core radius, numerical aperture and cutoff definition.
+See <a class="reference internal" href="workflows.html"><span class="doc">From a fiber model to a design</span></a> for the effect of manufacturing tolerances.</p>
 <div class="toctree-wrapper compound">
 </div>
 </section>
@@ -728,24 +620,6 @@ to use the same fiber for pulse dispersion and inverse design.</p>
             </div>
             
             
-              
-                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
-
-
-  <div class="sidebar-secondary-item">
-<div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> On this page
-  </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-do-the-other-modes-go">Where do the other modes go?</a></li>
-</ul>
-  </nav></div>
-
-</div></div>
               
             
           </div>

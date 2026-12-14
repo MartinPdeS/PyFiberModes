@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Defining fibers and materials &#8212; PyFiberModes 1.1.5 documentation</title>
+    <title>Defining fibers and materials &#8212; PyFiberModes 1.2.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=4ba2fe5f"></script>
+    <script src="../_static/documentation_options.js?v=872021ae"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1.5" />
+  <meta name="docsearch:version" content="1.2.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -163,8 +163,8 @@
       
     
     
-    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes 1.1.5 documentation - Home"/>
-    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.5 documentation - Home"/>
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes"/>
   
   
 </a></div>
@@ -504,7 +504,7 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="../guide.html">Guide</a>
+    <a href="../guide.html">Choose a calculation</a>
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
@@ -560,7 +560,7 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../guide.html" class="nav-link">Guide</a></li>
+    <li class="breadcrumb-item"><a href="../guide.html" class="nav-link">Choose a calculation</a></li>
     
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
@@ -619,7 +619,7 @@ relative to the adjacent outer layer. A compact two-layer definition is:</p>
 </section>
 <section id="custom-material-models">
 <h2>Custom material models<a class="headerlink" href="#custom-material-models" title="Link to this heading">#</a></h2>
-<p>Use <code class="xref py py-class docutils literal notranslate"><span class="pre">MaterialRegistry</span></code> when a definition names a
+<p>Use <a class="reference internal" href="../code/profiles.html#PyFiberModes.materials.MaterialRegistry" title="PyFiberModes.materials.MaterialRegistry"><code class="xref py py-class docutils literal notranslate"><span class="pre">MaterialRegistry</span></code></a> when a definition names a
 material that is not built in. A model can be any callable receiving wavelength
 as a length quantity and returning a dimensionless index quantity:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>

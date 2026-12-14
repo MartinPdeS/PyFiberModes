@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Independent solver and dispersion checks &#8212; PyFiberModes 1.1.5 documentation</title>
+    <title>Independent solver and dispersion checks &#8212; PyFiberModes 1.2.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=4ba2fe5f"></script>
+    <script src="../../_static/documentation_options.js?v=872021ae"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1.5" />
+  <meta name="docsearch:version" content="1.2.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -163,8 +163,8 @@
       
     
     
-    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes 1.1.5 documentation - Home"/>
-    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.5 documentation - Home"/>
+    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes"/>
+    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes"/>
   
   
 </a></div>
@@ -545,6 +545,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_radius_tolerance.html">Will a radius tolerance keep the whole band single mode?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_structured_wavelength_sweep.html">Structured wavelength sweep</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analysis/plot_transfer_matrix.html">Control the output of a coupler with launch phase</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Validation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -655,7 +656,7 @@ Step refinement differences for total and waveguide dispersion [2.03880901808073
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">LP01</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class reference internal" href="../../code/fundamentals.html#PyFiberModes.models.SolverSettings" title="PyFiberModes.SolverSettings"><span class="n">SolverSettings</span></a><span class="p">,</span> <span class="n">load_fiber</span><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="nn">.</span><span class="nn">sensitivity</span><span class="w"> </span><span class="kn">import</span> <span class="n">dispersion_components</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="nn">.</span><span class="nn">sensitivity</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-PyFiberModes-sensitivity sphx-glr-backref-type-py-function reference internal" href="../../code/experiments.html#PyFiberModes.sensitivity.dispersion_components" title="PyFiberModes.sensitivity.dispersion_components"><span class="n">dispersion_components</span></a><span class="w">
 </span><span class="w">
 </span><span class="n">wavelength</span> <span class="o">=</span> <span class="mi">1550</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="w">
 </span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.Fiber"><span class="n">fiber</span></a> <span class="o">=</span> <span class="n">load_fiber</span><span class="p">(</span><span class="n">fiber_name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">SMF28</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="n">wavelength</span><span class="p">)</span><span class="w">
@@ -672,7 +673,7 @@ Step refinement differences for total and waveguide dispersion [2.03880901808073
 </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Radius multiplier </span><span class="si">{</span><span class="n">multiple</span><span class="si">}</span><span class="s2">, absolute index differences </span><span class="si">{</span><span class="n">errors</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Radial cells</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Absolute effective-index difference</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span><span class="n">dispersion</span> <span class="o">=</span> <span class="n">dispersion_components</span><span class="p">(</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.Fiber"><span class="n">fiber</span></a><span class="o">=</span><span class="s2">&quot;</span><span class="s2">SMF28</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">LP01</span></a><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="n">wavelength</span><span class="p">)</span><span class="w">
+</span><span class="n">dispersion</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFiberModes-sensitivity sphx-glr-backref-type-py-function reference internal" href="../../code/experiments.html#PyFiberModes.sensitivity.dispersion_components" title="PyFiberModes.sensitivity.dispersion_components"><span class="n">dispersion_components</span></a><span class="p">(</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fibers.html#PyFiberModes.fiber.Fiber" title="PyFiberModes.Fiber"><span class="n">fiber</span></a><span class="o">=</span><span class="s2">&quot;</span><span class="s2">SMF28</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">LP01</span></a><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="n">wavelength</span><span class="p">)</span><span class="w">
 </span><span class="n">measured</span> <span class="o">=</span> <span class="mf">16.6</span><span class="w">
 </span><span class="n">predicted</span> <span class="o">=</span> <span class="n">dispersion</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">total</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">magnitude</span><span class="w">
 </span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Catalog model</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Measured specimen</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="n">predicted</span><span class="p">,</span> <span class="n">measured</span><span class="p">]</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">#146c94</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">#db8439</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
@@ -681,7 +682,7 @@ Step refinement differences for total and waveguide dispersion [2.03880901808073
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Step refinement differences for total and waveguide dispersion</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">dispersion</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">refinement_difference</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.273 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.277 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-validation-plot-solver-report-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/c6124b15c85b019e888d591b2c2fd446/plot_solver_report.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_solver_report.ipynb</span></code></a></p>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Normalize a vector mode to 1 mW &#8212; PyFiberModes 1.1.5 documentation</title>
+    <title>Normalize a vector mode to 1 mW &#8212; PyFiberModes 1.2.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=4ba2fe5f"></script>
+    <script src="../../_static/documentation_options.js?v=872021ae"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1.5" />
+  <meta name="docsearch:version" content="1.2.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -163,8 +163,8 @@
       
     
     
-    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes 1.1.5 documentation - Home"/>
-    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.5 documentation - Home"/>
+    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes"/>
+    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes"/>
   
   
 </a></div>
@@ -545,6 +545,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_radius_tolerance.html">Will a radius tolerance keep the whole band single mode?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../analysis/plot_structured_wavelength_sweep.html">Structured wavelength sweep</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../analysis/plot_transfer_matrix.html">Control the output of a coupler with launch phase</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../validation/index.html">Validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -646,7 +647,7 @@ flux from the complex fields, and integrate over the core and cladding.</p>
 </span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fields.html#PyFiberModes.field.Field" title="PyFiberModes.Field"><span class="n">field</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-method reference internal" href="../../code/fibers.html#PyFiberModes.fiber.Fiber.get_mode_field" title="PyFiberModes.Fiber.get_mode_field"><span class="n">fiber</span><span class="o">.</span><span class="n">get_mode_field</span></a><span class="p">(</span><span class="n">mode</span><span class="o">=</span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.Mode"><span class="n">HE11</span></a><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">15</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">um</span><span class="p">,</span> <span class="n">n_point</span><span class="o">=</span><span class="mi">301</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-PyFiberModes sphx-glr-backref-type-py-method reference internal" href="../../code/fields.html#PyFiberModes.field.Field.normalize" title="PyFiberModes.Field.normalize"><span class="n">field</span><span class="o">.</span><span class="n">normalize</span></a><span class="p">(</span><span class="n">power</span><span class="o">=</span><span class="n">power</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;PyFiberModes.field.Field object at 0x7c65d6184290&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;PyFiberModes.field.Field object at 0x76bc2aae4e50&gt;
 </pre></div>
 </div>
 <p>For peak phasors the time average introduces a factor of one half.
@@ -694,7 +695,7 @@ section on the right to see how quickly the flux decays outside it.</p>
 confinement factor uses a different integrand. Repeat with a wider
 window at the same spacing to test truncation, then halve the spacing
 to test how accurately the circular boundary is sampled.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.293 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.295 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-basic-plot-mode-field-1-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/11004aeb72c216a486a69a57c0b85cab/plot_mode_field_1.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_mode_field_1.ipynb</span></code></a></p>

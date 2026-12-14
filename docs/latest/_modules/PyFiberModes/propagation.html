@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PyFiberModes.propagation &#8212; PyFiberModes 1.1.5 documentation</title>
+    <title>PyFiberModes.propagation &#8212; PyFiberModes 1.2.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=4ba2fe5f"></script>
+    <script src="../../_static/documentation_options.js?v=872021ae"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -65,7 +65,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1.5" />
+  <meta name="docsearch:version" content="1.2.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -160,8 +160,8 @@
       
     
     
-    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes 1.1.5 documentation - Home"/>
-    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.5 documentation - Home"/>
+    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes"/>
+    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes"/>
   
   
 </a></div>
@@ -550,6 +550,16 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span><span class="p">,</span> <span class="n">in_units</span><span class="p">,</span> <span class="n">ureg</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_launch_amplitudes</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">initial</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Convert dimensionless launch amplitudes to finite complex values."""</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">initial</span><span class="p">,</span> <span class="s2">"units"</span><span class="p">):</span>
+        <span class="n">initial</span> <span class="o">=</span> <span class="n">in_units</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">initial</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"dimensionless"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"initial"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span>
+    <span class="n">amplitudes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">initial</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">amplitudes</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"initial amplitudes must be finite"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">amplitudes</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_sampled_vectors</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">fields</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Pack external complex field samples in Cartesian component order."""</span>
     <span class="n">first</span> <span class="o">=</span> <span class="n">fields</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">cartesian_coordinates</span>
@@ -650,7 +660,8 @@
 <span class="sd">    z : Length</span>
 <span class="sd">        Longitudinal sample positions.</span>
 <span class="sd">    amplitudes : numpy.ndarray</span>
-<span class="sd">        Complex modal amplitudes shaped ``(n_positions, n_modes)``.</span>
+<span class="sd">        Complex dimensionless amplitudes shaped ``(n_positions, n_modes)``</span>
+<span class="sd">        or ``(n_positions, n_launches, n_modes)`` for a batch.</span>
 <span class="sd">    """</span>
 
     <span class="n">z</span><span class="p">:</span> <span class="n">Length</span>
@@ -663,7 +674,7 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">power_drift</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Return signed changes in total dimensionless power since launch."""</span>
-        <span class="n">total</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">powers</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">powers</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">total</span> <span class="o">-</span> <span class="n">total</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
     <span class="nd">@property</span>
@@ -724,6 +735,120 @@
         <span class="n">matrix</span> <span class="o">=</span> <span class="n">in_units</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"1 / meter"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"coupling"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="n">shape</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">matrix</span><span class="o">.</span><span class="n">magnitude</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
 
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_positions</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">z</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return a strictly monotonic vector of longitudinal positions in meters."""</span>
+        <span class="n">positions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">in_units</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">z</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"meter"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"z"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">positions</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"z positions must be real"</span><span class="p">)</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">positions</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">z</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">z</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"z must be a vector of at least two finite positions"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">&gt;</span> <span class="n">z</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">&lt;</span> <span class="n">z</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"z positions must be strictly monotonic"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">z</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_is_lossless_constant</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Require exact Hermitian symmetry so small loss terms are retained."""</span>
+        <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coupling</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="n">matrix</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coupling</span><span class="o">.</span><span class="n">magnitude</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">matrix</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_spectral_amplitudes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">initial</span><span class="p">,</span> <span class="n">positions</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Evolve rows of launch amplitudes in the orthogonal eigenmode basis.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        initial : ndarray</span>
+<span class="sd">            Dimensionless complex amplitudes shaped (launches, modes).</span>
+<span class="sd">        positions : ndarray</span>
+<span class="sd">            Longitudinal positions in meters.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        ndarray</span>
+<span class="sd">            Complex amplitudes shaped (positions, launches, modes).</span>
+<span class="sd">        """</span>
+        <span class="c1"># Remove the common optical phase before resolving small mode splittings.</span>
+        <span class="n">carrier</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">betas</span><span class="o">.</span><span class="n">magnitude</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+        <span class="n">operator</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coupling</span><span class="o">.</span><span class="n">magnitude</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">betas</span><span class="o">.</span><span class="n">magnitude</span> <span class="o">-</span> <span class="n">carrier</span><span class="p">)</span>
+        <span class="n">rates</span><span class="p">,</span> <span class="n">basis</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">operator</span><span class="p">)</span>
+        <span class="n">coefficients</span> <span class="o">=</span> <span class="n">initial</span> <span class="o">@</span> <span class="n">basis</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span>
+        <span class="n">amplitudes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">positions</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="o">*</span><span class="n">initial</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+        <span class="n">amplitudes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial</span>
+        <span class="c1"># Bound the temporary array of weighted coefficients to about 4 MiB.</span>
+        <span class="n">block_size</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="mi">1024</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">//</span> <span class="n">coefficients</span><span class="o">.</span><span class="n">nbytes</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">positions</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">block_size</span><span class="p">):</span>
+            <span class="n">block</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">start</span> <span class="o">+</span> <span class="n">block_size</span><span class="p">)</span>
+            <span class="n">distance</span> <span class="o">=</span> <span class="n">positions</span><span class="p">[</span><span class="n">block</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">positions</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">phases</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">distance</span> <span class="o">*</span> <span class="n">rates</span><span class="p">)</span>
+            <span class="n">phases</span> <span class="o">*=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">distance</span> <span class="o">*</span> <span class="n">carrier</span><span class="p">)</span>
+            <span class="n">weighted</span> <span class="o">=</span> <span class="n">phases</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">*</span> <span class="n">coefficients</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">weighted</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">rates</span><span class="o">.</span><span class="n">size</span><span class="p">),</span> <span class="n">basis</span><span class="o">.</span><span class="n">T</span><span class="p">,</span>
+                      <span class="n">out</span><span class="o">=</span><span class="n">amplitudes</span><span class="p">[</span><span class="n">block</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">rates</span><span class="o">.</span><span class="n">size</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">amplitudes</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"nonfinite propagated amplitude"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">amplitudes</span>
+
+<div class="viewcode-block" id="CoupledModeSystem.propagate_many">
+<a class="viewcode-back" href="../../code/analysis.html#PyFiberModes.propagation.CoupledModeSystem.propagate_many">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">propagate_many</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">initial</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="n">Length</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PropagationResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Propagate independent launches on one longitudinal grid.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        initial : array_like</span>
+<span class="sd">            Dimensionless complex amplitudes shaped (launches, modes).</span>
+<span class="sd">        z : Length</span>
+<span class="sd">            At least two strictly monotonic positions, in either direction.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        PropagationResult</span>
+<span class="sd">            Amplitudes and powers shaped (positions, launches, modes).</span>
+<span class="sd">            Power drift has shape (positions, launches).</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        Constant Hermitian coupling shares one eigendecomposition. Other</span>
+<span class="sd">        systems use the default single-launch solver for each row.</span>
+<span class="sd">        """</span>
+        <span class="n">positions</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_positions</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="n">z</span><span class="p">)</span>
+        <span class="n">launches</span> <span class="o">=</span> <span class="n">_launch_amplitudes</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="n">initial</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">launches</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">launches</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">or</span> <span class="n">launches</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">betas</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"initial must have shape (n_launches, n_modes) with at least one launch"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_lossless_constant</span><span class="p">():</span>
+            <span class="n">amplitudes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_spectral_amplitudes</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="n">launches</span><span class="p">,</span> <span class="n">positions</span><span class="o">=</span><span class="n">positions</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">amplitudes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">positions</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="o">*</span><span class="n">launches</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">launch</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">launches</span><span class="p">):</span>
+                <span class="n">amplitudes</span><span class="p">[:,</span> <span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">propagate</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="n">launch</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="n">z</span><span class="p">)</span><span class="o">.</span><span class="n">amplitudes</span><span class="o">.</span><span class="n">magnitude</span>
+        <span class="k">return</span> <span class="n">PropagationResult</span><span class="p">(</span>
+            <span class="n">z</span><span class="o">=</span><span class="n">ureg</span><span class="o">.</span><span class="n">Quantity</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="s2">"meter"</span><span class="p">),</span> <span class="n">amplitudes</span><span class="o">=</span><span class="n">ureg</span><span class="o">.</span><span class="n">Quantity</span><span class="p">(</span><span class="n">amplitudes</span><span class="p">,</span> <span class="s2">"dimensionless"</span><span class="p">)</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="CoupledModeSystem.transfer_matrix">
+<a class="viewcode-back" href="../../code/analysis.html#PyFiberModes.propagation.CoupledModeSystem.transfer_matrix">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">transfer_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="n">Length</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Compute the complex transfer matrix from launch to each position.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        z : Length</span>
+<span class="sd">            At least two strictly monotonic positions, starting at launch.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Quantity</span>
+<span class="sd">            Dimensionless array shaped (positions, output modes, input modes).</span>
+<span class="sd">            Multiplying each matrix by a launch vector retains absolute phase.</span>
+<span class="sd">        """</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">propagate_many</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">betas</span><span class="o">.</span><span class="n">size</span><span class="p">),</span> <span class="n">z</span><span class="o">=</span><span class="n">z</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">amplitudes</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span></div>
+
+
 <div class="viewcode-block" id="CoupledModeSystem.propagate">
 <a class="viewcode-back" href="../../code/analysis.html#PyFiberModes.propagation.CoupledModeSystem.propagate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">propagate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">initial</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="n">Length</span><span class="p">,</span> <span class="o">**</span><span class="n">solve_options</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PropagationResult</span><span class="p">:</span>
@@ -752,20 +877,17 @@
 <span class="sd">        RuntimeError</span>
 <span class="sd">            If numerical integration fails.</span>
 <span class="sd">        """</span>
-        <span class="n">positions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">in_units</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">z</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"meter"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"z"</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">positions</span><span class="p">)):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"z positions must be real"</span><span class="p">)</span>
-        <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">positions</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">z</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">z</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"z must be a vector of at least two finite positions"</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">&gt;</span> <span class="n">z</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">&lt;</span> <span class="n">z</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"z positions must be strictly monotonic"</span><span class="p">)</span>
-        <span class="n">initial</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">initial</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_positions</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="n">z</span><span class="p">)</span>
+        <span class="n">initial</span> <span class="o">=</span> <span class="n">_launch_amplitudes</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="n">initial</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">initial</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">betas</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"initial amplitudes and betas must have the same length"</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">initial</span><span class="p">)):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"initial amplitudes must be finite"</span><span class="p">)</span>
+        <span class="c1"># Short traces are cheap to step directly with the native solver.</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">solve_options</span> <span class="ow">and</span> <span class="n">z</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;=</span> <span class="mi">32</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_lossless_constant</span><span class="p">():</span>
+            <span class="n">amplitudes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_spectral_amplitudes</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="n">initial</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:],</span> <span class="n">positions</span><span class="o">=</span><span class="n">z</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">PropagationResult</span><span class="p">(</span>
+                <span class="n">z</span><span class="o">=</span><span class="n">ureg</span><span class="o">.</span><span class="n">Quantity</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="s2">"meter"</span><span class="p">),</span> <span class="n">amplitudes</span><span class="o">=</span><span class="n">ureg</span><span class="o">.</span><span class="n">Quantity</span><span class="p">(</span><span class="n">amplitudes</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"dimensionless"</span><span class="p">)</span>
+            <span class="p">)</span>
         <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"first_step"</span><span class="p">,</span> <span class="s2">"max_step"</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">solve_options</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"first_step"</span> <span class="ow">and</span> <span class="n">solve_options</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
                 <span class="n">step</span> <span class="o">=</span> <span class="n">in_units</span><span class="p">(</span>
@@ -841,7 +963,7 @@
 <span class="sd">    boundaries : Length</span>
 <span class="sd">        Strictly monotonic positions, one longer than systems.</span>
 <span class="sd">    initial : array_like</span>
-<span class="sd">        Complex launch amplitudes in the shared basis.</span>
+<span class="sd">        Complex amplitudes in the shared basis, shaped (modes,) or (launches, modes).</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -852,9 +974,10 @@
     <span class="k">if</span> <span class="p">(</span><span class="n">positions</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">len</span><span class="p">(</span><span class="n">systems</span><span class="p">)</span> <span class="ow">or</span> <span class="n">positions</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">systems</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span>
             <span class="ow">or</span> <span class="ow">not</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">positions</span><span class="p">)</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">positions</span><span class="p">)</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">))):</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"supply one monotonic interval per system"</span><span class="p">)</span>
-    <span class="n">amplitudes</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">initial</span><span class="p">,</span> <span class="nb">complex</span><span class="p">)]</span>
+    <span class="n">amplitudes</span> <span class="o">=</span> <span class="p">[</span><span class="n">_launch_amplitudes</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="n">initial</span><span class="p">)]</span>
     <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">system</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">systems</span><span class="p">):</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">propagate</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="n">amplitudes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">z</span><span class="o">=</span><span class="n">boundaries</span><span class="p">[</span><span class="n">index</span><span class="p">:</span><span class="n">index</span><span class="o">+</span><span class="mi">2</span><span class="p">])</span>
+        <span class="n">propagate</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">propagate_many</span> <span class="k">if</span> <span class="n">amplitudes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span> <span class="k">else</span> <span class="n">system</span><span class="o">.</span><span class="n">propagate</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">propagate</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="n">amplitudes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">z</span><span class="o">=</span><span class="n">boundaries</span><span class="p">[</span><span class="n">index</span><span class="p">:</span><span class="n">index</span><span class="o">+</span><span class="mi">2</span><span class="p">])</span>
         <span class="n">amplitudes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">amplitudes</span><span class="o">.</span><span class="n">magnitude</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
     <span class="k">return</span> <span class="n">PropagationResult</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="n">boundaries</span><span class="p">,</span> <span class="n">amplitudes</span><span class="o">=</span><span class="n">ureg</span><span class="o">.</span><span class="n">Quantity</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">amplitudes</span><span class="p">),</span> <span class="s2">"dimensionless"</span><span class="p">))</span></div>
 

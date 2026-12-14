@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Guide &#8212; PyFiberModes 1.1.5 documentation</title>
+    <title>Choose a calculation &#8212; PyFiberModes 1.2.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=4ba2fe5f"></script>
+    <script src="_static/documentation_options.js?v=872021ae"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1.5" />
+  <meta name="docsearch:version" content="1.2.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -163,8 +163,8 @@
       
     
     
-    <img src="_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes 1.1.5 documentation - Home"/>
-    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.5 documentation - Home"/>
+    <img src="_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes"/>
+    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes"/>
   
   
 </a></div>
@@ -326,6 +326,10 @@
     </div>
   
 
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
   
 </div>
 
@@ -500,7 +504,7 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="#">Guide</a>
+    <a href="#">Choose a calculation</a>
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
@@ -555,7 +559,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Guide</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Choose a calculation</span></li>
   </ul>
 </nav>
 </div>
@@ -575,46 +579,120 @@
   
   
   
-  <section id="guide">
-<h1>Guide<a class="headerlink" href="#guide" title="Link to this heading">#</a></h1>
-<p>Learn the fundamentals of fiber modeling, then follow a workflow suited to
-your calculation.</p>
+  <section id="choose-a-calculation">
+<h1>Choose a calculation<a class="headerlink" href="#choose-a-calculation" title="Link to this heading">#</a></h1>
+<p>For a first calculation, <a class="reference internal" href="getting_started.html"><span class="doc">solve LP01 at 1550 nm</span></a>
+and check the result against the core and cladding indices. Then choose a
+question below or browse <a class="reference internal" href="examples.html"><span class="doc">all examples</span></a>.</p>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
-<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-3 sd-row-cols-lg-3 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<img alt="" class="sd-card-img-top" src="_images/launch_alignment.png" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-User guide</div>
-<p class="sd-card-text">Work through fiber definitions, modes, fields, units, and parameter
-sweeps.</p>
+How far can the launch spot move?</div>
+<p class="sd-card-text">Size a Gaussian beam, offset it across the facet and find the
+displacement that costs <strong>1 dB</strong> of LP01 coupling.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="user_guide/index.html"><span class="doc">User guide</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Workflows</div>
-<p class="sd-card-text">Choose a practical path for characterization, field analysis, design,
-or coupled-mode propagation.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="workflows.html"><span class="doc">From a fiber model to a design</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/fields/plot_launch_alignment.html"><span class="doc">How accurately must a Gaussian beam be aligned?</span></a></div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<img alt="" class="sd-card-img-top" src="_images/radius_tolerance.png" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Theory</div>
-<p class="sd-card-text">Review the mode families, normalized frequency, and numerical
-conventions behind the calculations.</p>
+Will the entire band stay single mode?</div>
+<p class="sd-card-text">Compare two nominal core radii against the LP11 cutoff
+across <strong>1530–1565 nm</strong>. Check the worst corner analytically.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="theory.html"><span class="doc">Theory and conventions</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/analysis/plot_radius_tolerance.html"><span class="doc">Will a radius tolerance keep the whole band single mode?</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<img alt="" class="sd-card-img-top" src="_images/mode_field_1.png" />
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Where does a milliwatt go?</div>
+<p class="sd-card-text">Normalize HE11 and integrate the Poynting flux. About <strong>81%</strong>
+crosses the core in this example. See where the rest travels.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/basic/plot_mode_field_1.html"><span class="doc">Normalize a vector mode to 1 mW</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<img alt="" class="sd-card-img-top" src="_images/fiber_LP_modes.png" />
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Can a detector resolve two arrivals?</div>
+<p class="sd-card-text">Launch a <strong>150 ps</strong> pulse into LP01 and LP11 and compare the
+arrival times after 100 m of fiber.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/basic/plot_fiber_LP_modes.html"><span class="doc">Will two pulses arrive together?</span></a></div>
 </div>
 </div>
 </div>
+<section id="follow-a-calculation">
+<h2>Follow a calculation<a class="headerlink" href="#follow-a-calculation" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 26.0%" />
+<col style="width: 26.0%" />
+<col style="width: 26.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Goal</p></th>
+<th class="head"><p>Start</p></th>
+<th class="head"><p>Calculate</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Read a mode</p></td>
+<td><p><a class="reference internal" href="gallery/basic/plot_mode_field.html"><span class="doc">Phase and intensity</span></a></p></td>
+<td><p><a class="reference internal" href="gallery/basic/plot_mode_field_2.html"><span class="doc">Radial nodes</span></a></p></td>
+<td><p><a class="reference internal" href="gallery/fields/plot_mode_atlas.html"><span class="doc">Four field maps</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Model a link</p></td>
+<td><p><a class="reference internal" href="gallery/SMF28/plot_smf28.html"><span class="doc">Catalog inputs</span></a></p></td>
+<td><p><a class="reference internal" href="gallery/SMF28/plot_smf28_group_index_vs_wavelength.html"><span class="doc">Group delay</span></a></p></td>
+<td><p><a class="reference internal" href="gallery/SMF28/plot_smf28_dispersion_vs_wavelength.html"><span class="doc">Timing budget</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Design a fiber</p></td>
+<td><p><a class="reference internal" href="gallery/analysis/plot_mode_cutoff.html"><span class="doc">Mode cutoff</span></a></p></td>
+<td><p><a class="reference internal" href="gallery/analysis/plot_radius_fit.html"><span class="doc">Fit a radius</span></a></p></td>
+<td><p><a class="reference internal" href="gallery/basic/plot_comparison_solvers.html"><span class="doc">Outer boundary</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Validate a result</p></td>
+<td><p><a class="reference internal" href="gallery/validation/plot_effective_index_bounds.html"><span class="doc">Index bounds</span></a></p></td>
+<td><p><a class="reference internal" href="gallery/validation/plot_field_area_convergence.html"><span class="doc">Grid convergence</span></a></p></td>
+<td><p><a class="reference internal" href="gallery/validation/plot_solver_report.html"><span class="doc">Solver diagnostics</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="choose-a-model">
+<h2>Choose a model<a class="headerlink" href="#choose-a-model" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Guided modes.</strong> Search <a class="reference internal" href="user_guide/modes.html"><span class="doc">LP and vector families</span></a>
+separately to avoid counting the same state twice.</p></li>
+<li><p><strong>Waveguide dispersion.</strong> A <a class="reference internal" href="gallery/analysis/plot_structured_wavelength_sweep.html"><span class="doc">wavelength sweep</span></a>
+keeps the layer indices of the supplied fiber fixed.</p></li>
+<li><p><strong>Total dispersion.</strong> A <a class="reference internal" href="gallery/analysis/plot_dispersion_budget.html"><span class="doc">catalog experiment</span></a>
+lets the material index change with wavelength.</p></li>
+<li><p><strong>Coherent inputs.</strong> Preserve complex amplitudes in a
+<a class="reference internal" href="gallery/analysis/plot_transfer_matrix.html"><span class="doc">transfer matrix</span></a> to study interference.</p></li>
+<li><p><strong>Graded cores.</strong> Use the <a class="reference internal" href="code/profiles.html"><span class="doc">radial solver</span></a> for a weakly
+guiding profile. Refine the cell spacing and move the exterior boundary independently.</p></li>
+</ul>
+<p>The <a class="reference internal" href="user_guide/index.html"><span class="doc">User guide</span></a> covers the inputs and units for each calculation.
+Follow <a class="reference internal" href="workflows.html"><span class="doc">From a fiber model to a design</span></a> for a complete design study, <a class="reference internal" href="theory.html"><span class="doc">Theory and conventions</span></a> for
+the equations and <a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting</span></a> for common failure modes.</p>
 <div class="toctree-wrapper compound">
 </div>
+</section>
 </section>
 
 
@@ -629,6 +707,25 @@ conventions behind the calculations.</p>
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#follow-a-calculation">Follow a calculation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-a-model">Choose a model</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

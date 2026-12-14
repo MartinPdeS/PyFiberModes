@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Fibers and layers &#8212; PyFiberModes 1.1.5 documentation</title>
+    <title>Fibers and layers &#8212; PyFiberModes 1.2.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=4ba2fe5f"></script>
+    <script src="../_static/documentation_options.js?v=872021ae"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1.5" />
+  <meta name="docsearch:version" content="1.2.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -163,8 +163,8 @@
       
     
     
-    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes 1.1.5 documentation - Home"/>
-    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.5 documentation - Home"/>
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes"/>
   
   
 </a></div>
@@ -509,9 +509,14 @@
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Fibers and layers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="fields.html">Fields and coordinates</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="fields.html">Fields and coordinates</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../_modules/PyFiberModes/coordinates.html">Coordinate grid source</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="analysis.html">Analysis, design, and propagation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="fundamentals.html">Modes and fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="experiments.html">Experiments and sensitivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="profiles.html">Materials, profiles and open boundaries</a></li>
 </ul></div>
   
   <ul class="nav flex-column compact-api-links">
@@ -668,6 +673,7 @@
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.analysis">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">analysis</span></span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.analysis" title="Link to this definition">#</a></dt>
 <dd><p>Return modal analysis with unit-aware results and solver settings.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/validation/plot_solver_report.html">Independent solver and dispersion checks</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -718,6 +724,7 @@
 <dd class="field-even"><p>None</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_neff_tapered_fiber.html">Follow a shrinking core through cutoff</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -729,6 +736,7 @@
 <dd class="field-odd"><p>None</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_neff_tapered_fiber.html">Follow a shrinking core through cutoff</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -752,12 +760,14 @@
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.first_layer">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">first_layer</span></span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.first_layer" title="Link to this definition">#</a></dt>
 <dd><p>Innermost fiber layer.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/SMF28/plot_smf28.html">Audit the catalog model at three wavelengths</a> · <a class="reference internal" href="../gallery/analysis/plot_radius_fit.html">Infer a core radius from an effective index</a> · <a class="reference internal" href="../gallery/analysis/plot_radius_tolerance.html">Will a radius tolerance keep the whole band single mode?</a> · <a class="reference internal" href="../gallery/basic/plot_comparison_solvers.html">When does the outer glass boundary matter?</a> · <a class="reference internal" href="../gallery/basic/plot_mode_field.html">Why a two-lobed mode has a dark center</a> · <a class="reference internal" href="../gallery/basic/plot_mode_field_1.html">Normalize a vector mode to 1 mW</a> · <a class="reference internal" href="../gallery/basic/plot_mode_field_2.html">Locate radial nodes without a 2D mesh</a> · <a class="reference internal" href="../gallery/fields/plot_confinement_by_radius.html">How large a window contains 95% of the field?</a> · <a class="reference internal" href="../gallery/fields/plot_mode_atlas.html">Read the nodes of four LP modes</a> · <a class="reference internal" href="../gallery/fields/plot_vector_components.html">Resolve weak components of HE11</a></p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.last_layer">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">last_layer</span></span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.last_layer" title="Link to this definition">#</a></dt>
 <dd><p>Unbounded outermost fiber layer.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/validation/plot_normalized_effective_index.html">Normalized effective index</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -800,24 +810,28 @@
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.radius">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">radius</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Length</span></span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.radius" title="Link to this definition">#</a></dt>
 <dd><p>Largest finite interface radius.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/validation/plot_solver_report.html">Independent solver and dispersion checks</a></p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.maximum_index">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">maximum_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">RefractiveIndex</span></span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.maximum_index" title="Link to this definition">#</a></dt>
 <dd><p>Largest material refractive index.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/validation/plot_effective_index_bounds.html">Effective-index bounds</a> · <a class="reference internal" href="../gallery/validation/plot_normalized_effective_index.html">Normalized effective index</a></p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.minimum_index">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">minimum_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">RefractiveIndex</span></span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.minimum_index" title="Link to this definition">#</a></dt>
 <dd><p>Smallest material refractive index.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/validation/plot_effective_index_bounds.html">Effective-index bounds</a></p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.V_number">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">V_number</span></span><a class="headerlink" href="#PyFiberModes.fiber.Fiber.V_number" title="Link to this definition">#</a></dt>
 <dd><p>Dimensionless normalized frequency.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_dispersion.html">Tune waveguide dispersion with core index</a> · <a class="reference internal" href="../gallery/basic/plot_effective_index.html">Separate the guided branches of a fiber family</a> · <a class="reference internal" href="../gallery/basic/plot_group_index.html">Find two vector modes with equal group delay</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -830,6 +844,7 @@
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_NA">
 <span class="sig-name descname"><span class="pre">get_NA</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_NA"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_NA" title="Link to this definition">#</a></dt>
 <dd><p>Return the dimensionless numerical aperture.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/SMF28/plot_smf28.html">Audit the catalog model at three wavelengths</a> · <a class="reference internal" href="../gallery/analysis/plot_radius_tolerance.html">Will a radius tolerance keep the whole band single mode?</a> · <a class="reference internal" href="../gallery/basic/plot_neff_tapered_fiber.html">Follow a shrinking core through cutoff</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -841,6 +856,7 @@
 <dd class="field-odd"><p><strong>factor</strong> (<em>float</em>)</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_comparison_solvers.html">When does the outer glass boundary matter?</a> · <a class="reference internal" href="../gallery/basic/plot_mode_field_2.html">Locate radial nodes without a 2D mesh</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -880,6 +896,7 @@
 <dd class="field-odd"><p><strong>radius</strong> (<em>Length</em>)</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/specialty_fibers/plot_refractive_index_profile.html">Refractive-index profile</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -918,6 +935,7 @@
 <dd class="field-odd"><p><a class="reference internal" href="analysis.html#PyFiberModes.solver.results.SolverResult" title="PyFiberModes.solver.results.SolverResult">SolverResult</a></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/validation/plot_solver_report.html">Independent solver and dispersion checks</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -979,6 +997,7 @@
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.get_U_parameter">
 <span class="sig-name descname"><span class="pre">get_U_parameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.get_U_parameter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.get_U_parameter" title="Link to this definition">#</a></dt>
 <dd><p>Return the dimensionless transverse core parameter for two layers.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_U_vs_V.html">Read a vector-mode diagram in U and V</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -993,6 +1012,7 @@
 </ul>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_mode_field.html">Why a two-lobed mode has a dark center</a> · <a class="reference internal" href="../gallery/basic/plot_mode_field_1.html">Normalize a vector mode to 1 mW</a> · <a class="reference internal" href="../gallery/benchmarks/plot_component_batching_speedup.html">Component batching</a> · <a class="reference internal" href="../gallery/benchmarks/plot_field_grid_scaling.html">Field-grid scaling</a> · <a class="reference internal" href="../gallery/fields/plot_confinement_by_radius.html">How large a window contains 95% of the field?</a> · <a class="reference internal" href="../gallery/fields/plot_launch_alignment.html">How accurately must a Gaussian beam be aligned?</a> · <a class="reference internal" href="../gallery/fields/plot_mode_atlas.html">Read the nodes of four LP modes</a> · <a class="reference internal" href="../gallery/fields/plot_polarization_rotation.html">Rotate the polarization and keep one color scale</a> · <a class="reference internal" href="../gallery/fields/plot_vector_components.html">Resolve weak components of HE11</a> · <a class="reference internal" href="../gallery/validation/plot_field_area_convergence.html">Effective-area convergence</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -1015,6 +1035,7 @@
 <dd class="field-odd"><p><strong>radius</strong> (<em>Length</em>)</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_mode_field_2.html">Locate radial nodes without a 2D mesh</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -1038,6 +1059,7 @@
 <dt class="sig sig-object py" id="PyFiberModes.fiber.Fiber.find_modes">
 <span class="sig-name descname"><span class="pre">find_modes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">families</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('LP',)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_nu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/fiber.html#Fiber.find_modes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.fiber.Fiber.find_modes" title="Link to this definition">#</a></dt>
 <dd><p>Discover guided modes within the requested search bounds.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/SMF28/plot_smf28.html">Audit the catalog model at three wavelengths</a> · <a class="reference internal" href="../gallery/basic/plot_fiber_LP_modes.html">Will two pulses arrive together?</a> · <a class="reference internal" href="../gallery/fields/plot_mode_atlas.html">Read the nodes of four LP modes</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -1082,9 +1104,10 @@ ExperimentResult. Other calls retain the original sweep API.</p></td>
 <dd class="field-even"><p>Single-axis data or labeled scale, wavelength and branch arrays.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="analysis.html#PyFiberModes.analysis.ModeSweepResult" title="PyFiberModes.analysis.ModeSweepResult">ModeSweepResult</a> or ExperimentResult</p>
+<dd class="field-odd"><p><a class="reference internal" href="analysis.html#PyFiberModes.analysis.ModeSweepResult" title="PyFiberModes.analysis.ModeSweepResult">ModeSweepResult</a> or <a class="reference internal" href="experiments.html#PyFiberModes.experiment.ExperimentResult" title="PyFiberModes.experiment.ExperimentResult">ExperimentResult</a></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/analysis/plot_radius_fit.html">Infer a core radius from an effective index</a> · <a class="reference internal" href="../gallery/analysis/plot_structured_wavelength_sweep.html">Structured wavelength sweep</a> · <a class="reference internal" href="../gallery/basic/plot_neff_tapered_fiber.html">Follow a shrinking core through cutoff</a> · <a class="reference internal" href="../gallery/validation/plot_effective_index_bounds.html">Effective-index bounds</a> · <a class="reference internal" href="../gallery/validation/plot_normalized_effective_index.html">Normalized effective index</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -1119,6 +1142,7 @@ ExperimentResult. Other calls retain the original sweep API.</p></td>
 <dd class="field-odd"><p>Quantity</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_dispersion.html">Tune waveguide dispersion with core index</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -1136,6 +1160,7 @@ ExperimentResult. Other calls retain the original sweep API.</p></td>
 <dd class="field-odd"><p>Quantity</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/analysis/plot_guided_mode_discovery.html">Guided-mode discovery</a> · <a class="reference internal" href="../gallery/analysis/plot_radius_fit.html">Infer a core radius from an effective index</a> · <a class="reference internal" href="../gallery/basic/plot_effective_index.html">Separate the guided branches of a fiber family</a> · <a class="reference internal" href="../gallery/benchmarks/plot_modal_cache_speedup.html">Modal-cache speedup</a> · <a class="reference internal" href="../gallery/specialty_fibers/plot_specialty_mode_indices.html">Specialty-fiber mode indices</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -1153,6 +1178,7 @@ ExperimentResult. Other calls retain the original sweep API.</p></td>
 <dd class="field-odd"><p>Quantity</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_fiber_LP_modes.html">Will two pulses arrive together?</a> · <a class="reference internal" href="../gallery/basic/plot_group_index.html">Find two vector modes with equal group delay</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -1204,6 +1230,7 @@ ExperimentResult. Other calls retain the original sweep API.</p></td>
 <dd class="field-odd"><p>Quantity</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/SMF28/plot_smf28.html">Audit the catalog model at three wavelengths</a> · <a class="reference internal" href="../gallery/analysis/plot_radius_tolerance.html">Will a radius tolerance keep the whole band single mode?</a> · <a class="reference internal" href="../gallery/basic/plot_U_vs_V.html">Read a vector-mode diagram in U and V</a> · <a class="reference internal" href="../gallery/basic/plot_dispersion.html">Tune waveguide dispersion with core index</a> · <a class="reference internal" href="../gallery/basic/plot_effective_index.html">Separate the guided branches of a fiber family</a> · <a class="reference internal" href="../gallery/basic/plot_group_index.html">Find two vector modes with equal group delay</a> · <a class="reference internal" href="../gallery/basic/plot_neff_tapered_fiber.html">Follow a shrinking core through cutoff</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -1221,6 +1248,7 @@ ExperimentResult. Other calls retain the original sweep API.</p></td>
 <dd class="field-odd"><p>Quantity</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/analysis/plot_mode_cutoff.html">When does the fiber become single mode?</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -1274,6 +1302,7 @@ ExperimentResult. Other calls retain the original sweep API.</p></td>
 </dl>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/SMF28/plot_smf28.html">Audit the catalog model at three wavelengths</a> · <a class="reference internal" href="../gallery/analysis/plot_guided_mode_discovery.html">Guided-mode discovery</a> · <a class="reference internal" href="../gallery/analysis/plot_mode_cutoff.html">When does the fiber become single mode?</a> · <a class="reference internal" href="../gallery/analysis/plot_radius_fit.html">Infer a core radius from an effective index</a> · <a class="reference internal" href="../gallery/analysis/plot_radius_tolerance.html">Will a radius tolerance keep the whole band single mode?</a> · <a class="reference internal" href="../gallery/analysis/plot_structured_wavelength_sweep.html">Structured wavelength sweep</a> · <a class="reference internal" href="../gallery/basic/plot_U_vs_V.html">Read a vector-mode diagram in U and V</a> · <a class="reference internal" href="../gallery/basic/plot_comparison_solvers.html">When does the outer glass boundary matter?</a> · <a class="reference internal" href="../gallery/basic/plot_dispersion.html">Tune waveguide dispersion with core index</a> · <a class="reference internal" href="../gallery/basic/plot_effective_index.html">Separate the guided branches of a fiber family</a> · <a class="reference internal" href="../gallery/basic/plot_fiber_LP_modes.html">Will two pulses arrive together?</a> · <a class="reference internal" href="../gallery/basic/plot_group_index.html">Find two vector modes with equal group delay</a> · <a class="reference internal" href="../gallery/basic/plot_mode_field.html">Why a two-lobed mode has a dark center</a> · <a class="reference internal" href="../gallery/basic/plot_mode_field_1.html">Normalize a vector mode to 1 mW</a> · <a class="reference internal" href="../gallery/basic/plot_mode_field_2.html">Locate radial nodes without a 2D mesh</a> · <a class="reference internal" href="../gallery/basic/plot_neff_tapered_fiber.html">Follow a shrinking core through cutoff</a> · <a class="reference internal" href="../gallery/benchmarks/plot_component_batching_speedup.html">Component batching</a> · <a class="reference internal" href="../gallery/benchmarks/plot_field_grid_scaling.html">Field-grid scaling</a> · <a class="reference internal" href="../gallery/benchmarks/plot_modal_cache_speedup.html">Modal-cache speedup</a> · <a class="reference internal" href="../gallery/fields/plot_confinement_by_radius.html">How large a window contains 95% of the field?</a> · <a class="reference internal" href="../gallery/fields/plot_launch_alignment.html">How accurately must a Gaussian beam be aligned?</a> · <a class="reference internal" href="../gallery/fields/plot_mode_atlas.html">Read the nodes of four LP modes</a> · <a class="reference internal" href="../gallery/fields/plot_polarization_rotation.html">Rotate the polarization and keep one color scale</a> · <a class="reference internal" href="../gallery/fields/plot_vector_components.html">Resolve weak components of HE11</a> · <a class="reference internal" href="../gallery/specialty_fibers/plot_refractive_index_profile.html">Refractive-index profile</a> · <a class="reference internal" href="../gallery/specialty_fibers/plot_specialty_mode_indices.html">Specialty-fiber mode indices</a> · <a class="reference internal" href="../gallery/validation/plot_effective_index_bounds.html">Effective-index bounds</a> · <a class="reference internal" href="../gallery/validation/plot_field_area_convergence.html">Effective-area convergence</a> · <a class="reference internal" href="../gallery/validation/plot_normalized_effective_index.html">Normalized effective index</a> · <a class="reference internal" href="../gallery/validation/plot_solver_report.html">Independent solver and dispersion checks</a></p>
 </dd></dl>
 
 <dl class="py function">
@@ -1286,13 +1315,14 @@ ExperimentResult. Other calls retain the original sweep API.</p></td>
 <li><p><strong>fiber_name</strong> (<em>str</em>)</p></li>
 <li><p><strong>wavelength</strong> (<em>Length</em>)</p></li>
 <li><p><strong>add_air_layer</strong> (<em>bool</em>)</p></li>
-<li><p><strong>materials</strong> (<em>MaterialRegistry</em>)</p></li>
+<li><p><strong>materials</strong> (<a class="reference internal" href="profiles.html#PyFiberModes.materials.MaterialRegistry" title="PyFiberModes.materials.MaterialRegistry"><em>MaterialRegistry</em></a>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference internal" href="#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber"><em>Fiber</em></a></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/analysis/plot_guided_mode_discovery.html">Guided-mode discovery</a> · <a class="reference internal" href="../gallery/analysis/plot_structured_wavelength_sweep.html">Structured wavelength sweep</a> · <a class="reference internal" href="../gallery/benchmarks/plot_component_batching_speedup.html">Component batching</a> · <a class="reference internal" href="../gallery/benchmarks/plot_field_grid_scaling.html">Field-grid scaling</a> · <a class="reference internal" href="../gallery/benchmarks/plot_modal_cache_speedup.html">Modal-cache speedup</a> · <a class="reference internal" href="../gallery/specialty_fibers/plot_refractive_index_profile.html">Refractive-index profile</a> · <a class="reference internal" href="../gallery/specialty_fibers/plot_specialty_fiber_catalog.html">Specialty-fiber catalog</a> · <a class="reference internal" href="../gallery/specialty_fibers/plot_specialty_mode_indices.html">Specialty-fiber mode indices</a> · <a class="reference internal" href="../gallery/validation/plot_effective_index_bounds.html">Effective-index bounds</a> · <a class="reference internal" href="../gallery/validation/plot_field_area_convergence.html">Effective-area convergence</a> · <a class="reference internal" href="../gallery/validation/plot_normalized_effective_index.html">Normalized effective index</a></p>
 </dd></dl>
 
 <dl class="py function">
@@ -1331,6 +1361,7 @@ ExperimentResult. Other calls retain the original sweep API.</p></td>
 <dd class="field-odd"><p><a class="reference internal" href="#PyFiberModes.fiber.Fiber" title="PyFiberModes.fiber.Fiber">Fiber</a></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_U_vs_V.html">Read a vector-mode diagram in U and V</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -1506,6 +1537,7 @@ ExperimentResult. Other calls retain the original sweep API.</p></td>
 </div>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_dispersion.html">Tune waveguide dispersion with core index</a> · <a class="reference internal" href="../gallery/basic/plot_effective_index.html">Separate the guided branches of a fiber family</a> · <a class="reference internal" href="../gallery/basic/plot_group_index.html">Find two vector modes with equal group delay</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -1522,6 +1554,7 @@ ExperimentResult. Other calls retain the original sweep API.</p></td>
 </dl>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_dispersion.html">Tune waveguide dispersion with core index</a> · <a class="reference internal" href="../gallery/basic/plot_effective_index.html">Separate the guided branches of a fiber family</a> · <a class="reference internal" href="../gallery/basic/plot_group_index.html">Find two vector modes with equal group delay</a></p>
 </dd></dl>
 
 </section>

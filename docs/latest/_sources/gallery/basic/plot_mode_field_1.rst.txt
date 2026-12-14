@@ -49,7 +49,7 @@ flux from the complex fields, and integrate over the core and cladding.
  .. code-block:: none
 
 
-    <PyFiberModes.field.Field object at 0x7c65d6184290>
+    <PyFiberModes.field.Field object at 0x76bc2aae4e50>
 
 
 
@@ -154,7 +154,7 @@ to test how accurately the circular boundary is sampled.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.293 seconds)
+   **Total running time of the script:** (0 minutes 0.295 seconds)
 
 
 .. _sphx_glr_download_gallery_basic_plot_mode_field_1.py:

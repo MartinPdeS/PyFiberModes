@@ -1,0 +1,178 @@
+:orphan:
+
+.. _examples_gallery_analysis:
+
+Analysis and design
+===================
+
+Use a sweep to locate a cutoff or a dispersion zero. Fit a core radius
+from an observed index, then check whether the allowed radius range
+keeps the entire source band single mode.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Launch light into the first of two phase-matched modes. A real symmetric coupling matrix transfers power between them while preserving total power. The first complete transfer occurs at a distance π / (2κ).">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_plot_coupled_mode_exchange_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/plot_coupled_mode_exchange`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Check power exchange between two modes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A pulse near 1.3 µm sees two competing contributions to dispersion. Reevaluate the glass index at each wavelength, then compare the result with the waveguide contribution obtained by freezing the indices locally.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_plot_dispersion_budget_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/plot_dispersion_budget`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Find the zero-dispersion wavelength</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Discover the supported linearly polarized modes and compare their effective indices at one wavelength.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_plot_guided_mode_discovery_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/plot_guided_mode_discovery`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Guided-mode discovery</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="For fixed core radius and numerical aperture, increasing the wavelength lowers the normalized frequency. Follow four scalar LP branches and check where the higher orders stop guiding.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_plot_mode_cutoff_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/plot_mode_cutoff`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">When does the fiber become single mode?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Suppose LP01 has an effective index of 1.4478 at 1550 nm. What core radius is consistent with that observation if both glass indices are known? Use the SMF28 material indices and vary only the core boundary.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_plot_radius_fit_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/plot_radius_fit`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Infer a core radius from an effective index</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A design uses a nominal 4.10 µm core radius with a ±0.12 µm tolerance. The source tunes from 1530 to 1565 nm. Does every permitted core guide only LP01 across the entire band? Use the bundled SMF28 profile as a fixed-NA model, then choose a safer nominal radius.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_plot_radius_tolerance_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/plot_radius_tolerance`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Will a radius tolerance keep the whole band single mode?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sweep a mode without mutating the original fiber state.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_plot_structured_wavelength_sweep_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/plot_structured_wavelength_sweep`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Structured wavelength sweep</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two inputs carry equal power. Can changing only their relative phase route all the light to one output? Use a lossless, phase-matched pair at half the complete transfer length. The two paths to each output then have equal magnitude, so interference determines the split.">
+
+.. only:: html
+
+  .. image:: /gallery/analysis/images/thumb/sphx_glr_plot_transfer_matrix_thumb.png
+    :alt:
+
+  :doc:`/gallery/analysis/plot_transfer_matrix`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Control the output of a coupler with launch phase</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/analysis/plot_coupled_mode_exchange
+   /gallery/analysis/plot_dispersion_budget
+   /gallery/analysis/plot_guided_mode_discovery
+   /gallery/analysis/plot_mode_cutoff
+   /gallery/analysis/plot_radius_fit
+   /gallery/analysis/plot_radius_tolerance
+   /gallery/analysis/plot_structured_wavelength_sweep
+   /gallery/analysis/plot_transfer_matrix
+

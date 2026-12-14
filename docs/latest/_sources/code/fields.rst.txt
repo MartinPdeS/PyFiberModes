@@ -35,3 +35,10 @@ shapes. The z axis is copied unchanged.
 .. automodule:: PyFiberModes.coordinates
    :members:
    :member-order: bysource
+
+See the :doc:`native coordinate implementation and bindings <../_modules/PyFiberModes/coordinates>`.
+
+.. toctree::
+   :hidden:
+
+   ../_modules/PyFiberModes/coordinates

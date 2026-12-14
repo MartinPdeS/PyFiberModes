@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Worked examples &#8212; PyFiberModes 1.1.5 documentation</title>
+    <title>Worked examples &#8212; PyFiberModes 1.2.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=4ba2fe5f"></script>
+    <script src="_static/documentation_options.js?v=872021ae"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1.5" />
+  <meta name="docsearch:version" content="1.2.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -163,8 +163,8 @@
       
     
     
-    <img src="_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes 1.1.5 documentation - Home"/>
-    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.5 documentation - Home"/>
+    <img src="_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes"/>
+    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes"/>
   
   
 </a></div>
@@ -327,10 +327,6 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
-  
 </div>
 
     </header>
@@ -344,7 +340,7 @@
       
       
       <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
   
@@ -486,89 +482,6 @@
     
   </div>
   
-    <div class="sidebar-primary-items__start sidebar-primary__section">
-        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
-  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
-  </svg>
-  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
-  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
-</button></div>
-        <div class="sidebar-primary-item">
-
-
-  
-
-
-
-<nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
-  <p class="bd-links__title">
-    
-    <a href="#">Worked examples</a>
-    
-  </p>
-  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="gallery/basic/index.html">Fiber fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gallery/basic/plot_U_vs_V.html">Read a vector-mode diagram in U and V</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/basic/plot_comparison_solvers.html">When does the outer glass boundary matter?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/basic/plot_dispersion.html">Tune waveguide dispersion with core index</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/basic/plot_effective_index.html">Separate the guided branches of a fiber family</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/basic/plot_fiber_LP_modes.html">Will two pulses arrive together?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/basic/plot_group_index.html">Find two vector modes with equal group delay</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/basic/plot_mode_field.html">Why a two-lobed mode has a dark center</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/basic/plot_mode_field_1.html">Normalize a vector mode to 1 mW</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/basic/plot_mode_field_2.html">Locate radial nodes without a 2D mesh</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/basic/plot_neff_tapered_fiber.html">Follow a shrinking core through cutoff</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gallery/SMF28/index.html">A telecom link with SMF28</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gallery/SMF28/plot_smf28.html">Audit the catalog model at three wavelengths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/SMF28/plot_smf28_dispersion_vs_wavelength.html">Turn chromatic dispersion into a timing budget</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/SMF28/plot_smf28_group_index_vs_wavelength.html">From phase index to travel time</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gallery/specialty_fibers/index.html">Specialty-fiber examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gallery/specialty_fibers/plot_refractive_index_profile.html">Refractive-index profile</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/specialty_fibers/plot_specialty_fiber_catalog.html">Specialty-fiber catalog</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/specialty_fibers/plot_specialty_mode_indices.html">Specialty-fiber mode indices</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gallery/fields/index.html">Fields and power</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gallery/fields/plot_confinement_by_radius.html">How large a window contains 95% of the field?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/fields/plot_launch_alignment.html">How accurately must a Gaussian beam be aligned?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/fields/plot_mode_atlas.html">Read the nodes of four LP modes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/fields/plot_polarization_rotation.html">Rotate the polarization and keep one color scale</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/fields/plot_vector_components.html">Resolve weak components of HE11</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gallery/analysis/index.html">Analysis and design</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gallery/analysis/plot_coupled_mode_exchange.html">Check power exchange between two modes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/analysis/plot_dispersion_budget.html">Find the zero-dispersion wavelength</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/analysis/plot_guided_mode_discovery.html">Guided-mode discovery</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/analysis/plot_mode_cutoff.html">When does the fiber become single mode?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/analysis/plot_radius_tolerance.html">Will a radius tolerance keep the whole band single mode?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/analysis/plot_structured_wavelength_sweep.html">Structured wavelength sweep</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gallery/validation/index.html">Validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gallery/validation/plot_effective_index_bounds.html">Effective-index bounds</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/validation/plot_field_area_convergence.html">Effective-area convergence</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/validation/plot_normalized_effective_index.html">Normalized effective index</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/validation/plot_solver_report.html">Independent solver and dispersion checks</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gallery/benchmarks/index.html">Benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gallery/benchmarks/plot_component_batching_speedup.html">Component batching</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/benchmarks/plot_field_grid_scaling.html">Field-grid scaling</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/benchmarks/plot_modal_cache_speedup.html">Modal-cache speedup</a></li>
-</ul>
-</details></li>
-</ul></div>
-  
-</nav></div>
-    </div>
-  
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
       <div class="sidebar-primary-item">
@@ -626,177 +539,268 @@
   
   <section id="worked-examples">
 <span id="examples-gallery"></span><h1>Worked examples<a class="headerlink" href="#worked-examples" title="Link to this heading">#</a></h1>
-<p>Start with a design question. Each example includes a runnable Python
-script, a notebook and the figures you should see. To follow along,
-install the plotting extra.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"PyFiberModes[plotting]"</span>
-</pre></div>
-</div>
-<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
-<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<img alt="" class="sd-card-img-top" src="_images/launch_alignment.png" />
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-How far can the launch spot move?</div>
-<p class="sd-card-text">Size a Gaussian beam, offset it across the facet and find the
-displacement that costs <strong>1 dB</strong> of LP01 coupling.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/fields/plot_launch_alignment.html"><span class="doc">How accurately must a Gaussian beam be aligned?</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<img alt="" class="sd-card-img-top" src="_images/radius_tolerance.png" />
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Will the entire band stay single mode?</div>
-<p class="sd-card-text">Compare two nominal core radii against the LP11 cutoff
-across <strong>1530–1565 nm</strong>. Check the worst corner analytically.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/analysis/plot_radius_tolerance.html"><span class="doc">Will a radius tolerance keep the whole band single mode?</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<img alt="" class="sd-card-img-top" src="_images/mode_field_1.png" />
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Where does a milliwatt go?</div>
-<p class="sd-card-text">Normalize HE11 and integrate the Poynting flux. About <strong>81%</strong>
-crosses the core in this example. See where the rest travels.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/basic/plot_mode_field_1.html"><span class="doc">Normalize a vector mode to 1 mW</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<img alt="" class="sd-card-img-top" src="_images/fiber_LP_modes.png" />
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Can a detector resolve two arrivals?</div>
-<p class="sd-card-text">Launch a <strong>150 ps</strong> pulse into LP01 and LP11 and compare the
-arrival times after 100 m of fiber.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/basic/plot_fiber_LP_modes.html"><span class="doc">Will two pulses arrive together?</span></a></div>
-</div>
-</div>
-</div>
-<section id="follow-a-calculation">
-<h2>Follow a calculation<a class="headerlink" href="#follow-a-calculation" title="Link to this heading">#</a></h2>
-<div class="pst-scrollable-table-container"><table class="table">
-<colgroup>
-<col style="width: 22.0%" />
-<col style="width: 26.0%" />
-<col style="width: 26.0%" />
-<col style="width: 26.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Goal</p></th>
-<th class="head"><p>Start</p></th>
-<th class="head"><p>Calculate</p></th>
-<th class="head"><p>Check</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Read a mode</p></td>
-<td><p><a class="reference internal" href="gallery/basic/plot_mode_field.html"><span class="doc">Phase and intensity</span></a></p></td>
-<td><p><a class="reference internal" href="gallery/basic/plot_mode_field_2.html"><span class="doc">Radial nodes</span></a></p></td>
-<td><p><a class="reference internal" href="gallery/fields/plot_mode_atlas.html"><span class="doc">Four field maps</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Model a link</p></td>
-<td><p><a class="reference internal" href="gallery/SMF28/plot_smf28.html"><span class="doc">Catalog inputs</span></a></p></td>
-<td><p><a class="reference internal" href="gallery/SMF28/plot_smf28_group_index_vs_wavelength.html"><span class="doc">Group delay</span></a></p></td>
-<td><p><a class="reference internal" href="gallery/SMF28/plot_smf28_dispersion_vs_wavelength.html"><span class="doc">Timing budget</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>Design a fiber</p></td>
-<td><p><a class="reference internal" href="gallery/analysis/plot_mode_cutoff.html"><span class="doc">Mode cutoff</span></a></p></td>
-<td><p><a class="reference internal" href="gallery/analysis/plot_radius_fit.html"><span class="doc">Fit a radius</span></a></p></td>
-<td><p><a class="reference internal" href="gallery/basic/plot_comparison_solvers.html"><span class="doc">Outer boundary</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Validate a result</p></td>
-<td><p><a class="reference internal" href="gallery/validation/plot_effective_index_bounds.html"><span class="doc">Index bounds</span></a></p></td>
-<td><p><a class="reference internal" href="gallery/validation/plot_field_area_convergence.html"><span class="doc">Grid convergence</span></a></p></td>
-<td><p><a class="reference internal" href="gallery/validation/plot_solver_report.html"><span class="doc">Solver diagnostics</span></a></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="browse-by-topic">
-<h2>Browse by topic<a class="headerlink" href="#browse-by-topic" title="Link to this heading">#</a></h2>
+<p>Search by task or filter by topic and experience level. Each example includes
+a Python script and a notebook. Install the <a class="reference internal" href="getting_started.html"><span class="doc">plotting extra</span></a>
+to reproduce the figures, or follow a <a class="reference internal" href="guide.html"><span class="doc">guided sequence</span></a>.</p>
 <div class="toctree-wrapper compound">
 </div>
-<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
-<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-3 sd-row-cols-lg-3 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover sd-text-center docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Fundamentals</div>
-<p class="sd-card-text">Modes, effective indices, dispersion, and the core API.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/basic/index.html"><span class="doc">Fiber fundamentals</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover sd-text-center docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-SMF-28</div>
-<p class="sd-card-text">A complete workflow using a familiar telecom fiber.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/SMF28/index.html"><span class="doc">A telecom link with SMF28</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover sd-text-center docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Specialty fibers</div>
-<p class="sd-card-text">Multilayer and double-clad fiber studies.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/specialty_fibers/index.html"><span class="doc">Specialty-fiber examples</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover sd-text-center docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Fields and power</div>
-<p class="sd-card-text">Vector fields, Poynting flux, overlap, and confinement.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/fields/index.html"><span class="doc">Fields and power</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover sd-text-center docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Analysis and design</div>
-<p class="sd-card-text">Structured sweeps, mode discovery, and coupled-mode propagation.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/analysis/index.html"><span class="doc">Analysis and design</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover sd-text-center docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Validation</div>
-<p class="sd-card-text">Physical limits and independent consistency checks.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/validation/index.html"><span class="doc">Validation</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover sd-text-center docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Benchmarks</div>
-<p class="sd-card-text">Reproducible scaling and cache-performance measurements.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/benchmarks/index.html"><span class="doc">Benchmarks</span></a></div>
-</div>
-</div>
-</div>
-</section>
 </section>
 
 
   
+
+
+
+
+<section class="mpd-explorer" style="--mpd-card:238px;--mpd-row:calc(952px + 3 * var(--mpd-gap))">
+  
+  
+  
+  <section class="mpd-topic">
+    <div class="mpd-section-title"><h2>Fiber fundamentals</h2></div>
+  
+  <div class="mpd-cards">
+    
+    <a class="mpd-card" href="gallery/basic/plot_mode_field_1.html" data-section="Fiber fundamentals" data-difficulty="Intermediate" data-tags="gallery/basic/plot_mode_field_1 power Poynting HE11">
+      <img src="_images/sphx_glr_plot_mode_field_1_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Normalize a vector mode to 1 mW</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/basic/plot_fiber_LP_modes.html" data-section="Fiber fundamentals" data-difficulty="Intermediate" data-tags="gallery/basic/plot_fiber_LP_modes delay group index">
+      <img src="_images/sphx_glr_plot_fiber_LP_modes_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Will two pulses arrive together?</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/basic/plot_U_vs_V.html" data-section="Fiber fundamentals" data-difficulty="Advanced" data-tags="gallery/basic/plot_U_vs_V ">
+      <img src="_images/sphx_glr_plot_U_vs_V_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Read a vector-mode diagram in U and V</strong><span>Advanced</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/basic/plot_comparison_solvers.html" data-section="Fiber fundamentals" data-difficulty="Advanced" data-tags="gallery/basic/plot_comparison_solvers ">
+      <img src="_images/sphx_glr_plot_comparison_solvers_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>When does the outer glass boundary matter?</strong><span>Advanced</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/basic/plot_dispersion.html" data-section="Fiber fundamentals" data-difficulty="Intermediate" data-tags="gallery/basic/plot_dispersion ">
+      <img src="_images/sphx_glr_plot_dispersion_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Tune waveguide dispersion with core index</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/basic/plot_effective_index.html" data-section="Fiber fundamentals" data-difficulty="Intermediate" data-tags="gallery/basic/plot_effective_index ">
+      <img src="_images/sphx_glr_plot_effective_index_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Separate the guided branches of a fiber family</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/basic/plot_group_index.html" data-section="Fiber fundamentals" data-difficulty="Intermediate" data-tags="gallery/basic/plot_group_index ">
+      <img src="_images/sphx_glr_plot_group_index_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Find two vector modes with equal group delay</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/basic/plot_mode_field.html" data-section="Fiber fundamentals" data-difficulty="Beginner" data-tags="gallery/basic/plot_mode_field ">
+      <img src="_images/sphx_glr_plot_mode_field_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Why a two-lobed mode has a dark center</strong><span>Beginner</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/basic/plot_mode_field_2.html" data-section="Fiber fundamentals" data-difficulty="Intermediate" data-tags="gallery/basic/plot_mode_field_2 ">
+      <img src="_images/sphx_glr_plot_mode_field_2_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Locate radial nodes without a 2D mesh</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/basic/plot_neff_tapered_fiber.html" data-section="Fiber fundamentals" data-difficulty="Intermediate" data-tags="gallery/basic/plot_neff_tapered_fiber ">
+      <img src="_images/sphx_glr_plot_neff_tapered_fiber_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Follow a shrinking core through cutoff</strong><span>Intermediate</span></div>
+    </a>
+    
+  </div>
+  </section>
+  
+  
+  <section class="mpd-topic">
+    <div class="mpd-section-title"><h2>A telecom link with SMF28</h2></div>
+  
+  <div class="mpd-cards">
+    
+    <a class="mpd-card" href="gallery/SMF28/plot_smf28.html" data-section="A telecom link with SMF28" data-difficulty="Beginner" data-tags="gallery/SMF28/plot_smf28 ">
+      <img src="_images/sphx_glr_plot_smf28_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Audit the catalog model at three wavelengths</strong><span>Beginner</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/SMF28/plot_smf28_dispersion_vs_wavelength.html" data-section="A telecom link with SMF28" data-difficulty="Intermediate" data-tags="gallery/SMF28/plot_smf28_dispersion_vs_wavelength ">
+      <img src="_images/sphx_glr_plot_smf28_dispersion_vs_wavelength_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Turn chromatic dispersion into a timing budget</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/SMF28/plot_smf28_group_index_vs_wavelength.html" data-section="A telecom link with SMF28" data-difficulty="Intermediate" data-tags="gallery/SMF28/plot_smf28_group_index_vs_wavelength ">
+      <img src="_images/sphx_glr_plot_smf28_group_index_vs_wavelength_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>From phase index to travel time</strong><span>Intermediate</span></div>
+    </a>
+    
+  </div>
+  </section>
+  
+  
+  <section class="mpd-topic">
+    <div class="mpd-section-title"><h2>Specialty-fiber examples</h2></div>
+  
+  <div class="mpd-cards">
+    
+    <a class="mpd-card" href="gallery/specialty_fibers/plot_refractive_index_profile.html" data-section="Specialty-fiber examples" data-difficulty="Beginner" data-tags="gallery/specialty_fibers/plot_refractive_index_profile ">
+      <img src="_images/sphx_glr_plot_refractive_index_profile_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Refractive-index profile</strong><span>Beginner</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/specialty_fibers/plot_specialty_fiber_catalog.html" data-section="Specialty-fiber examples" data-difficulty="Beginner" data-tags="gallery/specialty_fibers/plot_specialty_fiber_catalog ">
+      <img src="_images/sphx_glr_plot_specialty_fiber_catalog_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Specialty-fiber catalog</strong><span>Beginner</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/specialty_fibers/plot_specialty_mode_indices.html" data-section="Specialty-fiber examples" data-difficulty="Intermediate" data-tags="gallery/specialty_fibers/plot_specialty_mode_indices ">
+      <img src="_images/sphx_glr_plot_specialty_mode_indices_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Specialty-fiber mode indices</strong><span>Intermediate</span></div>
+    </a>
+    
+  </div>
+  </section>
+  
+  
+  <section class="mpd-topic">
+    <div class="mpd-section-title"><h2>Fields and power</h2></div>
+  
+  <div class="mpd-cards">
+    
+    <a class="mpd-card" href="gallery/fields/plot_mode_atlas.html" data-section="Fields and power" data-difficulty="Beginner" data-tags="gallery/fields/plot_mode_atlas nodes LP21 phase">
+      <img src="_images/sphx_glr_plot_mode_atlas_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Read four LP field patterns</strong><span>Beginner</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/fields/plot_launch_alignment.html" data-section="Fields and power" data-difficulty="Intermediate" data-tags="gallery/fields/plot_launch_alignment overlap coupling loss">
+      <img src="_images/sphx_glr_plot_launch_alignment_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Align a Gaussian beam</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/fields/plot_confinement_by_radius.html" data-section="Fields and power" data-difficulty="Intermediate" data-tags="gallery/fields/plot_confinement_by_radius ">
+      <img src="_images/sphx_glr_plot_confinement_by_radius_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>How large a window contains 95% of the field?</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/fields/plot_polarization_rotation.html" data-section="Fields and power" data-difficulty="Intermediate" data-tags="gallery/fields/plot_polarization_rotation ">
+      <img src="_images/sphx_glr_plot_polarization_rotation_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Rotate the polarization and keep one color scale</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/fields/plot_vector_components.html" data-section="Fields and power" data-difficulty="Advanced" data-tags="gallery/fields/plot_vector_components ">
+      <img src="_images/sphx_glr_plot_vector_components_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Resolve weak components of HE11</strong><span>Advanced</span></div>
+    </a>
+    
+  </div>
+  </section>
+  
+  
+  <section class="mpd-topic">
+    <div class="mpd-section-title"><h2>Analysis and design</h2></div>
+  
+  <div class="mpd-cards">
+    
+    <a class="mpd-card" href="gallery/analysis/plot_mode_cutoff.html" data-section="Analysis and design" data-difficulty="Beginner" data-tags="gallery/analysis/plot_mode_cutoff cutoff LP11 V number">
+      <img src="_images/sphx_glr_plot_mode_cutoff_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Find the single-mode band</strong><span>Beginner</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/analysis/plot_dispersion_budget.html" data-section="Analysis and design" data-difficulty="Intermediate" data-tags="gallery/analysis/plot_dispersion_budget material waveguide group velocity">
+      <img src="_images/sphx_glr_plot_dispersion_budget_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Find zero dispersion</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/analysis/plot_transfer_matrix.html" data-section="Analysis and design" data-difficulty="Advanced" data-tags="gallery/analysis/plot_transfer_matrix phase coupling interference propagate_many">
+      <img src="_images/sphx_glr_plot_transfer_matrix_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Control the output of a coupler with launch phase</strong><span>Advanced</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/analysis/plot_radius_tolerance.html" data-section="Analysis and design" data-difficulty="Advanced" data-tags="gallery/analysis/plot_radius_tolerance manufacturing cutoff LP11">
+      <img src="_images/sphx_glr_plot_radius_tolerance_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Will a radius tolerance keep the whole band single mode?</strong><span>Advanced</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/analysis/plot_coupled_mode_exchange.html" data-section="Analysis and design" data-difficulty="Advanced" data-tags="gallery/analysis/plot_coupled_mode_exchange ">
+      <img src="_images/sphx_glr_plot_coupled_mode_exchange_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Check power exchange between two modes</strong><span>Advanced</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/analysis/plot_guided_mode_discovery.html" data-section="Analysis and design" data-difficulty="Beginner" data-tags="gallery/analysis/plot_guided_mode_discovery ">
+      <img src="_images/sphx_glr_plot_guided_mode_discovery_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Guided-mode discovery</strong><span>Beginner</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/analysis/plot_radius_fit.html" data-section="Analysis and design" data-difficulty="Advanced" data-tags="gallery/analysis/plot_radius_fit ">
+      <img src="_images/sphx_glr_plot_radius_fit_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Infer a core radius from an effective index</strong><span>Advanced</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/analysis/plot_structured_wavelength_sweep.html" data-section="Analysis and design" data-difficulty="Intermediate" data-tags="gallery/analysis/plot_structured_wavelength_sweep ">
+      <img src="_images/sphx_glr_plot_structured_wavelength_sweep_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Structured wavelength sweep</strong><span>Intermediate</span></div>
+    </a>
+    
+  </div>
+  </section>
+  
+  
+  <section class="mpd-topic">
+    <div class="mpd-section-title"><h2>Validation</h2></div>
+  
+  <div class="mpd-cards">
+    
+    <a class="mpd-card" href="gallery/validation/plot_effective_index_bounds.html" data-section="Validation" data-difficulty="Beginner" data-tags="gallery/validation/plot_effective_index_bounds ">
+      <img src="_images/sphx_glr_plot_effective_index_bounds_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Effective-index bounds</strong><span>Beginner</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/validation/plot_field_area_convergence.html" data-section="Validation" data-difficulty="Intermediate" data-tags="gallery/validation/plot_field_area_convergence ">
+      <img src="_images/sphx_glr_plot_field_area_convergence_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Effective-area convergence</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/validation/plot_normalized_effective_index.html" data-section="Validation" data-difficulty="Intermediate" data-tags="gallery/validation/plot_normalized_effective_index ">
+      <img src="_images/sphx_glr_plot_normalized_effective_index_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Normalized effective index</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/validation/plot_solver_report.html" data-section="Validation" data-difficulty="Advanced" data-tags="gallery/validation/plot_solver_report ">
+      <img src="_images/sphx_glr_plot_solver_report_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Independent solver and dispersion checks</strong><span>Advanced</span></div>
+    </a>
+    
+  </div>
+  </section>
+  
+  
+  <section class="mpd-topic">
+    <div class="mpd-section-title"><h2>Benchmarks</h2></div>
+  
+  <div class="mpd-cards">
+    
+    <a class="mpd-card" href="gallery/benchmarks/plot_component_batching_speedup.html" data-section="Benchmarks" data-difficulty="Intermediate" data-tags="gallery/benchmarks/plot_component_batching_speedup ">
+      <img src="_images/sphx_glr_plot_component_batching_speedup_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Component batching</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/benchmarks/plot_field_grid_scaling.html" data-section="Benchmarks" data-difficulty="Intermediate" data-tags="gallery/benchmarks/plot_field_grid_scaling ">
+      <img src="_images/sphx_glr_plot_field_grid_scaling_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Field-grid scaling</strong><span>Intermediate</span></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/benchmarks/plot_modal_cache_speedup.html" data-section="Benchmarks" data-difficulty="Intermediate" data-tags="gallery/benchmarks/plot_modal_cache_speedup ">
+      <img src="_images/sphx_glr_plot_modal_cache_speedup_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><strong>Modal-cache speedup</strong><span>Intermediate</span></div>
+    </a>
+    
+  </div>
+  </section>
+  
+  
+</section>
+
 
                 </article>
               
@@ -807,25 +811,6 @@ Benchmarks</div>
             </div>
             
             
-              
-                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
-
-
-  <div class="sidebar-secondary-item">
-<div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> On this page
-  </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#follow-a-calculation">Follow a calculation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#browse-by-topic">Browse by topic</a></li>
-</ul>
-  </nav></div>
-
-</div></div>
               
             
           </div>

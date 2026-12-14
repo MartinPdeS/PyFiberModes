@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Getting started &#8212; PyFiberModes 1.1.5 documentation</title>
+    <title>Getting started &#8212; PyFiberModes 1.2.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=4ba2fe5f"></script>
+    <script src="_static/documentation_options.js?v=872021ae"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,12 +63,12 @@
     <link rel="icon" href="_static/favicon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Guide" href="guide.html" />
+    <link rel="next" title="Choose a calculation" href="guide.html" />
     <link rel="prev" title="PyFiberModes" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1.5" />
+  <meta name="docsearch:version" content="1.2.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -163,8 +163,8 @@
       
     
     
-    <img src="_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes 1.1.5 documentation - Home"/>
-    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.5 documentation - Home"/>
+    <img src="_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes"/>
+    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes"/>
   
   
 </a></div>
@@ -568,6 +568,7 @@
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_radius_tolerance.html">Will a radius tolerance keep the whole band single mode?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_structured_wavelength_sweep.html">Structured wavelength sweep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/analysis/plot_transfer_matrix.html">Control the output of a coupler with launch phase</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/validation/index.html">Validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -587,9 +588,14 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="code.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="code/fibers.html">Fibers and layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code/fields.html">Fields and coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="code/fields.html">Fields and coordinates</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="_modules/PyFiberModes/coordinates.html">Coordinate grid source</a></li>
+</ul>
+</details></li>
 <li class="toctree-l2"><a class="reference internal" href="code/analysis.html">Analysis, design, and propagation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code/fundamentals.html">Modes and fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code/experiments.html">Experiments and sensitivity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code/profiles.html">Materials, profiles and open boundaries</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="resources.html">Resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -665,25 +671,34 @@
   
   <section id="getting-started">
 <h1>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">#</a></h1>
-<p>PyFiberModes requires Python 3.11 or newer. Create an isolated environment,
-install the package from PyPI, and verify the interpreter that will run your
-analysis:</p>
+<p>Calculate a guided mode, verify its effective index and check how much of
+the field fits inside the sampling window. The calculations below use the
+base package and Python 3.11 or newer.</p>
+<section id="install-pyfibermodes">
+<h2>Install PyFiberModes<a class="headerlink" href="#install-pyfibermodes" title="Link to this heading">#</a></h2>
+<p>In an active virtual environment, install and check the package with
+the same Python interpreter.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>PyFiberModes
 python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import PyFiberModes; print(PyFiberModes.__version__)"</span>
 </pre></div>
 </div>
-<p>Install the optional plotting dependency if you intend to render field maps:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"PyFiberModes[plotting]"</span>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Optional packages for plots, exports and advanced solvers</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ul class="simple">
+<li><p>For <a class="reference internal" href="examples.html"><span class="doc">gallery examples</span></a> and field maps, install
+<code class="docutils literal notranslate"><span class="pre">PyFiberModes[plotting]</span></code>.</p></li>
+<li><p>For <a class="reference internal" href="experiments.html"><span class="doc">Studio, labeled plots and NetCDF export</span></a>, install
+<code class="docutils literal notranslate"><span class="pre">PyFiberModes[experiment,plotting]</span></code>.</p></li>
+<li><p>For external optimizers such as L-BFGS-B or propagation with event
+detection, install <code class="docutils literal notranslate"><span class="pre">PyFiberModes[scipy]</span></code>. The built-in mode solvers,
+optimization and propagation run without SciPy.</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"PyFiberModes[experiment,plotting]"</span>
 </pre></div>
 </div>
-<p>The base package supports guided and radial modes, overlap tracking,
-resonances, bend estimates, built-in inverse design and coupled-mode propagation without
-SciPy. Install the SciPy extra for external
-optimizers such as L-BFGS-B, or advanced integration options such as events.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"PyFiberModes[scipy]"</span>
-</pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">experiment</span></code> extra includes SciPy for NetCDF export.</p>
+</details></section>
 <section id="your-first-guided-mode">
 <h2>Your first guided mode<a class="headerlink" href="#your-first-guided-mode" title="Link to this heading">#</a></h2>
 <p>Load the bundled SMF28 step-index model at a vacuum wavelength of 1550 nm.
@@ -768,6 +783,7 @@ downloadable examples and <a class="reference internal" href="code.html"><span c
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-pyfibermodes">Install PyFiberModes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#your-first-guided-mode">Your first guided mode</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-the-sampled-mode-area">Check the sampled mode area</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-wavelengths">Compare wavelengths</a></li>

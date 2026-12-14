@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Analysis, design, and propagation &#8212; PyFiberModes 1.1.5 documentation</title>
+    <title>Analysis, design, and propagation &#8212; PyFiberModes 1.2.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=4ba2fe5f"></script>
+    <script src="../_static/documentation_options.js?v=872021ae"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -65,11 +65,11 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Modes and fundamentals" href="fundamentals.html" />
-    <link rel="prev" title="Fields and coordinates" href="fields.html" />
+    <link rel="prev" title="Coordinate grid source" href="../_modules/PyFiberModes/coordinates.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1.5" />
+  <meta name="docsearch:version" content="1.2.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -164,8 +164,8 @@
       
     
     
-    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes 1.1.5 documentation - Home"/>
-    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.5 documentation - Home"/>
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes"/>
   
   
 </a></div>
@@ -510,9 +510,14 @@
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="fibers.html">Fibers and layers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="fields.html">Fields and coordinates</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="fields.html">Fields and coordinates</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../_modules/PyFiberModes/coordinates.html">Coordinate grid source</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Analysis, design, and propagation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="fundamentals.html">Modes and fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="experiments.html">Experiments and sensitivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="profiles.html">Materials, profiles and open boundaries</a></li>
 </ul></div>
   
   <ul class="nav flex-column compact-api-links">
@@ -713,6 +718,7 @@ unguided solutions are represented by NaN.</p>
 </dl>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/analysis/plot_structured_wavelength_sweep.html">Structured wavelength sweep</a> · <a class="reference internal" href="../gallery/validation/plot_effective_index_bounds.html">Effective-index bounds</a> · <a class="reference internal" href="../gallery/validation/plot_normalized_effective_index.html">Normalized effective index</a></p>
 </dd></dl>
 
 <dl class="py function">
@@ -787,6 +793,7 @@ maximum material indices.</p>
 <dd class="field-odd"><p>tuple of <a class="reference internal" href="fundamentals.html#PyFiberModes.mode.Mode" title="PyFiberModes.mode.Mode">Mode</a></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/analysis/plot_guided_mode_discovery.html">Guided-mode discovery</a></p>
 </dd></dl>
 
 <dl class="py function">
@@ -924,6 +931,7 @@ parameter is requested without a setter.</p>
 <dd class="field-odd"><p><a class="reference internal" href="#PyFiberModes.optimization.DesignParameter" title="PyFiberModes.optimization.DesignParameter">DesignParameter</a></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -958,6 +966,7 @@ parameter is requested without a setter.</p>
 </dl>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -1027,6 +1036,7 @@ parameter is requested without a setter.</p>
 <span class="sig-name descname"><span class="pre">evaluations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#PyFiberModes.optimization.DesignResult.evaluations" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></p>
 </dd></dl>
 
 <dl class="py function">
@@ -1136,6 +1146,7 @@ recombination, tol, atol and polish (local simplex refinement).</p></td>
 <span class="sig-name descname"><span class="pre">tolerance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Quantity</span></span><a class="headerlink" href="#PyFiberModes.optimization.ModalTarget.tolerance" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></p>
 </dd></dl>
 
 <dl class="py function">
@@ -1174,6 +1185,7 @@ recombination, tol, atol and polish (local simplex refinement).</p></td>
 <dd class="field-odd"><p><a class="reference internal" href="#PyFiberModes.optimization.DesignResult" title="PyFiberModes.optimization.DesignResult">DesignResult</a></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/analysis/plot_radius_fit.html">Infer a core radius from an effective index</a></p>
 </dd></dl>
 
 <p id="module-PyFiberModes.propagation">Mode overlaps and coupled-mode longitudinal propagation.</p>
@@ -1265,7 +1277,8 @@ recombination, tol, atol and polish (local simplex refinement).</p></td>
 <td><p>Longitudinal sample positions.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>amplitudes</strong> (<em>numpy.ndarray</em>)</p></td>
-<td><p>Complex modal amplitudes shaped <code class="docutils literal notranslate"><span class="pre">(n_positions,</span> <span class="pre">n_modes)</span></code>.</p></td>
+<td><p>Complex dimensionless amplitudes shaped <code class="docutils literal notranslate"><span class="pre">(n_positions,</span> <span class="pre">n_modes)</span></code>
+or <code class="docutils literal notranslate"><span class="pre">(n_positions,</span> <span class="pre">n_launches,</span> <span class="pre">n_modes)</span></code> for a batch.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1286,6 +1299,7 @@ recombination, tol, atol and polish (local simplex refinement).</p></td>
 <dt class="sig sig-object py" id="PyFiberModes.propagation.PropagationResult.power_drift">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">power_drift</span></span><a class="headerlink" href="#PyFiberModes.propagation.PropagationResult.power_drift" title="Link to this definition">#</a></dt>
 <dd><p>Return signed changes in total dimensionless power since launch.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/analysis/plot_transfer_matrix.html">Control the output of a coupler with launch phase</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -1301,8 +1315,10 @@ recombination, tol, atol and polish (local simplex refinement).</p></td>
 <dd class="field-even"><p>numpy.ndarray</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/analysis/plot_coupled_mode_exchange.html">Check power exchange between two modes</a> · <a class="reference internal" href="../gallery/analysis/plot_transfer_matrix.html">Control the output of a coupler with launch phase</a></p>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/analysis/plot_coupled_mode_exchange.html">Check power exchange between two modes</a> · <a class="reference internal" href="../gallery/analysis/plot_transfer_matrix.html">Control the output of a coupler with launch phase</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -1332,6 +1348,62 @@ recombination, tol, atol and polish (local simplex refinement).</p></td>
 </dl>
 <p class="rubric">Notes</p>
 <p>Amplitudes satisfy <span class="math notranslate nohighlight">\(dA/dz = -i(\beta + \kappa)A\)</span>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFiberModes.propagation.CoupledModeSystem.propagate_many">
+<span class="sig-name descname"><span class="pre">propagate_many</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/propagation.html#CoupledModeSystem.propagate_many"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.propagation.CoupledModeSystem.propagate_many" title="Link to this definition">#</a></dt>
+<dd><p>Propagate independent launches on one longitudinal grid.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>initial</strong> (<em>array_like</em>)</p></td>
+<td><p>Dimensionless complex amplitudes shaped (launches, modes).</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>z</strong> (<em>Length</em>)</p></td>
+<td><p>At least two strictly monotonic positions, in either direction.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Amplitudes and powers shaped (positions, launches, modes).
+Power drift has shape (positions, launches).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#PyFiberModes.propagation.PropagationResult" title="PyFiberModes.propagation.PropagationResult">PropagationResult</a></p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Constant Hermitian coupling shares one eigendecomposition. Other
+systems use the default single-launch solver for each row.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/analysis/plot_transfer_matrix.html">Control the output of a coupler with launch phase</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFiberModes.propagation.CoupledModeSystem.transfer_matrix">
+<span class="sig-name descname"><span class="pre">transfer_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/propagation.html#CoupledModeSystem.transfer_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.propagation.CoupledModeSystem.transfer_matrix" title="Link to this definition">#</a></dt>
+<dd><p>Compute the complex transfer matrix from launch to each position.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>z</strong> (<em>Length</em>) – At least two strictly monotonic positions, starting at launch.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dimensionless array shaped (positions, output modes, input modes).
+Multiplying each matrix by a launch vector retains absolute phase.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Quantity</p>
+</dd>
+</dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/analysis/plot_transfer_matrix.html">Control the output of a coupler with launch phase</a></p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFiberModes.propagation.CoupledModeSystem.propagate">
 <span class="sig-name descname"><span class="pre">propagate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">solve_options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/propagation.html#CoupledModeSystem.propagate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.propagation.CoupledModeSystem.propagate" title="Link to this definition">#</a></dt>
@@ -1373,8 +1445,10 @@ advanced options such as events use SciPy’s solve_ivp.</p></td>
 </ul>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/analysis/plot_coupled_mode_exchange.html">Check power exchange between two modes</a></p>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/analysis/plot_coupled_mode_exchange.html">Check power exchange between two modes</a> · <a class="reference internal" href="../gallery/analysis/plot_transfer_matrix.html">Control the output of a coupler with launch phase</a></p>
 </dd></dl>
 
 <dl class="py function">
@@ -1397,7 +1471,7 @@ advanced options such as events use SciPy’s solve_ivp.</p></td>
 <td><p>Strictly monotonic positions, one longer than systems.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>initial</strong> (<em>array_like</em>)</p></td>
-<td><p>Complex launch amplitudes in the shared basis.</p></td>
+<td><p>Complex amplitudes in the shared basis, shaped (modes,) or (launches, modes).</p></td>
 </tr>
 </tbody>
 </table>
@@ -1515,8 +1589,10 @@ advanced options such as events use SciPy’s solve_ivp.</p></td>
 <dd class="field-odd"><p><a class="reference internal" href="fundamentals.html#PyFiberModes.exceptions.ConvergenceError" title="PyFiberModes.exceptions.ConvergenceError"><strong>ConvergenceError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">converged</span></code> is false or no value is available.</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/validation/plot_solver_report.html">Independent solver and dispersion checks</a></p>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/validation/plot_solver_report.html">Independent solver and dispersion checks</a></p>
 </dd></dl>
 
 <p id="module-PyFiberModes.solver.protocols">Structural interfaces implemented by modal solver backends.</p>
@@ -1690,6 +1766,8 @@ advanced options such as events use SciPy’s solve_ivp.</p></td>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.propagation.CoupledModeSystem"><code class="docutils literal notranslate"><span class="pre">CoupledModeSystem</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.propagation.CoupledModeSystem.propagate_many"><code class="docutils literal notranslate"><span class="pre">CoupledModeSystem.propagate_many()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.propagation.CoupledModeSystem.transfer_matrix"><code class="docutils literal notranslate"><span class="pre">CoupledModeSystem.transfer_matrix()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFiberModes.propagation.CoupledModeSystem.propagate"><code class="docutils literal notranslate"><span class="pre">CoupledModeSystem.propagate()</span></code></a></li>
 </ul>
 </li>

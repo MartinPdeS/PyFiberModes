@@ -117,7 +117,7 @@ a circular node between the central spot and the outer ring.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.202 seconds)
+   **Total running time of the script:** (0 minutes 0.201 seconds)
 
 
 .. _sphx_glr_download_gallery_fields_plot_mode_atlas.py:

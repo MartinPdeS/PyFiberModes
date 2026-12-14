@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Fields and coordinates &#8212; PyFiberModes 1.1.5 documentation</title>
+    <title>Fields and coordinates &#8212; PyFiberModes 1.2.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=4ba2fe5f"></script>
+    <script src="../_static/documentation_options.js?v=872021ae"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFiberModes/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.1.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,12 +63,12 @@
     <link rel="icon" href="../_static/favicon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Analysis, design, and propagation" href="analysis.html" />
+    <link rel="next" title="Coordinate grid source" href="../_modules/PyFiberModes/coordinates.html" />
     <link rel="prev" title="Fibers and layers" href="fibers.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1.5" />
+  <meta name="docsearch:version" content="1.2.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -163,8 +163,8 @@
       
     
     
-    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes 1.1.5 documentation - Home"/>
-    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes 1.1.5 documentation - Home"/>
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="PyFiberModes"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFiberModes"/>
   
   
 </a></div>
@@ -509,9 +509,14 @@
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="fibers.html">Fibers and layers</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Fields and coordinates</a></li>
+<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Fields and coordinates</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../_modules/PyFiberModes/coordinates.html">Coordinate grid source</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="analysis.html">Analysis, design, and propagation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="fundamentals.html">Modes and fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="experiments.html">Experiments and sensitivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="profiles.html">Materials, profiles and open boundaries</a></li>
 </ul></div>
   
   <ul class="nav flex-column compact-api-links">
@@ -628,6 +633,7 @@ requires choosing an amplitude normalization.</p>
 <dt class="sig sig-object py" id="PyFiberModes.field.Field.cartesian_coordinates">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">cartesian_coordinates</span></span><a class="headerlink" href="#PyFiberModes.field.Field.cartesian_coordinates" title="Link to this definition">#</a></dt>
 <dd><p>Sample positions as length-valued Cartesian coordinates.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_mode_field_1.html">Normalize a vector mode to 1 mW</a> · <a class="reference internal" href="../gallery/fields/plot_launch_alignment.html">How accurately must a Gaussian beam be aligned?</a> · <a class="reference internal" href="../gallery/fields/plot_polarization_rotation.html">Rotate the polarization and keep one color scale</a> · <a class="reference internal" href="../gallery/fields/plot_vector_components.html">Resolve weak components of HE11</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -669,6 +675,7 @@ requires choosing an amplitude normalization.</p>
 <dd class="field-odd"><p>dict</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/benchmarks/plot_component_batching_speedup.html">Component batching</a> · <a class="reference internal" href="../gallery/benchmarks/plot_field_grid_scaling.html">Field-grid scaling</a> · <a class="reference internal" href="../gallery/fields/plot_polarization_rotation.html">Rotate the polarization and keep one color scale</a> · <a class="reference internal" href="../gallery/fields/plot_vector_components.html">Resolve weak components of HE11</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -689,6 +696,7 @@ requires choosing an amplitude normalization.</p>
 <dt class="sig sig-object py" id="PyFiberModes.field.Field.get_effective_area">
 <span class="sig-name descname"><span class="pre">get_effective_area</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFiberModes/field.html#Field.get_effective_area"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFiberModes.field.Field.get_effective_area" title="Link to this definition">#</a></dt>
 <dd><p>Return effective mode area in square meters.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/validation/plot_field_area_convergence.html">Effective-area convergence</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -721,6 +729,7 @@ requires choosing an amplitude normalization.</p>
 </ul>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_mode_field_1.html">Normalize a vector mode to 1 mW</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -746,6 +755,7 @@ requires choosing an amplitude normalization.</p>
 <dd class="field-odd"><p><strong>radius</strong> (<em>Length</em>)</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/fields/plot_confinement_by_radius.html">How large a window contains 95% of the field?</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -758,12 +768,14 @@ requires choosing an amplitude normalization.</p>
 <dt class="sig sig-object py" id="PyFiberModes.field.Field.electric">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">electric</span></span><a class="headerlink" href="#PyFiberModes.field.Field.electric" title="Link to this definition">#</a></dt>
 <dd><p>Cartesian electric components in V/m, each shaped (n_point, n_point).</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_mode_field_1.html">Normalize a vector mode to 1 mW</a> · <a class="reference internal" href="../gallery/fields/plot_polarization_rotation.html">Rotate the polarization and keep one color scale</a></p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="PyFiberModes.field.Field.magnetic">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">magnetic</span></span><a class="headerlink" href="#PyFiberModes.field.Field.magnetic" title="Link to this definition">#</a></dt>
 <dd><p>Cartesian magnetic components in A/m, each shaped (n_point, n_point).</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_mode_field_1.html">Normalize a vector mode to 1 mW</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -787,6 +799,7 @@ requires choosing an amplitude normalization.</p>
 <dd class="field-odd"><p><a class="reference internal" href="#PyFiberModes.field.Field" title="PyFiberModes.field.Field">Field</a></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_mode_field_1.html">Normalize a vector mode to 1 mW</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -1002,6 +1015,7 @@ Phase is expressed in radians.</p></td>
 </ul>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_mode_field.html">Why a two-lobed mode has a dark center</a> · <a class="reference internal" href="../gallery/fields/plot_launch_alignment.html">How accurately must a Gaussian beam be aligned?</a> · <a class="reference internal" href="../gallery/fields/plot_mode_atlas.html">Read the nodes of four LP modes</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -1144,6 +1158,7 @@ Phase is expressed in radians.</p></td>
 </dl>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_mode_field.html">Why a two-lobed mode has a dark center</a> · <a class="reference internal" href="../gallery/basic/plot_mode_field_1.html">Normalize a vector mode to 1 mW</a> · <a class="reference internal" href="../gallery/benchmarks/plot_component_batching_speedup.html">Component batching</a> · <a class="reference internal" href="../gallery/benchmarks/plot_field_grid_scaling.html">Field-grid scaling</a> · <a class="reference internal" href="../gallery/fields/plot_confinement_by_radius.html">How large a window contains 95% of the field?</a> · <a class="reference internal" href="../gallery/fields/plot_launch_alignment.html">How accurately must a Gaussian beam be aligned?</a> · <a class="reference internal" href="../gallery/fields/plot_mode_atlas.html">Read the nodes of four LP modes</a> · <a class="reference internal" href="../gallery/fields/plot_polarization_rotation.html">Rotate the polarization and keep one color scale</a> · <a class="reference internal" href="../gallery/fields/plot_vector_components.html">Resolve weak components of HE11</a> · <a class="reference internal" href="../gallery/validation/plot_field_area_convergence.html">Effective-area convergence</a></p>
 </dd></dl>
 
 <section id="coordinate-grids">
@@ -1235,6 +1250,7 @@ shapes. The z axis is copied unchanged.</p>
 <dt class="sig sig-object py" id="PyFiberModes.coordinates.CartesianCoordinates.x">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">x</span></span><a class="headerlink" href="#PyFiberModes.coordinates.CartesianCoordinates.x" title="Link to this definition">#</a></dt>
 <dd><p>Coordinates in meters.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_mode_field_1.html">Normalize a vector mode to 1 mW</a> · <a class="reference internal" href="../gallery/fields/plot_launch_alignment.html">How accurately must a Gaussian beam be aligned?</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -1247,6 +1263,7 @@ shapes. The z axis is copied unchanged.</p>
 <dt class="sig sig-object py" id="PyFiberModes.coordinates.CartesianCoordinates.y">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">y</span></span><a class="headerlink" href="#PyFiberModes.coordinates.CartesianCoordinates.y" title="Link to this definition">#</a></dt>
 <dd><p>Coordinates in meters.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_mode_field_1.html">Normalize a vector mode to 1 mW</a> · <a class="reference internal" href="../gallery/fields/plot_launch_alignment.html">How accurately must a Gaussian beam be aligned?</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -1261,6 +1278,7 @@ shapes. The z axis is copied unchanged.</p>
 <dd><p>Coordinates in meters.</p>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/basic/plot_mode_field_1.html">Normalize a vector mode to 1 mW</a> · <a class="reference internal" href="../gallery/fields/plot_launch_alignment.html">How accurately must a Gaussian beam be aligned?</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -1300,6 +1318,9 @@ shapes. The z axis is copied unchanged.</p>
 
 </dd></dl>
 
+<p>See the <a class="reference internal" href="../_modules/PyFiberModes/coordinates.html"><span class="doc">native coordinate implementation and bindings</span></a>.</p>
+<div class="toctree-wrapper compound">
+</div>
 </section>
 </section>
 

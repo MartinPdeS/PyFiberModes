@@ -1,31 +1,34 @@
 Getting started
 ===============
 
-PyFiberModes requires Python 3.11 or newer. Create an isolated environment,
-install the package from PyPI, and verify the interpreter that will run your
-analysis:
+Calculate a guided mode, verify its effective index and check how much of
+the field fits inside the sampling window. The calculations below use the
+base package and Python 3.11 or newer.
+
+Install PyFiberModes
+--------------------
+
+In an active virtual environment, install and check the package with
+the same Python interpreter.
 
 .. code-block:: bash
 
    python -m pip install PyFiberModes
    python -c "import PyFiberModes; print(PyFiberModes.__version__)"
 
-Install the optional plotting dependency if you intend to render field maps:
+.. dropdown:: Optional packages for plots, exports and advanced solvers
 
-.. code-block:: bash
+   * For :doc:`gallery examples <examples>` and field maps, install
+     ``PyFiberModes[plotting]``.
+   * For :doc:`Studio, labeled plots and NetCDF export <experiments>`, install
+     ``PyFiberModes[experiment,plotting]``.
+   * For external optimizers such as L-BFGS-B or propagation with event
+     detection, install ``PyFiberModes[scipy]``. The built-in mode solvers,
+     optimization and propagation run without SciPy.
 
-   python -m pip install "PyFiberModes[plotting]"
+   .. code-block:: bash
 
-The base package supports guided and radial modes, overlap tracking,
-resonances, bend estimates, built-in inverse design and coupled-mode propagation without
-SciPy. Install the SciPy extra for external
-optimizers such as L-BFGS-B, or advanced integration options such as events.
-
-.. code-block:: bash
-
-   python -m pip install "PyFiberModes[scipy]"
-
-The ``experiment`` extra includes SciPy for NetCDF export.
+      python -m pip install "PyFiberModes[experiment,plotting]"
 
 Your first guided mode
 ----------------------
