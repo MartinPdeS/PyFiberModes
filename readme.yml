@@ -1,0 +1,60 @@
+introduction: |-
+  **Which modes will your fiber guide, and where does the light go?**
+
+  PyFiberModes solves circular optical fibers in Python. Load a catalog model or
+  define concentric layers, then calculate effective indices, vector fields,
+  dispersion and power transfer. The C++ solvers work in SI. The Python API
+  accepts and returns quantities through TypedUnit.
+
+  `Getting started <https://martinpdes.github.io/PyFiberModes/docs/latest/getting_started.html>`__ ·
+  `Example gallery <https://martinpdes.github.io/PyFiberModes/docs/latest/examples.html>`__ ·
+  `API reference <https://martinpdes.github.io/PyFiberModes/docs/latest/code.html>`__ ·
+  `Migration guide <https://github.com/MartinPdeS/PyFiberModes/blob/HEAD/docs/source/migration_guide.rst>`__
+figure:
+  path: docs/source/_static/figures/mode_atlas.png
+  caption: |-
+    **Four ways to guide light at 850 nm.** The dashed circle marks the core.
+    Orange and teal show opposite signs of the horizontal electric field.
+    Each mode is scaled to its own peak.
+    `Reproduce the maps <https://github.com/MartinPdeS/PyFiberModes/blob/HEAD/docs/examples/fields/plot_mode_atlas.py>`__.
+quickstart:
+  title: When does the fiber become single mode?
+  description: |-
+    Compare the same SMF28 model at three wavelengths. The search counts distinct
+    LP labels, so it groups equivalent orientations and polarizations together.
+  source: docs/quickstart.py
+  figure:
+    path: docs/source/_static/figures/mode_cutoff.png
+    caption: |-
+      **Four labels at 850 nm, two at 1310 nm, one at 1550 nm.** The LP11 branch
+      ends at 1499.7 nm for this idealized 4.1 µm core radius and 0.14 numerical
+      aperture. A measured cable can have a different cutoff.
+      `Run the sweep <https://github.com/MartinPdeS/PyFiberModes/blob/HEAD/docs/examples/analysis/plot_mode_cutoff.py>`__.
+sections:
+  - title: From a mode to a measurement
+    content: |-
+      At the final wavelength above, the fundamental mode extends into the
+      cladding. Sample a 40 µm square to estimate the effective area.
+
+      .. code-block:: python
+
+         from PyFiberModes import LP01
+
+         field = fiber.get_mode_field(mode=LP01, limit=20 * ureg.um, n_point=401)
+         area = field.get_effective_area().to("um**2")
+         print(f"{area.magnitude:.2f} µm²")  # 64.51 µm²
+
+      Double the window at fixed spacing, then refine the spacing at fixed
+      width. This separates missing field tails from grid sampling error.
+  - title: Explore the model
+    content: |-
+      * `Locate zero dispersion <https://github.com/MartinPdeS/PyFiberModes/blob/HEAD/docs/examples/analysis/plot_dispersion_budget.py>`__ by separating waveguide and material contributions.
+      * `Fit a core radius <https://github.com/MartinPdeS/PyFiberModes/blob/HEAD/docs/examples/analysis/plot_radius_fit.py>`__ to a target effective index and inspect the signed residual.
+      * `Follow power exchange <https://github.com/MartinPdeS/PyFiberModes/blob/HEAD/docs/examples/analysis/plot_coupled_mode_exchange.py>`__ between two coupled modes.
+
+      Install ``PyFiberModes[plotting]`` for the figures. For interactive exploration,
+      install ``PyFiberModes[experiment,plotting]`` and launch ``pyfibermodes-studio``
+      on a desktop with Tk. The `usage guide <https://github.com/MartinPdeS/PyFiberModes/blob/HEAD/USAGE.rst>`__
+      covers custom fibers and unit conventions.
+  - title: Citation
+    content: Cite the version used in your calculations with the `software citation metadata <https://github.com/MartinPdeS/PyFiberModes/blob/HEAD/CITATION.cff>`__.

@@ -1,0 +1,51 @@
+
+# Ignore all
+/*
+!AGENTS.md
+
+# Except ...
+!.github
+!PyFiberModes
+!development
+!docs
+!tests
+!benchmarks/
+!benchmarks/**
+!.flake8
+!.gitignore
+!.pre-commit-config.yaml
+!LICENSE
+!conda.recipe
+!conda.recipe/meta.yaml
+!pyproject.toml
+!/ruff.toml
+!README.rst
+!CONTRIBUTING.md
+!/Makefile
+!tools
+!tools/*.py
+!notebook.ipynb
+!CMakeLists.txt
+!pytest.ini
+!.coveragerc
+!.zenodo.json
+!CITATION.cff
+!CHANGELOG.md
+!MANIFEST.in
+
+# But ignore docs/build inside docs and code
+docs/build/
+docs/source/gallery/
+docs/source/sg_execution_times.rst
+
+# Compiled files in the project
+*__pycache__*
+*.DS_Store*
+*.so*
+*.a*
+!Makefile
+
+!/readme.yml
+
+!/USAGE.rst
+!cpp/

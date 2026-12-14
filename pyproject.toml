@@ -1,0 +1,108 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=3.0.1"]
+build-backend = "scikit_build_core.build"
+
+[tool.scikit-build]
+build-dir = ".skbuild/{wheel_tag}"
+wheel.packages = ["PyFiberModes"]
+sdist.include = ["cpp/**", "CMakeLists.txt"]
+
+[project]
+name = "PyFiberModes"
+version = "1.2.0"
+description = "Guided-mode analysis and design for circular optical fibers."
+license = {file = "LICENSE"}
+readme = "README.rst"
+requires-python = ">=3.11"
+authors = [{ name="Martin Poinsinet de Sivry-Houle", email="martin.poinsinet.de.sivry@gmail.com"}]
+classifiers = [
+    'Programming Language :: Python',
+    'Programming Language :: Python :: 3',
+    'Programming Language :: Python :: 3 :: Only',
+    'Programming Language :: Python :: 3.11',
+    'Programming Language :: Python :: 3.12',
+    'Programming Language :: Python :: 3.13',
+    'Programming Language :: Python :: 3.14',
+    'Programming Language :: Python :: Implementation :: CPython',
+    'Development Status :: 4 - Beta',
+    'Topic :: Scientific/Engineering :: Physics',
+    'License :: OSI Approved :: MIT License',
+    'Intended Audience :: Science/Research',
+]
+
+keywords = [
+    "fiber optics",
+    "guided modes",
+    "mode solver",
+    "optical waveguides",
+    "photonics",
+    "dispersion",
+    "coupled-mode theory",
+]
+
+dependencies = [
+    "TypedUnit>=0.6.0,<0.7",
+    "pint>=0.24,<0.26",
+    "pyyaml",
+    "numpy",
+]
+
+[project.urls]
+Homepage = "https://github.com/MartinPdeS/PyFiberModes"
+Repository = "https://github.com/MartinPdeS/PyFiberModes"
+Issues = "https://github.com/MartinPdeS/PyFiberModes/issues"
+Documentation = "https://martinpdes.github.io/PyFiberModes/"
+
+[project.scripts]
+pyfibermodes-studio = "PyFiberModes.studio:main"
+
+[project.optional-dependencies]
+scipy = ["scipy"]
+experiment = ["pandas", "xarray", "scipy"]
+release = ["martinpdes-maintenance"]
+testing = ["scipy", "xarray", "martinpdes-maintenance[testing]", "matplotlib>=3.8"]
+
+plotting = [
+    "matplotlib>=3.8",
+]
+
+benchmarking = ["martinpdes-maintenance[benchmarking]"]
+
+
+documentation = [
+    "scipy",
+    "MartinPdeS-docs>=0.11.0",
+    "matplotlib>=3.8",
+]
+
+dev = ["martinpdes-maintenance[dev]"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+follow_imports = "skip"
+ignore_missing_imports = true
+files = [
+    "PyFiberModes/materials.py",
+    "PyFiberModes/solver/protocols.py",
+    "PyFiberModes/solver/results.py",
+]
+
+[tool.mps-maintenance]
+version-file = "PyFiberModes/_version.py"
+version-method = "literal"
+conda-recipe = "conda.recipe/meta.yaml"
+zenodo = ".zenodo.json"
+changelog = "CHANGELOG.md"
+repository = "MartinPdeS/PyFiberModes"
+
+[dependency-groups]
+readme = ["martinpdes-maintenance"]
+
+[tool.cibuildwheel]
+build = "cp31{1,2,3,4}-*"
+skip = "*-musllinux_* *-win32 *-manylinux_i686"
+test-command = 'python -c "from PyFiberModes import _radial, _bessel, _solver, coordinates, Experiment"'
+
+[tool.cibuildwheel.windows]
+environment = { CMAKE_GENERATOR = "Ninja", CXX = "g++", FC = "gfortran" }

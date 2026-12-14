@@ -1,0 +1,20 @@
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: MartinPdeS/MPSActions/.github/workflows/run_tests.yml@v2
+    with:
+      apt-package: gfortran
+      python-versions: '["3.11", "3.12", "3.13", "3.14"]'
+      install-command: >-
+        python -m pip install --upgrade pip && python -m pip install -e ".[testing]"
+      test-command: python -m pytest -q

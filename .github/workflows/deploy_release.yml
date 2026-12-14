@@ -1,0 +1,45 @@
+name: Publish release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: MartinPdeS/MPSActions/.github/workflows/publish_release.yml@v2
+    with:
+      documentation: true
+      documentation_package_name: PyFiberModes
+      documentation_python_version: "3.11"
+      documentation_apt_package: gfortran xvfb jq
+      documentation_retain_versions: 5
+      debug: true
+      pypi_package_type: compiled
+      pypi_build_linux: true
+      pypi_build_macos: true
+      pypi_build_windows: true
+      pypi_macos_install_fortran: true
+      pypi_mingw_package: |
+        mingw-w64-x86_64-toolchain
+        mingw-w64-x86_64-ninja
+        mingw-w64-x86_64-gcc-fortran
+        mingw-w64-x86_64-pkg-config
+      pypi_python_version: "3.11"
+      release_validation_command: |
+        python -m pip install "martinpdes-maintenance"
+        python -m martinpdes_maintenance.cli check --version "${GITHUB_REF_NAME}"
+      conda_python_versions: '["3.14"]'
+      conda_os_list: '["ubuntu-latest"]'
+      conda_package_name: pyfibermodes
+      conda_recipe_path: conda.recipe
+      conda_test_import: PyFiberModes
+    secrets:
+      PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+      ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}

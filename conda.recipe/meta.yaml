@@ -1,0 +1,68 @@
+package:
+  name: pyfibermodes
+  version: "1.2.0"
+
+source:
+  path: ../
+
+build:
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+channels:
+  - conda-forge
+  - martinpdes
+
+requirements:
+  build:
+    - {{ compiler('cxx') }}
+    - {{ compiler('fortran') }}
+    - cmake >=3.20
+    - ninja
+  host:
+    # Native extensions must match the Python variant selected by conda-build.
+    - python {{ PY_VER }}*
+    - scikit-build-core >=0.10
+    - pybind11 >=3.0.1
+    - wheel
+    - pip
+  run:
+    - python {{ PY_VER }}*
+    - pyyaml
+    - numpy
+    - martinpdes::typedunit >=0.6.0,<0.7
+    - pint >=0.24,<0.26
+
+about:
+  home: https://github.com/MartinPdeS/PyFiberModes
+  license: MIT
+  summary: "Guided-mode analysis and design for circular optical fibers."
+  description: PyFiberModes solves guided modes in circularly symmetric step-index and multilayer optical fibers.
+  dev_url: https://github.com/MartinPdeS/PyFiberModes
+  doc_url: https://martinpdes.github.io/PyFiberModes/
+  license_file: LICENSE
+  keywords:
+    - fiber optics
+    - guided modes
+    - mode solver
+    - optical waveguides
+    - photonics
+    - dispersion
+
+test:
+  imports:
+    - PyFiberModes
+  requires:
+    - scipy
+    - xarray
+    - python {{ PY_VER }}*
+    - matplotlib>=3.8
+    - martinpdes::martinpdes-maintenance-testing
+  commands:
+    - python -m pytest
+  source_files:
+    - tests
+
+extra:
+  recipe-maintainers:
+    - MartinPdeS
