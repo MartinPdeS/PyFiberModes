@@ -6,6 +6,8 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.1.5] - 2026-12-14
+
 - The README and documentation now share the same light and dark SVG logos.
 
 ## [1.1.4] - 2026-12-14
@@ -245,7 +247,8 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Established the current tagged baseline for subsequent documented releases.
 
-[Unreleased]: https://github.com/MartinPdeS/PyFiberModes/compare/v1.1.4...HEAD
+[Unreleased]: https://github.com/MartinPdeS/PyFiberModes/compare/v1.1.5...HEAD
+[1.1.5]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.1.5
 [1.1.4]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.1.4
 [1.1.3]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.1.3
 [1.1.2]: https://github.com/MartinPdeS/PyFiberModes/releases/tag/v1.1.2
