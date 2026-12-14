@@ -23,11 +23,11 @@ Use a catalog fiber or supply your own concentric layers with physical units.
 
       Install PyFiberModes, find a guided root and check your field area.
 
-   .. grid-item-card:: Download examples
+   .. grid-item-card:: Worked examples
       :link: examples
       :link-type: doc
 
-      Run a Python script or open a notebook with its figures and results.
+      Set an alignment budget, separate pulse arrivals or test a core tolerance.
 
    .. grid-item-card:: API reference
       :link: code

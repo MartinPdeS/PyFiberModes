@@ -3,5 +3,6 @@
 Fields and power
 ================
 
-Visualize vector components and derive power, confinement, and overlap from a
-shared field solution.
+Read the signed LP mode atlas, compare weak vector components, then
+rotate the polarization on a common scale. Use the resulting grids to
+estimate confinement and the sensitivity of a launch to misalignment.

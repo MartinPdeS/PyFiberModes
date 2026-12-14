@@ -6,6 +6,12 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Introduced a new PyFiberModes logo, dark theme variant and favicon.
+- Added worked examples for Gaussian launch alignment and core radius
+  tolerances, with illustrated navigation across 35 gallery examples.
+- Revised 16 tutorials and corrected the SMF28 group index and dispersion
+  examples to compute and verify the quantities shown.
+
 ## [1.1.3] - 2026-12-13
 
 - Build and verify Conda packages with the same Python minor version so

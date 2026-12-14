@@ -1,6 +1,9 @@
 .. _examples_gallery_basic:
 
-Examples: API
-=============
+Fiber fundamentals
+==================
 
-A gallery of examples and that showcase how PyFiberModes can be used. Some examples demonstrate the use of the API in general and some demonstrate specific applications in tutorial form.
+Start with the dark center of LP11. Compare signed fields and intensity,
+count radial nodes, then normalize HE11 to a specified optical power.
+The remaining examples explore how index contrast, radius and the outer
+glass boundary change propagation.

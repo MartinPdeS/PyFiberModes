@@ -16,13 +16,17 @@ def main():
         "analysis/plot_mode_cutoff",
         "analysis/plot_dispersion_budget",
         "analysis/plot_radius_fit",
+        "analysis/plot_radius_tolerance",
+        "fields/plot_launch_alignment",
+        "basic/plot_fiber_LP_modes",
+        "basic/plot_mode_field_1",
     ):
         with plt.rc_context(), patch.object(plt, "show"):
             namespace = run_path(str(docs / "examples" / f"{example}.py"))
             figure = namespace["figure"]
             name = Path(example).stem.removeprefix("plot_")
             figure.savefig(destination / f"{name}.png", dpi=160, facecolor=figure.get_facecolor())
-            plt.close(figure)
+            plt.close("all")
 
 
 if __name__ == "__main__":
