@@ -153,7 +153,7 @@ lost power also requires the axial shape and coupling to other states.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.128 seconds)
+   **Total running time of the script:** (0 minutes 0.127 seconds)
 
 
 .. _sphx_glr_download_gallery_basic_plot_neff_tapered_fiber.py:

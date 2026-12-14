@@ -1,0 +1,124 @@
+:orphan:
+
+.. _examples_gallery_fields:
+
+Fields and power
+================
+
+Read the signed LP mode atlas, compare weak vector components, then
+rotate the polarization on a common scale. Use the resulting grids to
+estimate confinement and the sensitivity of a launch to misalignment.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare the physical core radius with the radius needed to collect 95% of the sampled squared electric field. Repeat at two window sizes with the same spatial step to check the influence of truncation.">
+
+.. only:: html
+
+  .. image:: /gallery/fields/images/thumb/sphx_glr_plot_confinement_by_radius_thumb.png
+    :alt:
+
+  :doc:`/gallery/fields/plot_confinement_by_radius`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How large a window contains 95% of the field?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A focused laser illuminates a fiber facet at 1310 nm. Choose a beam waist that maximizes LP01 coupling, then estimate the lateral displacement that costs 1 dB. Track the LP11 component as the spot moves off axis.">
+
+.. only:: html
+
+  .. image:: /gallery/fields/images/thumb/sphx_glr_plot_launch_alignment_thumb.png
+    :alt:
+
+  :doc:`/gallery/fields/plot_launch_alignment`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How accurately must a Gaussian beam be aligned?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="At 850 nm the bundled SMF28 model guides four distinct LP labels. Plot the signed horizontal electric field to distinguish a change of sign from a simple dip in intensity. The dashed circle marks the core.">
+
+.. only:: html
+
+  .. image:: /gallery/fields/images/thumb/sphx_glr_plot_mode_atlas_thumb.png
+    :alt:
+
+  :doc:`/gallery/fields/plot_mode_atlas`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Read the nodes of four LP modes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="What would an x-polarized analyzer see as the transverse HE11 field rotates? Use the same amplitude scale for all three orientations. Rescaling each panel individually would make a weak residual look as bright as the original field.">
+
+.. only:: html
+
+  .. image:: /gallery/fields/images/thumb/sphx_glr_plot_polarization_rotation_thumb.png
+    :alt:
+
+  :doc:`/gallery/fields/plot_polarization_rotation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Rotate the polarization and keep one color scale</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How large is the longitudinal electric field compared with the main transverse component? Compute three components together, quantify their peak ratios and reveal their different spatial symmetries.">
+
+.. only:: html
+
+  .. image:: /gallery/fields/images/thumb/sphx_glr_plot_vector_components_thumb.png
+    :alt:
+
+  :doc:`/gallery/fields/plot_vector_components`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Resolve weak components of HE11</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/fields/plot_confinement_by_radius
+   /gallery/fields/plot_launch_alignment
+   /gallery/fields/plot_mode_atlas
+   /gallery/fields/plot_polarization_rotation
+   /gallery/fields/plot_vector_components
+

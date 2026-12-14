@@ -148,7 +148,7 @@ LP11 pattern on a symmetric grid. Try shifting the launch spot in
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.498 seconds)
+   **Total running time of the script:** (0 minutes 0.499 seconds)
 
 
 .. _sphx_glr_download_gallery_basic_plot_mode_field.py:

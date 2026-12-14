@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:14.783** total execution time for 35 files **from all galleries**:
+**00:14.702** total execution time for 35 files **from all galleries**:
 
 .. container::
 
@@ -33,58 +33,58 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_basic_plot_comparison_solvers.py` (``../examples/basic/plot_comparison_solvers.py``)
-     - 00:02.764
+     - 00:02.742
      - 0.0
    * - :ref:`sphx_glr_gallery_SMF28_plot_smf28_group_index_vs_wavelength.py` (``../examples/SMF28/plot_smf28_group_index_vs_wavelength.py``)
-     - 00:02.389
+     - 00:02.378
      - 0.0
    * - :ref:`sphx_glr_gallery_SMF28_plot_smf28_dispersion_vs_wavelength.py` (``../examples/SMF28/plot_smf28_dispersion_vs_wavelength.py``)
-     - 00:02.383
+     - 00:02.342
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_plot_dispersion_budget.py` (``../examples/analysis/plot_dispersion_budget.py``)
-     - 00:01.023
-     - 0.0
-   * - :ref:`sphx_glr_gallery_basic_plot_mode_field.py` (``../examples/basic/plot_mode_field.py``)
-     - 00:00.498
+     - 00:01.015
      - 0.0
    * - :ref:`sphx_glr_gallery_fields_plot_launch_alignment.py` (``../examples/fields/plot_launch_alignment.py``)
-     - 00:00.498
+     - 00:00.499
      - 0.0
-   * - :ref:`sphx_glr_gallery_analysis_plot_radius_tolerance.py` (``../examples/analysis/plot_radius_tolerance.py``)
-     - 00:00.408
+   * - :ref:`sphx_glr_gallery_basic_plot_mode_field.py` (``../examples/basic/plot_mode_field.py``)
+     - 00:00.499
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_plot_mode_cutoff.py` (``../examples/analysis/plot_mode_cutoff.py``)
-     - 00:00.396
+     - 00:00.418
+     - 0.0
+   * - :ref:`sphx_glr_gallery_analysis_plot_radius_tolerance.py` (``../examples/analysis/plot_radius_tolerance.py``)
+     - 00:00.405
      - 0.0
    * - :ref:`sphx_glr_gallery_fields_plot_confinement_by_radius.py` (``../examples/fields/plot_confinement_by_radius.py``)
-     - 00:00.383
+     - 00:00.381
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fields_plot_polarization_rotation.py` (``../examples/fields/plot_polarization_rotation.py``)
+     - 00:00.347
      - 0.0
    * - :ref:`sphx_glr_gallery_fields_plot_vector_components.py` (``../examples/fields/plot_vector_components.py``)
      - 00:00.342
      - 0.0
-   * - :ref:`sphx_glr_gallery_fields_plot_polarization_rotation.py` (``../examples/fields/plot_polarization_rotation.py``)
-     - 00:00.339
-     - 0.0
    * - :ref:`sphx_glr_gallery_basic_plot_mode_field_1.py` (``../examples/basic/plot_mode_field_1.py``)
-     - 00:00.296
+     - 00:00.293
      - 0.0
    * - :ref:`sphx_glr_gallery_basic_plot_dispersion.py` (``../examples/basic/plot_dispersion.py``)
-     - 00:00.291
+     - 00:00.285
      - 0.0
    * - :ref:`sphx_glr_gallery_basic_plot_group_index.py` (``../examples/basic/plot_group_index.py``)
-     - 00:00.279
+     - 00:00.274
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_solver_report.py` (``../examples/validation/plot_solver_report.py``)
-     - 00:00.276
+     - 00:00.273
      - 0.0
    * - :ref:`sphx_glr_gallery_basic_plot_U_vs_V.py` (``../examples/basic/plot_U_vs_V.py``)
-     - 00:00.246
+     - 00:00.241
      - 0.0
    * - :ref:`sphx_glr_gallery_fields_plot_mode_atlas.py` (``../examples/fields/plot_mode_atlas.py``)
      - 00:00.202
      - 0.0
    * - :ref:`sphx_glr_gallery_basic_plot_mode_field_2.py` (``../examples/basic/plot_mode_field_2.py``)
-     - 00:00.180
+     - 00:00.181
      - 0.0
    * - :ref:`sphx_glr_gallery_basic_plot_effective_index.py` (``../examples/basic/plot_effective_index.py``)
      - 00:00.172
@@ -93,28 +93,28 @@ Computation times
      - 00:00.151
      - 0.0
    * - :ref:`sphx_glr_gallery_basic_plot_neff_tapered_fiber.py` (``../examples/basic/plot_neff_tapered_fiber.py``)
-     - 00:00.128
+     - 00:00.127
      - 0.0
    * - :ref:`sphx_glr_gallery_basic_plot_fiber_LP_modes.py` (``../examples/basic/plot_fiber_LP_modes.py``)
-     - 00:00.121
+     - 00:00.120
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_plot_radius_fit.py` (``../examples/analysis/plot_radius_fit.py``)
-     - 00:00.113
+     - 00:00.112
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_plot_coupled_mode_exchange.py` (``../examples/analysis/plot_coupled_mode_exchange.py``)
-     - 00:00.105
+     - 00:00.104
      - 0.0
    * - :ref:`sphx_glr_gallery_SMF28_plot_smf28.py` (``../examples/SMF28/plot_smf28.py``)
-     - 00:00.089
-     - 0.0
-   * - :ref:`sphx_glr_gallery_validation_plot_effective_index_bounds.py` (``../examples/validation/plot_effective_index_bounds.py``)
-     - 00:00.086
+     - 00:00.088
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_plot_structured_wavelength_sweep.py` (``../examples/analysis/plot_structured_wavelength_sweep.py``)
      - 00:00.085
      - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_effective_index_bounds.py` (``../examples/validation/plot_effective_index_bounds.py``)
+     - 00:00.085
+     - 0.0
    * - :ref:`sphx_glr_gallery_specialty_fibers_plot_specialty_fiber_catalog.py` (``../examples/specialty_fibers/plot_specialty_fiber_catalog.py``)
-     - 00:00.083
+     - 00:00.082
      - 0.0
    * - :ref:`sphx_glr_gallery_specialty_fibers_plot_refractive_index_profile.py` (``../examples/specialty_fibers/plot_refractive_index_profile.py``)
      - 00:00.081
@@ -132,8 +132,8 @@ Computation times
      - 00:00.062
      - 0.0
    * - :ref:`sphx_glr_gallery_analysis_plot_guided_mode_discovery.py` (``../examples/analysis/plot_guided_mode_discovery.py``)
-     - 00:00.053
+     - 00:00.052
      - 0.0
    * - :ref:`sphx_glr_gallery_benchmarks_plot_modal_cache_speedup.py` (``../examples/benchmarks/plot_modal_cache_speedup.py``)
-     - 00:00.047
+     - 00:00.052
      - 0.0
